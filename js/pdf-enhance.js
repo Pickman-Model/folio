@@ -92,8 +92,22 @@ function detectCrop(canvas) {
   return { x0: left / w, y0: top / h, x1: (right + 1) / w, y1: (bot + 1) / h, px: { left, top, right, bot } };
 }
 
+function cropPixels(canvas, box) {
+  const w = canvas.width;
+  const h = canvas.height;
+  // Always scale from normalized ratios so a cached box still fits a later zoom / re-render.
+  if (box && Number.isFinite(box.x0) && Number.isFinite(box.y0) && Number.isFinite(box.x1) && Number.isFinite(box.y1)) {
+    const left = Math.max(0, Math.min(w - 1, Math.round(box.x0 * w)));
+    const top = Math.max(0, Math.min(h - 1, Math.round(box.y0 * h)));
+    const right = Math.max(left, Math.min(w - 1, Math.round(box.x1 * w) - 1));
+    const bot = Math.max(top, Math.min(h - 1, Math.round(box.y1 * h) - 1));
+    return { left, top, right, bot };
+  }
+  return box && box.px ? box.px : { left: 0, top: 0, right: w - 1, bot: h - 1 };
+}
+
 function cropCanvas(canvas, box) {
-  const { left, top, right, bot } = box.px;
+  const { left, top, right, bot } = cropPixels(canvas, box);
   const sw = right - left + 1;
   const sh = bot - top + 1;
   const out = document.createElement('canvas');
