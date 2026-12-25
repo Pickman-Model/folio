@@ -11,15 +11,132 @@ html[lang='zh-CN'] #bar,
 html[lang='zh-CN'] #tray,
 html[lang='zh-CN'] #empty,
 html[lang='zh-CN'] #toast {
-  font-family: var(--ui);
+  font-family: var(--zh-read, var(--ui));
 }
 
 #lp-flat,
 #st-flat-row,
-#st-lang-row {
+#st-lang-row,
+#lp-single-row,
+#st-single-row,
+#lp-crop-row,
+#st-crop-row,
+#lp-tone-row,
+#st-tone-row,
+#zh-type-row,
+#zh-settings-row {
   margin-top: 8px;
 }
 
-#st-lang {
+#st-lang,
+#zh-font,
+#lp-tone,
+#st-tone {
   min-width: 148px;
+  flex-wrap: wrap;
+  max-width: 240px;
+}
+
+#light-pop {
+  min-width: 280px;
+}
+
+#lp-tone button,
+#st-tone button {
+  white-space: nowrap;
+}
+
+#zh-lead {
+  width: 140px;
+}
+
+#zh-font {
+  max-width: 260px;
+}
+
+#zh-font button {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+#note-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.note-pin {
+  pointer-events: auto;
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 0;
+  border-radius: 50% 50% 50% 2px;
+  background: #d3252e;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.28);
+  cursor: pointer;
+}
+
+#note-edit {
+  position: fixed;
+  z-index: 20;
+  width: 240px;
+  padding: 10px;
+  background: var(--panel, #f7f4ee);
+  color: inherit;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+
+#note-edit textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font: inherit;
+}
+
+.note-edit-bar,
+.cloud-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+body.note-placing #stage {
+  cursor: copy;
+}
+
+#cloud-sync h4 {
+  margin: 12px 0 6px;
+  font-size: 13px;
+}
+
+.fork-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.fork-field input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+
+#rb-note {
+  font-size: 16px;
+  line-height: 1;
+}
+
+#export-md,
+#export-md-notes {
+  width: 100%;
 }

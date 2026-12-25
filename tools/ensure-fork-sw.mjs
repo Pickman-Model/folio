@@ -2,7 +2,20 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const EXTRA = ['css/folio-fork.css', 'js/folio-fork.js', 'js/i18n-zh.js', 'js/flat-view.js'];
+const EXTRA = [
+  'css/folio-fork.css',
+  'js/folio-fork.js',
+  'js/i18n-zh.js',
+  'js/flat-view.js',
+  'js/fork-kit.js',
+  'js/zh-reading.js',
+  'js/page-layout.js',
+  'js/pdf-enhance.js',
+  'js/fork-keys.js',
+  'js/sticky-notes.js',
+  'js/md-export.js',
+  'js/cloud-sync.js',
+];
 const path = 'sw.js';
 if (!existsSync(path)) {
   console.error('sw.js is missing');
