@@ -80,14 +80,15 @@ function button() {
 
 function inject() {
   const reading = document.querySelector('#panel-body [data-pane="reading"]');
-  if (reading && !reading.querySelector('#export-md')) {
+  if (reading && !reading.querySelector('#export-md-row') && !reading.querySelector('#export-md')) {
     const row = document.createElement('section');
     row.id = 'export-md-row';
     row.append(button());
     reading.prepend(row);
   }
   const notes = document.querySelector('#panel-body [data-pane="notes"]');
-  if (notes && !notes.querySelector('#export-md')) {
+  // The notes button id is rewritten to #export-md-notes, so look for that (and the row) rather than #export-md.
+  if (notes && !notes.querySelector('#export-md-row-notes') && !notes.querySelector('#export-md-notes')) {
     const row = document.createElement('div');
     row.className = 'line';
     row.id = 'export-md-row-notes';
@@ -97,7 +98,7 @@ function inject() {
     notes.prepend(row);
   }
   const book = document.querySelector('#panel-body [data-pane="book"]');
-  if (book && !book.querySelector('#export-md-book')) {
+  if (book && !book.querySelector('#export-md-book-row') && !book.querySelector('#export-md-book')) {
     const row = document.createElement('section');
     row.id = 'export-md-book-row';
     const b = button();

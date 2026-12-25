@@ -60,7 +60,7 @@ Google Cloud 简明步骤：
 
 ### 7. 跟随上游自动同步
 
-工作流：`.github/workflows/sync-upstream.yml`。合并后运行 `tools/ensure-fork-sw.mjs`，把本分支文件写回 `sw.js`。
+工作流：`.github/workflows/sync-upstream.yml`。合并后运行 `tools/ensure-fork-sw.mjs`，把本分支文件写回 `sw.js`。GitHub 不会因为 `GITHUB_TOKEN` 推送到 `main` 而自动部署 Pages，所以同步成功后工作流会再请求一次 Pages 构建（站点仍从 `main` 分支根目录发布）。
 
 ## 本分支文件
 

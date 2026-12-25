@@ -10,6 +10,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  pages: write
 
 jobs:
   sync:
@@ -81,12 +82,25 @@ jobs:
             --body "上游 \`proclus381/folio\` 的 \`main\` 有新提交，已无冲突合并到 \`$BRANCH\`。确认无误后合并到 \`main\`。" || true
 
       - name: Fast-forward main when the merge is clean
+        id: pushmain
         if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'false'
         continue-on-error: true
         run: |
           git checkout main
           git merge --ff-only "${{ steps.merge.outputs.branch }}"
           git push origin main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not start the branch-based "pages build and deployment" workflow.
+      # Ask GitHub Pages to rebuild from main so the live site matches the synced commit.
+      - name: Rebuild GitHub Pages after syncing main
+        if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'false' && steps.pushmain.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --method POST \
+            -H "Accept: application/vnd.github+json" \
+            "/repos/${{ github.repository }}/pages/builds"
 
       - name: Ask for a manual merge when there are conflicts
         if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'true'

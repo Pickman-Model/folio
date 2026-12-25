@@ -468,13 +468,60 @@ export function translate(input) {
 
 window.folioT = (s) => translate(s);
 
-const SKIP_TEXT = '#bar-name, .this-book h1, .this-book p, .rows.books .w b, .rows.books .w small, .rows.checks .w, .finds .w, #find-what span, #rb-left, #rb-right, #goto-of';
+const SKIP_TEXT = [
+  '#bar-name',
+  '.this-book h1',
+  '.this-book p',
+  '.rows.books .w',
+  '.rows.checks .w',
+  '.finds .w',
+  '#find-what span',
+  '#rb-left',
+  '#rb-right',
+  '#goto-of',
+  '[data-pane="contents"]',
+  '[data-pane="reading"] .rows',
+  '[data-pane="notes"] mark',
+  '[data-pane="notes"] .rows.notes .w',
+  '#d-flags',
+  '#note-layer',
+  '#note-edit textarea',
+  '#ap-shelves [data-shelf] span:not(.n)',
+].join(', ');
+
+const UI_PANEL_TITLES = new Set(['Settings', '设置', 'Type', '排版', 'About this book', '本书详情']);
+
+function isUiPanelTitle(text) {
+  const s = String(text || '').trim();
+  if (!s) return true;
+  if (UI_PANEL_TITLES.has(s)) return true;
+  if (/^\d+ books?$/.test(s) || /^\d+ 本书$/.test(s)) return true;
+  return false;
+}
+
+function skipUserContent(el) {
+  if (!el) return true;
+  if (el.closest('script, style, textarea, canvas')) return true;
+  if (el.closest(SKIP_TEXT)) return true;
+  if (el.id === 'panel-name' || el.closest('#panel-name')) {
+    const panel = document.getElementById('panel');
+    const label = (panel && panel.getAttribute('aria-label')) || '';
+    const name = (document.getElementById('panel-name') && document.getElementById('panel-name').textContent) || '';
+    // Book titles and shelf names land in the panel head; keep Settings / Type / "N books".
+    if (!isUiPanelTitle(label) && !isUiPanelTitle(name)) return true;
+    if (label === 'About this book' || label === '本书详情') return true;
+  }
+  if (el.matches && el.matches('#f-shelf option')) {
+    const t = (el.textContent || '').trim();
+    if (t !== 'On no shelf' && t !== '未上架' && t !== 'New shelf …' && t !== '新书架…') return true;
+  }
+  return false;
+}
 
 function skipText(node) {
   const el = node.nodeType === 1 ? node : node.parentElement;
   if (!el) return true;
-  if (el.closest('script, style, textarea, canvas')) return true;
-  if (el.closest(SKIP_TEXT)) return true;
+  if (skipUserContent(el)) return true;
   if (el.matches && el.matches('input, textarea')) return true;
   return false;
 }
@@ -482,8 +529,16 @@ function skipText(node) {
 function translateEl(el) {
   if (!(el instanceof Element)) return;
   if (el.closest('script, style')) return;
+  const skipUser = skipUserContent(el);
   for (const attr of ['aria-label', 'title', 'placeholder', 'data-n']) {
     if (!el.hasAttribute(attr)) continue;
+    if (el.id === 'panel' && attr === 'aria-label' && !isUiPanelTitle(el.getAttribute(attr))) continue;
+    if (skipUser && attr !== 'data-n' && !(el.matches('[data-flag]') && attr === 'aria-label')) continue;
+    if (el.matches('[data-flag]') && attr === 'placeholder') {
+      const p = el.getAttribute('placeholder');
+      if (p !== 'Bookmark' && p !== '书签') continue;
+    }
+    if (el.classList.contains('note-pin') && attr === 'title') continue;
     const v = el.getAttribute(attr);
     const n = translate(v);
     if (n !== v) el.setAttribute(attr, n);

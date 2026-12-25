@@ -44,18 +44,81 @@ export function allNotes() {
   return out;
 }
 
-export function mergeNotesFromSettings(settings) {
+function snapshotMetas(list) {
+  return (list || []).map((m) => ({
+    id: m.id,
+    fingerprint: m.fingerprint,
+    size: m.size,
+    title: m.title,
+    pages: m.pages,
+  }));
+}
+
+/** Map a backup book onto the copy already in this library (fingerprint, then id+size, then a newly added twin). */
+function localIdForBackupBook(was, localMetas, beforeIds) {
+  if (!was || !localMetas || !localMetas.length) return null;
+  if (was.fingerprint) {
+    const byPrint = localMetas.find((m) => m.fingerprint && m.fingerprint === was.fingerprint);
+    if (byPrint) return byPrint.id;
+  }
+  const byIdSize = localMetas.find((m) => m.id === was.id && m.size === was.size);
+  if (byIdSize) return byIdSize.id;
+  if (beforeIds && !beforeIds.has(was.id)) {
+    const added = localMetas.find((m) => m.id === was.id);
+    if (added) return added.id;
+  }
+  const pool = beforeIds ? localMetas.filter((m) => !beforeIds.has(m.id)) : localMetas;
+  const twin = pool.find((m) => m.size === was.size && m.pages === was.pages && (m.title || '') === (was.title || ''));
+  return twin ? twin.id : null;
+}
+
+function backupIdMap(lib, localMetas, beforeMetas) {
+  const map = new Map();
+  const beforeIds = beforeMetas && beforeMetas.length ? new Set(beforeMetas.map((m) => m.id)) : null;
+  for (const was of (lib && lib.books) || []) {
+    if (!was || !was.id) continue;
+    const localId = localIdForBackupBook(was, localMetas, beforeIds);
+    if (localId) map.set(was.id, localId);
+  }
+  return map;
+}
+
+function mergeNoteList(id, incoming) {
+  const have = notesOf(id);
+  const seen = new Set(have.map((n) => n && n.id).filter(Boolean));
+  for (const n of incoming) {
+    if (n && n.id && !seen.has(n.id)) {
+      have.push(n);
+      seen.add(n.id);
+    }
+  }
+  saveNotes(id, have);
+  return have;
+}
+
+export function mergeNotesFromSettings(settings, lib = null, localMetas = null, beforeMetas = null) {
   if (!settings) return;
+  const metas = localMetas || snapshotMetas(window.folio && window.folio.metas);
+  const idMap = backupIdMap(lib, metas, beforeMetas);
+  const liveIds = new Set(metas.map((m) => m.id));
   for (const [k, v] of Object.entries(settings)) {
     if (!k.startsWith(PREFIX) || !v) continue;
     try {
       const incoming = JSON.parse(v);
       if (!Array.isArray(incoming)) continue;
-      const id = k.slice(PREFIX.length);
-      const have = notesOf(id);
-      const seen = new Set(have.map((n) => n.id));
-      for (const n of incoming) if (n && n.id && !seen.has(n.id)) have.push(n);
-      saveNotes(id, have);
+      const oldId = k.slice(PREFIX.length);
+      const id = idMap.get(oldId) || oldId;
+      mergeNoteList(id, incoming);
+      // Notes restored under a previous backup id should follow the local book, unless that id still belongs to another book.
+      if (id !== oldId && !liveIds.has(oldId)) {
+        const leftover = notesOf(oldId);
+        if (leftover.length) mergeNoteList(id, leftover);
+        try {
+          localStorage.removeItem(keyOf(oldId));
+        } catch {
+          /* ignore */
+        }
+      }
     } catch {
       /* skip */
     }
@@ -244,15 +307,18 @@ function wrapBackupRestore() {
   const app = window.folio;
   const orig = app.bringBack.bind(app);
   app.bringBack = async (file) => {
+    let lib = null;
     let settings = null;
+    const before = snapshotMetas(app.metas);
     try {
       const opened = await openBackup(file.slice ? file.slice() : file);
-      settings = opened && opened.lib && opened.lib.settings;
+      lib = opened && opened.lib;
+      settings = lib && lib.settings;
     } catch {
       /* original path will toast */
     }
     const result = await orig(file);
-    mergeNotesFromSettings(settings);
+    mergeNotesFromSettings(settings, lib, snapshotMetas(app.metas), before);
     paint();
     return result;
   };
