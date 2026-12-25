@@ -357,6 +357,7 @@ const ZH = {
   'Thread bamboo': '竹纸',
   'Parchment paper': '羊皮纸',
   'Ink night': '墨灰夜读纸',
+  'Ultra-Clear': '超清纸',
   Shelves: '书架',
   'Rename shelf': '重命名书架',
   'Delete shelf': '删除书架',

@@ -1,5 +1,6 @@
 // Extra Chinese and eye-care papers, plus language-aware preview swatches.
 
+import * as THREE from 'three';
 import { PAPER_ORDER, PAPER_TYPES, registerPaper } from './paper.js';
 import { PaperMaps } from './papermaps.js';
 import { whenApp, watchDom } from './fork-kit.js';
@@ -10,6 +11,7 @@ const ALIAS = {
   zhuzhi: 'laid',
   yangpi: 'parchment',
   inknight: 'news',
+  ultraclear: 'coated',
 };
 
 if (PAPER_TYPES.antique) PAPER_TYPES.antique.label = 'Antique paper';
@@ -27,6 +29,7 @@ const SWATCH = {
   zhuzhi: '#e6d3a8',
   yangpi: '#d4b888',
   inknight: '#4a453c',
+  ultraclear: '#ffffff',
 };
 
 registerPaper(
@@ -171,6 +174,35 @@ registerPaper(
   },
 );
 
+registerPaper(
+  'ultraclear',
+  {
+    label: 'Ultra-Clear',
+    note: 'Neutral pure-white paper with almost no grain, glare, age or shine-through, for the sharpest text and diagrams.',
+    gsm: 120,
+    range: [90, 160],
+    bulk: 0.82,
+    opacity: 0.998,
+    E: 1.7,
+    m: 1.4,
+    tint: '#ffffff',
+    shade: 0,
+    surface: 0,
+    tooth: 0.008,
+    cockle: 0,
+    roughness: 0.98,
+    sheen: 0,
+    ink: [0.004, 0.25, 0.0004, 0.008, 0, 0.12, 0.9],
+    lignin: 0,
+    bare: 1,
+  },
+  {
+    sheet: { near: 3.25, far: 1.83, cloud: 0.12, slopeNear: 0.0036, slopeFar: 0.0003, flecks: false },
+    printed: { soak: [0, 0], gain: [0.0002, 0.05] },
+    pile: 0.9,
+  },
+);
+
 const origPicture = PaperMaps.prototype.picture;
 PaperMaps.prototype.picture = function (type) {
   const alias = ALIAS[type];
@@ -191,15 +223,18 @@ function paintSwatch(el, type) {
   if (!pic) return;
   const tint = SWATCH[type] || (PAPER_TYPES[type] && PAPER_TYPES[type].tint) || '#e9e8e4';
   const dark = type === 'inknight';
+  const clear = type === 'ultraclear';
   const c = document.createElement('canvas');
   c.width = 168;
   c.height = 150;
   const x = c.getContext('2d');
   x.fillStyle = tint;
   x.fillRect(0, 0, c.width, c.height);
-  x.fillStyle = dark ? 'rgba(232,224,210,0.18)' : 'rgba(80,60,30,0.06)';
-  for (let i = 0; i < 80; i++) x.fillRect((i * 37) % 168, (i * 53) % 150, 1.2, 8);
-  x.fillStyle = dark ? '#e8e0d2' : '#3a342c';
+  if (!clear) {
+    x.fillStyle = dark ? 'rgba(232,224,210,0.18)' : 'rgba(80,60,30,0.06)';
+    for (let i = 0; i < 80; i++) x.fillRect((i * 37) % 168, (i * 53) % 150, 1.2, 8);
+  }
+  x.fillStyle = dark ? '#e8e0d2' : clear ? '#111111' : '#3a342c';
   x.font = isZh() ? '15px "Alibaba PuHuiTi 3.0 55 Regular", "Songti SC", serif' : '15px Georgia, serif';
   sampleLines().forEach((line, i) => x.fillText(line, 12, 38 + i * 28));
   pic.style.backgroundImage = `url(${c.toDataURL('image/png')})`;
@@ -228,7 +263,81 @@ function restylePapers() {
   }
 }
 
+function clarify(r) {
+  if (!r || r.type !== 'ultraclear') return r;
+  r.tint.set('#ffffff');
+  r.showThrough = 0;
+  r.transmit = 0.02;
+  r.relief = 0;
+  r.swell = 0;
+  r.cloud = 0.08;
+  r.grainK = 0;
+  r.cockleK = 0;
+  r.roughness = 0.98;
+  r.ageTone = 0;
+  r.foxK = 0;
+  r.wear = 0;
+  r.worn = 0;
+  r.glossMottle = 0;
+  r.laidK = 0;
+  return r;
+}
+
+function snapClear(settings) {
+  if (!settings || settings.type !== 'ultraclear') return settings;
+  return { ...settings, type: 'ultraclear', shade: 0, surface: 0, sheen: 0, age: 0, wear: 0 };
+}
+
+function sharpenPages(on) {
+  const app = window.folio;
+  const pages = app && app.reader && app.reader.pages;
+  if (!pages || typeof pages.values !== 'function') return;
+  for (const rec of pages.values()) {
+    const tex = rec && rec.tex;
+    if (!tex) continue;
+    tex.anisotropy = app.maxAniso || 8;
+    tex.generateMipmaps = !on;
+    tex.minFilter = on ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.needsUpdate = true;
+  }
+  app.invalidate && app.invalidate();
+}
+
+function wrapPaper(app) {
+  if (!app || app.paperFor.__forkClear) return;
+  const origFor = app.paperFor.bind(app);
+  app.paperFor = (meta) => clarify(origFor(meta));
+  app.paperFor.__forkClear = true;
+  const origLib = app.setLibraryPaper.bind(app);
+  app.setLibraryPaper = (settings, opts) => origLib(snapClear(settings), opts);
+  const origBook = app.setBookPaper.bind(app);
+  app.setBookPaper = (meta, settings, opts) => origBook(meta, settings ? snapClear(settings) : settings, opts);
+  const origApply = app.reader.applyPaper.bind(app.reader);
+  app.reader.applyPaper = (quick) => {
+    origApply(quick);
+    const meta = app.reader.meta;
+    sharpenPages(!!(meta && app.paperFor(meta).type === 'ultraclear'));
+  };
+  if (typeof app.reader.showPage === 'function' && !app.reader.showPage.__forkClear) {
+    const origShow = app.reader.showPage.bind(app.reader);
+    const wrappedShow = (n, canvas, height) => {
+      origShow(n, canvas, height);
+      const meta = app.reader.meta;
+      sharpenPages(!!(meta && app.paperFor(meta).type === 'ultraclear'));
+    };
+    wrappedShow.__forkClear = true;
+    app.reader.showPage = wrappedShow;
+  }
+}
+
 export function bootForkPapers() {
   void PAPER_ORDER;
-  whenApp(() => watchDom(restylePapers));
+  whenApp((app) => {
+    wrapPaper(app);
+    watchDom(() => {
+      restylePapers();
+      wrapPaper(app);
+    });
+  });
 }
