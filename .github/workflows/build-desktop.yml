@@ -1,0 +1,405 @@
+name: Build desktop apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag name (for example desktop-latest or desktop-v1.0.0)
+        required: false
+        default: desktop-latest
+        type: string
+      publish_release:
+        description: Create or update a GitHub Release with the installers
+        required: false
+        default: true
+        type: boolean
+      platforms:
+        description: Platforms to build
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - windows
+          - macos
+  push:
+    tags:
+      - 'desktop-v*'
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PAKE_CLI_VERSION: '3.23.0'
+  NODE_VERSION: '22'
+  FOLIO_URL: 'https://pickman-model.github.io/folio/'
+  FOLIO_NAME: Folio
+  FOLIO_IDENTIFIER: io.github.pickman-model.folio
+  FOLIO_ICON: icons/icon-512.png
+  FOLIO_WIDTH: '1280'
+  FOLIO_HEIGHT: '860'
+
+jobs:
+  prepare:
+    name: Prepare desktop build
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      app_version: ${{ steps.meta.outputs.app_version }}
+      publish: ${{ steps.meta.outputs.publish }}
+      build_windows: ${{ steps.meta.outputs.build_windows }}
+      build_macos: ${{ steps.meta.outputs.build_macos }}
+    steps:
+      - name: Resolve version, platforms, and release flag
+        id: meta
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_PUBLISH: ${{ inputs.publish_release }}
+          INPUT_PLATFORMS: ${{ inputs.platforms }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            VERSION="${INPUT_VERSION:-desktop-latest}"
+            PLATFORMS="${INPUT_PLATFORMS:-all}"
+            if [ "$INPUT_PUBLISH" = "true" ]; then
+              PUBLISH=true
+            else
+              PUBLISH=false
+            fi
+          else
+            VERSION="$REF_NAME"
+            PLATFORMS=all
+            PUBLISH=true
+          fi
+
+          VERSION="$(printf '%s' "$VERSION" | tr -d '[:space:]')"
+          if [ -z "$VERSION" ]; then
+            echo "Version / release tag name is empty." >&2
+            exit 1
+          fi
+          if ! printf '%s' "$VERSION" | grep -Eq '^[A-Za-z0-9._-]+$'; then
+            echo "Version may only contain letters, digits, dots, underscores, and hyphens: $VERSION" >&2
+            exit 1
+          fi
+
+          APP_VERSION=1.0.0
+          if printf '%s' "$VERSION" | grep -Eq '^(desktop-)?v?[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$'; then
+            APP_VERSION="$(printf '%s' "$VERSION" | sed -E 's/^(desktop-)?v?//')"
+          fi
+
+          BUILD_WINDOWS=false
+          BUILD_MACOS=false
+          case "$PLATFORMS" in
+            all)
+              BUILD_WINDOWS=true
+              BUILD_MACOS=true
+              ;;
+            windows)
+              BUILD_WINDOWS=true
+              ;;
+            macos)
+              BUILD_MACOS=true
+              ;;
+            *)
+              echo "Unknown platforms value: $PLATFORMS" >&2
+              exit 1
+              ;;
+          esac
+
+          {
+            echo "version=$VERSION"
+            echo "app_version=$APP_VERSION"
+            echo "publish=$PUBLISH"
+            echo "build_windows=$BUILD_WINDOWS"
+            echo "build_macos=$BUILD_MACOS"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Release tag: $VERSION"
+          echo "App version: $APP_VERSION"
+          echo "Publish release: $PUBLISH"
+          echo "Build Windows: $BUILD_WINDOWS"
+          echo "Build macOS: $BUILD_MACOS"
+
+  windows:
+    name: Windows installers
+    needs: prepare
+    if: needs.prepare.outputs.build_windows == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Confirm Node and Rust versions
+        run: |
+          set -euo pipefail
+          node -v
+          rustc --version
+          cargo --version
+          node -e "const [maj,min]=process.versions.node.split('.').map(Number); if (maj<22 || (maj===22 && min<12)) { console.error('Node.js >= 22.12.0 is required'); process.exit(1); }"
+          rustc --version | awk '{ split($2, v, "."); if (v[1] < 1 || (v[1] == 1 && v[2] < 85)) { print "Rust >= 1.85.0 is required, found " $2; exit 1 } }'
+
+      - name: Install pake-cli
+        run: npm install -g "pake-cli@${PAKE_CLI_VERSION}"
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: pake-windows-${{ env.PAKE_CLI_VERSION }}-${{ runner.os }}-${{ hashFiles('icons/icon-512.png') }}
+          restore-keys: |
+            pake-windows-${{ env.PAKE_CLI_VERSION }}-${{ runner.os }}-
+
+      - name: Package Folio for Windows
+        env:
+          APP_VERSION: ${{ needs.prepare.outputs.app_version }}
+        run: |
+          set -euo pipefail
+          test -f "$FOLIO_ICON"
+          pake --help >/dev/null
+          pake "$FOLIO_URL" \
+            --name "$FOLIO_NAME" \
+            --identifier "$FOLIO_IDENTIFIER" \
+            --icon "$FOLIO_ICON" \
+            --width "$FOLIO_WIDTH" \
+            --height "$FOLIO_HEIGHT" \
+            --min-width 960 \
+            --min-height 640 \
+            --title "$FOLIO_NAME" \
+            --zoom 100 \
+            --app-version "$APP_VERSION" \
+            --targets x64 \
+            --keep-binary \
+            --new-window \
+            --installer-language zh-CN \
+            --json > pake-result.json
+          node -e "const r=require('./pake-result.json'); console.error(JSON.stringify(r,null,2)); if(!r.ok){ process.exit(1); }"
+          ls -la
+
+      - name: Collect Windows installers
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          MSI=""
+          EXE=""
+          if [ -f Folio.msi ]; then
+            MSI=Folio.msi
+          else
+            MSI="$(ls -1 Folio*.msi 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -f Folio.exe ]; then
+            EXE=Folio.exe
+          else
+            EXE="$(ls -1 Folio*.exe 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$MSI" ] || [ ! -f "$MSI" ]; then
+            echo "Windows MSI installer was not produced." >&2
+            ls -la
+            exit 1
+          fi
+          if [ -z "$EXE" ] || [ ! -f "$EXE" ]; then
+            echo "Windows portable EXE was not produced by --keep-binary." >&2
+            ls -la
+            exit 1
+          fi
+          cp "$MSI" "dist/Folio-${VERSION}-windows-x64.msi"
+          cp "$EXE" "dist/Folio-${VERSION}-windows-x64.exe"
+          ls -la dist
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Folio-Windows
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  macos:
+    name: macOS universal DMG
+    needs: prepare
+    if: needs.prepare.outputs.build_macos == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Confirm Node and Rust versions
+        run: |
+          set -euo pipefail
+          node -v
+          rustc --version
+          cargo --version
+          rustup target list --installed
+          node -e "const [maj,min]=process.versions.node.split('.').map(Number); if (maj<22 || (maj===22 && min<12)) { console.error('Node.js >= 22.12.0 is required'); process.exit(1); }"
+          rustc --version | awk '{ split($2, v, "."); if (v[1] < 1 || (v[1] == 1 && v[2] < 85)) { print "Rust >= 1.85.0 is required, found " $2; exit 1 } }'
+
+      - name: Install pake-cli
+        run: npm install -g "pake-cli@${PAKE_CLI_VERSION}"
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: pake-macos-${{ env.PAKE_CLI_VERSION }}-${{ runner.os }}-${{ hashFiles('icons/icon-512.png') }}
+          restore-keys: |
+            pake-macos-${{ env.PAKE_CLI_VERSION }}-${{ runner.os }}-
+
+      - name: Package Folio for macOS
+        env:
+          APP_VERSION: ${{ needs.prepare.outputs.app_version }}
+        run: |
+          set -euo pipefail
+          test -f "$FOLIO_ICON"
+          pake --help >/dev/null
+          # Universal DMG covers Apple Silicon and Intel from the GitHub-hosted macOS runner.
+          pake "$FOLIO_URL" \
+            --name "$FOLIO_NAME" \
+            --identifier "$FOLIO_IDENTIFIER" \
+            --icon "$FOLIO_ICON" \
+            --width "$FOLIO_WIDTH" \
+            --height "$FOLIO_HEIGHT" \
+            --min-width 960 \
+            --min-height 640 \
+            --title "$FOLIO_NAME" \
+            --zoom 100 \
+            --app-version "$APP_VERSION" \
+            --targets universal \
+            --new-window \
+            --json > pake-result.json
+          node -e "const r=require('./pake-result.json'); console.error(JSON.stringify(r,null,2)); if(!r.ok){ process.exit(1); }"
+          ls -la
+
+      - name: Collect macOS installer
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          DMG=""
+          if [ -f Folio.dmg ]; then
+            DMG=Folio.dmg
+          else
+            DMG="$(ls -1 Folio*.dmg 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$DMG" ] || [ ! -f "$DMG" ]; then
+            echo "macOS DMG installer was not produced." >&2
+            ls -la
+            exit 1
+          fi
+          cp "$DMG" "dist/Folio-${VERSION}-macos-universal.dmg"
+          ls -la dist
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Folio-macOS
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    needs: [prepare, windows, macos]
+    if: >
+      always() &&
+      needs.prepare.result == 'success' &&
+      needs.prepare.outputs.publish == 'true' &&
+      (needs.windows.result == 'success' || needs.windows.result == 'skipped') &&
+      (needs.macos.result == 'success' || needs.macos.result == 'skipped') &&
+      (needs.windows.result == 'success' || needs.macos.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows artifacts
+        if: needs.windows.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: Folio-Windows
+          path: dist
+
+      - name: Download macOS artifacts
+        if: needs.macos.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: Folio-macOS
+          path: dist
+
+      - name: Create or update the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          APP_VERSION: ${{ needs.prepare.outputs.app_version }}
+        run: |
+          set -euo pipefail
+          ls -la dist
+          shopt -s nullglob
+          files=(dist/*)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No installers were downloaded for the release." >&2
+            exit 1
+          fi
+
+          {
+            echo "Folio 桌面版（Pake / Tauri）"
+            echo
+            echo "安装包打开的是线上中文版：https://pickman-model.github.io/folio/"
+            echo "GitHub Pages 重新部署后，桌面应用会自动载入新页面，无需重新安装。"
+            echo
+            echo "- Windows：.msi 安装包，以及便携 .exe"
+            echo "- macOS：通用 .dmg（Apple Silicon 与 Intel）"
+            echo
+            echo "当前构建应用版本：${APP_VERSION}"
+            echo
+            echo "桌面 WebView 里 Google 登录可能被拦截，云备份请优先使用 WebDAV。"
+            echo "macOS 若提示无法验证开发者，请在访达中右键应用并选择“打开”。"
+          } > release-notes.md
+
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$VERSION" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$VERSION" --title "Folio Desktop ${VERSION}" --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$VERSION" "${files[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Folio Desktop ${VERSION}" \
+              --notes-file release-notes.md \
+              --target "$GITHUB_SHA"
+          fi
