@@ -521,6 +521,49 @@ function cut(x, text, face, size, room) {
   while (t.length > 1 && width(x, t.join('') + '…', face, size) > room) t = t.slice(0, -1);
   return t.join('').replace(/[\s,.:;·–—-]+$/, '') + '…';
 }
+
+/** CJK on a spine stands upright, top to bottom; Latin stays rotated with the Western spine. */
+const CJK_GLYPH = /[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]/;
+const spineHasCjk = (text) => Array.from(String(text || '')).some((c) => CJK_GLYPH.test(c));
+function spineWidth(x, text, face, size) {
+  if (!spineHasCjk(text)) return width(x, text, face, size);
+  let w = 0;
+  for (const c of Array.from(text)) w += CJK_GLYPH.test(c) ? size * 1.06 : c === ' ' ? size * 0.42 : width(x, c, face, size);
+  return w;
+}
+function spineWrite(x, text, face, size, px, py, align = 0) {
+  if (!spineHasCjk(text)) return write(x, text, face, size, px, py, align);
+  const all = spineWidth(x, text, face, size);
+  let at = px - all * align;
+  const F = FACE[face];
+  for (const c of Array.from(text)) {
+    if (CJK_GLYPH.test(c)) {
+      const adv = size * 1.06;
+      x.save();
+      x.translate(at + adv / 2, py);
+      x.rotate(-Math.PI / 2);
+      x.font = F.font(size);
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.fillText(c, 0, 0);
+      x.restore();
+      at += adv;
+    } else if (c === ' ') {
+      at += size * 0.42;
+    } else {
+      const adv = width(x, c, face, size);
+      write(x, c, face, size, at, py, 0);
+      at += adv;
+    }
+  }
+  return all;
+}
+function spineCut(x, text, face, size, room) {
+  if (spineWidth(x, text, face, size) <= room) return text;
+  let t = Array.from(text);
+  while (t.length > 1 && spineWidth(x, t.join('') + '…', face, size) > room) t = t.slice(0, -1);
+  return t.join('').replace(/[\s,.:;·–—-]+$/, '') + '…';
+}
 /** Break a text into n lines as even as they can be. */
 function evenly(x, text, face, n) {
   const words = text.split(' ');
@@ -619,30 +662,30 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
   const setTitle = (room) => {
     const caps = capitals(main);
     const full = rest ? `${main}: ${rest}` : main;
-    const out = (rows) => ({ rows, long: Math.max(...rows.map((r) => width(x, r.text, r.face, r.size))) });
+    const out = (rows) => ({ rows, long: Math.max(...rows.map((r) => spineWidth(x, r.text, r.face, r.size))) });
     // capitals, with what follows them in italics (beside them, or under them on a thick spine)
     if (rest) {
-      const w = width(x, caps, 'caps', tall);
-      const wr = width(x, rest, 'italic', tall * 0.8);
+      const w = spineWidth(x, caps, 'caps', tall);
+      const wr = spineWidth(x, rest, 'italic', tall * 0.8);
       const next = w + tall * 0.7;
       if (next + wr <= room) return { rows: [{ text: caps, face: 'caps', size: tall, y: 0, dx: 0 }, { text: rest, face: 'italic', size: tall * 0.8, y: 0, dx: next }], long: next + wr };
       const s = tall * 0.86;
-      if (flat > s * 2.5 && w * 0.86 <= room && width(x, rest, 'italic', s * 0.8) <= room) return out([{ text: caps, face: 'caps', size: s, y: -s * 0.57 }, { text: rest, face: 'italic', size: s * 0.8, y: s * 0.52 }]);
-      for (const k of [1, 0.86, 0.74]) if (width(x, full, 'roman', text * k) <= room) return out([{ text: full, face: 'roman', size: text * k, y: 0 }]);
+      if (flat > s * 2.5 && w * 0.86 <= room && spineWidth(x, rest, 'italic', s * 0.8) <= room) return out([{ text: caps, face: 'caps', size: s, y: -s * 0.57 }, { text: rest, face: 'italic', size: s * 0.8, y: s * 0.52 }]);
+      for (const k of [1, 0.86, 0.74]) if (spineWidth(x, full, 'roman', text * k) <= room) return out([{ text: full, face: 'roman', size: text * k, y: 0 }]);
     }
     // the title alone: capitals, then upper and lower case, then in two lines, and smaller only after that
-    for (const s of [1, 0.88]) if (width(x, caps, 'caps', tall * s) <= room) return out([{ text: caps, face: 'caps', size: tall * s, y: 0 }]);
-    for (const s of [1, 0.86, 0.74]) if (width(x, main, 'roman', text * s) <= room) return out([{ text: main, face: 'roman', size: text * s, y: 0 }]);
+    for (const s of [1, 0.88]) if (spineWidth(x, caps, 'caps', tall * s) <= room) return out([{ text: caps, face: 'caps', size: tall * s, y: 0 }]);
+    for (const s of [1, 0.86, 0.74]) if (spineWidth(x, main, 'roman', text * s) <= room) return out([{ text: main, face: 'roman', size: text * s, y: 0 }]);
     const size = text * 0.76;
     if (flat > size * 2.3) {
       const two = evenly(x, main, 'roman', 2);
-      if (two.every((t) => width(x, t, 'roman', size) <= room)) return out(two.map((t, i) => ({ text: t, face: 'roman', size, y: (i - (two.length - 1) / 2) * size * 1.08 })));
+      if (two.every((t) => spineWidth(x, t, 'roman', size) <= room)) return out(two.map((t, i) => ({ text: t, face: 'roman', size, y: (i - (two.length - 1) / 2) * size * 1.08 })));
     }
-    for (const s of [0.66, 0.58]) if (width(x, main, 'roman', text * s) <= room) return out([{ text: main, face: 'roman', size: text * s, y: 0 }]);
-    return out([{ text: cut(x, main, 'roman', text * 0.58, room), face: 'roman', size: text * 0.58, y: 0 }]);
+    for (const s of [0.66, 0.58]) if (spineWidth(x, main, 'roman', text * s) <= room) return out([{ text: main, face: 'roman', size: text * s, y: 0 }]);
+    return out([{ text: spineCut(x, main, 'roman', text * 0.58, room), face: 'roman', size: text * 0.58, y: 0 }]);
   };
   const put = (T, at) => {
-    for (const r of T.rows) write(x, r.text, r.face, r.size, r.dx === undefined ? at + T.long / 2 : at + r.dx, r.y, r.dx === undefined ? 0.5 : 0);
+    for (const r of T.rows) spineWrite(x, r.text, r.face, r.size, r.dx === undefined ? at + T.long / 2 : at + r.dx, r.y, r.dx === undefined ? 0.5 : 0);
   };
 
   // the fullest name that leaves the title its capitals
@@ -653,13 +696,13 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
   let T = null;
   for (const name of who.length ? who : ['']) {
     author = name;
-    aw = name ? width(x, name, 'small', aSize) : 0;
+    aw = name ? spineWidth(x, name, 'small', aSize) : 0;
     T = setTitle(Math.max(run * 0.3, run - aw - gap - (label ? 1.1 * k : 0)));
     if (aw < run * 0.5 && T.rows[0].face === 'caps' && T.rows[0].size > tall * 0.84) break;
   }
   if (aw > run * 0.45) {
-    author = cut(x, author, 'small', aSize, run * 0.45);
-    aw = width(x, author, 'small', aSize);
+    author = spineCut(x, author, 'small', aSize, run * 0.45);
+    aw = spineWidth(x, author, 'small', aSize);
     T = setTitle(run - aw - gap - (label ? 1.1 * k : 0));
   }
   if (label) {
@@ -677,9 +720,9 @@ export function spineArt(meta, look, arc, H, face, aniso, res = 66) {
     x.translate(mid, 0);
     x.rotate(Math.PI / 2);
     put(T, from + pad);
-    if (author) write(x, author, 'small', aSize, from + pad + T.long + gap, 0);
+    if (author) spineWrite(x, author, 'small', aSize, from + pad + T.long + gap, 0);
   } else {
-    if (author) write(x, author, 'small', aSize, from, 0);
+    if (author) spineWrite(x, author, 'small', aSize, from, 0);
     // the title in the middle of what is left
     const a = from + aw + gap;
     put(T, a + (to - a - T.long) / 2);

@@ -3,7 +3,8 @@
 
 import { BookText } from './text.js';
 import { Reader } from './reader.js';
-import { pref, setPref, t, toast, whenApp, watchDom, line, seg } from './fork-kit.js';
+import { pref, setPref, t, toast, whenApp, watchDom, line, chips } from './fork-kit.js';
+import { FONT_CDN, loadFontCss } from './fork-fonts.js';
 
 const FONT_KEY = 'folio.zhFont';
 const LEAD_KEY = 'folio.zhLead';
@@ -37,6 +38,13 @@ const FONTS = {
     cdn: 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css',
     family: 'LXGW WenKai',
     style: 'song',
+  },
+  puhui: {
+    label: 'Alibaba PuHuiTi',
+    local: ['Alibaba PuHuiTi 3.0', 'Alibaba PuHuiTi 3.0 55 Regular', 'AlibabaPuHuiTi', 'PingFang SC', 'Microsoft YaHei'],
+    cdn: FONT_CDN.puhui,
+    family: 'Alibaba PuHuiTi 3.0 55 Regular',
+    style: 'modern',
   },
 };
 
@@ -87,17 +95,7 @@ function localAvailable(name) {
 }
 
 function loadCss(href) {
-  return new Promise((resolve) => {
-    if ([...document.querySelectorAll('link[data-zh-font]')].some((l) => l.href === href)) return resolve(true);
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = href;
-    link.dataset.zhFont = '1';
-    link.onload = () => resolve(true);
-    link.onerror = () => resolve(false);
-    document.head.append(link);
-    setTimeout(() => resolve(false), 4000);
-  });
+  return loadFontCss(href, 'zh-read');
 }
 
 export async function applyZhFont() {
@@ -216,12 +214,12 @@ async function applyToOpenTextBook() {
   }
 }
 
-function fontControls() {
+function fontControls(id = 'zh-font') {
   const wrap = document.createElement('section');
   wrap.id = 'zh-type-row';
   const current = zhFont();
-  const fonts = seg(
-    'zh-font',
+  const fonts = chips(
+    id,
     Object.entries(FONTS).map(([k, v]) => [k, v.label]),
     current,
   );
@@ -257,7 +255,7 @@ function injectUi() {
   if (typePane && !document.getElementById('zh-type-row')) typePane.append(fontControls());
   const settings = document.querySelector('#panel-body [data-pane="app"]');
   if (settings && !document.getElementById('zh-settings-row')) {
-    const box = fontControls();
+    const box = fontControls('zh-font-settings');
     box.id = 'zh-settings-row';
     const lang = document.getElementById('st-lang-row');
     if (lang) lang.after(box);

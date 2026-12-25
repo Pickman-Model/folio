@@ -71,6 +71,23 @@ export function seg(id, options, current) {
   return box;
 }
 
+export function chips(id, options, current) {
+  const box = document.createElement('div');
+  box.className = 'fork-chips';
+  box.id = id;
+  box.setAttribute('role', 'radiogroup');
+  for (const [value, label] of options) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.dataset.value = value;
+    b.textContent = label;
+    b.setAttribute('aria-checked', String(value === current));
+    box.append(b);
+  }
+  return box;
+}
+
 export function watchDom(fn) {
   const tick = () => {
     try {

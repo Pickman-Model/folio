@@ -8,6 +8,19 @@ import { SHELF_Z } from './shelf.js';
 import { roomLight } from './roomlight.js';
 
 const FACES = '"Folio Display", "Folio Serif", "Songti SC", "STSong", "SimSun", "Noto Serif SC", Georgia, serif';
+const faces = () => (typeof window !== 'undefined' && window.folioTitleFaces) || FACES;
+function titleRoom(app) {
+  const panel = typeof document !== 'undefined' && document.getElementById('panel');
+  const open = panel && !panel.hidden;
+  const side = open ? Math.min(panel.getBoundingClientRect().width + 28, app.width * 0.42) : 0;
+  return Math.max(180, app.width - side - 36);
+}
+function titleShift(app) {
+  const panel = typeof document !== 'undefined' && document.getElementById('panel');
+  if (!panel || panel.hidden) return 0;
+  const w = panel.getBoundingClientRect().width;
+  return panel.dataset.side === 'left' ? w * 0.46 : -w * 0.46;
+}
 const STYLES = ['normal', 'italic'];
 const [PAD, UP, DOWN] = [0.16, 1.08, 0.36]; // round the letters in their picture, over and under the line (ems)
 const LOOK = {
@@ -125,7 +138,7 @@ export class Titles {
     for (const t of old.values()) this.drop(t);
     if (!same) this.fresh = Math.max(this.fresh, 0.999);
     this.p = -1;
-    this.measure();
+    this.layout();
   }
 
   /** How large they can be and where they stand: between the bar and the books, wherever those are on this screen. */
@@ -134,13 +147,22 @@ export class Titles {
     if (!shelf) return;
     const top = shelf.headroom();
     const bar = 16 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--t')) || 0);
-    const em = Math.round(clamp(Math.min(W * 0.1, (top - bar) * 0.6), 34, 132));
+    const room = titleRoom(this.app);
+    let em = Math.round(clamp(Math.min(W * 0.1, room * 0.085, (top - bar) * 0.6), 26, 132));
+    const front = this.list[Math.max(0, Math.min(this.list.length - 1, Math.round(shelf.p || 0)))];
+    if (front && front.text) {
+      pen.font = `400 100px ${faces()}`;
+      const raw = pen.measureText(front.text).width / 100;
+      if (raw * em > room) em = Math.max(26, Math.floor(room / Math.max(raw, 0.01)));
+    }
     this.shared.view.value.set(W / 2, H / 2);
     this.shared.line.value = Math.round(top - 18 - em * 0.24 - Math.max(0, top - 190) * 0.12);
     const z = SHELF_Z - 4;
     this.shared.room.value.set(this.app.cameraBase.x, this.app.cameraBase.y, z, this.app.worldPerPx(z));
-    if (em !== this.em) {
+    const most = titleRoom(this.app);
+    if (em !== this.em || most !== this.most) {
       this.em = em;
+      this.most = most;
       for (const t of this.list) this.drop(t);
       this.measure();
     }
@@ -150,20 +172,24 @@ export class Titles {
   measure() {
     if (!this.em) return;
     const { em } = this;
-    const most = this.app.width * 0.92; // (so that its neighbours still show)
+    const most = titleRoom(this.app); // (so that its neighbours still show, and a drawer does not clip it)
     for (const t of this.list) {
-      if (t.w && t.em === em) continue;
+      if (t.w && t.em === em && t.most === most) continue;
       t.em = em;
+      t.most = most;
       let text = t.text;
       const wide = (style, s) => {
-        pen.font = `${style} 400 100px ${FACES}`;
+        pen.font = `${style} 400 100px ${faces()}`;
         return (pen.measureText(s).width * em) / 100;
       };
-      while (text.length > 12 && wide('normal', text) * 0.5 > most) text = text.slice(0, Math.floor(text.length * 0.92)).replace(/[\s,;:.–—-]+$/, '') + '…';
+      // Prefer shrinking the title over cutting it; ellipsis only if it would become unreadably small.
+      if (wide('normal', text) > most / 0.42) {
+        while (text.length > 8 && wide('normal', text) > most / 0.42) text = text.slice(0, Math.floor(text.length * 0.92)).replace(/[\s,;:.–—-]+$/, '') + '…';
+      }
       t.set = text;
       t.w = [wide('normal', text), wide('italic', text)];
       t.at = null; // where each letter begins: measured when it is drawn
-      t.front = Math.min(1, most / t.w[0]);
+      t.front = Math.min(1, most / Math.max(t.w[0], 1));
       t.side = Math.min(this.look.side, t.front * 0.94);
     }
   }
@@ -180,7 +206,7 @@ export class Titles {
     x.fillStyle = '#000';
     x.fillRect(0, 0, c.width, c.height);
     x.fillStyle = '#fff';
-    x.font = `${STYLES[k]} 400 ${em * res}px ${FACES}`;
+    x.font = `${STYLES[k]} 400 ${em * res}px ${faces()}`;
     x.fillText(t.set, pad * res, UP * em * res);
     const tex = new THREE.CanvasTexture(c);
     tex.format = THREE.RedFormat;
@@ -195,7 +221,7 @@ export class Titles {
     const letters = [...t.set];
     const n = letters.length;
     const at = STYLES.map((style) => {
-      pen.font = `${style} 400 100px ${FACES}`;
+      pen.font = `${style} 400 100px ${faces()}`;
       let s = '';
       return [0, ...letters.map((l) => (pen.measureText((s += l)).width * em) / 100)];
     });
@@ -284,6 +310,8 @@ export class Titles {
     const { em } = this;
     for (let i = from; i <= to; i++) {
       const t = list[i];
+      if (!t.w) this.measure();
+      if (!t.w) continue;
       t.f = smoothstep(0, 1, clamp(1 - Math.abs(i - at), 0, 1));
       t.size = lerp(t.side, t.front, t.f);
       // its letters stand up one after the other, the one nearest the front first
@@ -302,8 +330,8 @@ export class Titles {
     const order = [...spots.keys()].sort((a, b) => Math.abs(a - at) - Math.abs(b - at));
     for (const i of order) {
       const t = list[i];
-      const c = spots.get(i);
-      const seen = Math.abs(c) - t.long / 2 < edge;
+      const c = spots.get(i) + titleShift(app);
+      const seen = Math.abs(c) - t.long / 2 < edge + 40;
       if (!seen) {
         if (t.mesh) t.mesh.visible = false;
         continue;
@@ -340,7 +368,9 @@ export class Titles {
       const g = this.away;
       const size = t.size * (1 - 0.5 * g * t.f);
       q.run.value.set(c - (t.long * size) / t.size / 2 + side * g * app.width * 0.35, size, g * t.f * em * 0.9 + this.fresh * -0.12 * em, deep);
-      q.show.value = lerp(pale, 1, t.f) * (1 - this.fresh) * (1 - smoothstep(0.1, t.f > 0.5 ? 0.95 : 0.7, g));
+      const panel = document.getElementById('panel');
+      const fade = panel && !panel.hidden && t.f > 0.5 ? 0.72 : 1;
+      q.show.value = lerp(pale, 1, t.f) * (1 - this.fresh) * (1 - smoothstep(0.1, t.f > 0.5 ? 0.95 : 0.7, g)) * fade;
       q.chosen.value = t.f;
       t.mesh.visible = q.show.value > 0.004;
     }

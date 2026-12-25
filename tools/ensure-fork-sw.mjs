@@ -15,6 +15,9 @@ const EXTRA = [
   'js/sticky-notes.js',
   'js/md-export.js',
   'js/cloud-sync.js',
+  'js/fork-fonts.js',
+  'js/fork-papers.js',
+  'js/fork-shelves.js',
 ];
 const path = 'sw.js';
 if (!existsSync(path)) {

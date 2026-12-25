@@ -136,6 +136,16 @@ Object.assign(PAPER_TYPES, SKINS);
 export const reliefOf = (type) => SHEETS[type] || SHEETS.wove;
 export const PAPER_ORDER = ['wove', 'bright', 'antique', 'laid', 'bible', 'news', 'coated'];
 
+/** Fork papers: add a type the renderer can resolve (sheet maps, ink soak, pile). */
+export function registerPaper(key, spec, extras = {}) {
+  if (!key || !spec) return;
+  PAPER_TYPES[key] = spec;
+  if (!PAPER_ORDER.includes(key)) PAPER_ORDER.push(key);
+  if (extras.sheet) SHEETS[key] = extras.sheet;
+  if (extras.printed) PRINTED[key] = extras.printed;
+  if (extras.pile != null) PILE[key] = extras.pile;
+}
+
 // the ends of the sliders
 export const GSM_RANGE = [20, 300];
 const WHITE = new THREE.Color('#f8f9fb'); // brilliant, a touch cool (optical brighteners)

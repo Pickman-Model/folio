@@ -317,8 +317,8 @@ function toneSeg(id) {
     id,
     [
       ['original', 'Original'],
-      ['sepia', 'Eye-care beige'],
-      ['night', 'Night invert'],
+      ['sepia', 'Sepia'],
+      ['night', 'Night'],
     ],
     pageTone(),
   );
