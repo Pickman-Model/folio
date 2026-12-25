@@ -2,51 +2,77 @@
 
 这是从上游 [proclus381/folio](https://github.com/proclus381/folio) Fork 而来的仓库 [Pickman-Model/folio](https://github.com/Pickman-Model/folio)。原作是一款可离线使用的三维书架与阅读器，支持 PDF、EPUB 与纯文本，并带有荧光笔、钢笔和铅笔批注。
 
-本分支在尽量少改上游核心代码的前提下，增加了三项能力，方便日后继续合并上游更新。
+本分支在尽量少改上游核心代码的前提下增加阅读与备份能力，方便日后继续合并上游更新。新增逻辑放在独立模块中，上游文件只保留少量挂钩。
 
 ## 新增特性
 
 ### 1. 简体中文本地化（zh-CN）
 
-- 默认界面为简体中文，覆盖工具栏、空书架、添加书籍、分组排序、灯光与房间、跳页、划词菜单、批注工具、书籍详情、设置、备份提示、Toast、帮助手势与快捷键等用户可见文案。
-- 翻译集中在独立模块 `js/i18n-zh.js`，由 `js/folio-fork.js` 在原应用启动前加载。上游几十个 `js/*.js` 文件几乎不用改，降低 `git merge` / `rebase` 冲突。
-- 打开 **设置**，可在 **简体中文** 与 **English** 之间切换（选择会记在浏览器本地）。
-- 中文界面使用系统字体回退：`PingFang SC`、`Hiragino Sans GB`、`Microsoft YaHei`、`Noto Sans SC` 等，以在 Windows、macOS、iOS 浏览器中保持清晰，并尽量不破坏原版拟物风格。
+- 默认界面为简体中文。翻译集中在 `js/i18n-zh.js`。
+- 打开 **设置**，可在 **简体中文** 与 **English** 之间切换。
 
 ### 2. 纯平视角（0° 平铺阅读）
 
-上游阅读器默认把展开的书本倾斜约 **−22°**（见 `js/reader-common.js` 的阅读俯仰角）。本分支增加 **纯平视角** 开关：
+- **灯光与房间**、**设置** 中可开关；快捷键 **F**；状态记在 `folio.flat`。
 
-- 打开后，展开的书页以 **0° 正俯视** 平铺显示，减轻透视倾斜造成的变形。
-- 关闭后恢复原版 3D 倾斜视角。
-- 开关位置：**灯光与房间** 弹窗、**设置** 面板。
-- 快捷键：**F**（不与现有快捷键冲突）。
-- 状态记在 `localStorage` 的 `folio.flat` 中。
-- 翻页、手势、滚轮/捏合缩放平移、划词、手写批注、阅读放大镜与灯光渲染在两种视角下都应可继续使用。
+### 3. 中文字体、行距、复制与搜索
 
-实现上只把 `READ_PITCH` 改成可切换的活绑定，并在 `js/flat-view.js` 中处理开关、记忆与重新拟合画面。
+- 文本书（EPUB / TXT / MD）的排版面板和设置中可选：**系统默认**、**思源宋体**、**思源黑体**、**霞鹜文楷**。优先使用本机字体，缺省时再尝试在线字体；离线失败时回退到系统字体，不会报错。
+- 中文行距可调，并随文本书重新排版。状态记在 `localStorage`。
+- 划词复制中文时去掉跨行和字距造成的多余空格，保留中英文之间和英文单词之间的合理空格。
+- 书内搜索对全角/半角标点和中文间空格做归一化，提高中文命中率。
 
-### 3. 跟随上游自动同步
+模块：`js/zh-reading.js`。
 
-工作流文件：`.github/workflows/sync-upstream.yml`。
+### 4. 单页 / 双页、裁白边、页面颜色、快捷键
 
-- 支持在 GitHub **Actions** 页手动运行（`workflow_dispatch`）。
-- 也会每日定时检查上游 [https://github.com/proclus381/folio](https://github.com/proclus381/folio) 的 `main` 分支。
-- 上游有新提交时，会尝试合并并打开 Pull Request；无冲突时还会把干净的合并快进到本仓库 `main`。
-- **不会** 强制推送覆盖本地改动。若出现冲突，会留下 PR，请人工解决后再合并。
-- 合并成功后会运行 `tools/ensure-fork-sw.mjs`，把本分支新增文件重新写入 `sw.js` 离线缓存并更新版本号，避免浏览器继续使用旧缓存。
+- **单页居中 / 双页摊开**：灯光与房间、设置中切换并持久化。单页时每次翻过一页，左右页可连续切换。原版双页 3D 模式保持不变。
+- **PDF 自动裁白边**：检测四周浅色留白后放大正文；关闭后立即恢复完整页边。会尽量避开页码和注释带。
+- **页面颜色**：原色 / 护眼米黄 / 夜间柔和反色，只作用于书页图像，工具栏保持可读。
+- 快捷键：**J** / **K** 翻页；**+**（**=**）/ **-** 缩放；**0** 复位缩放；**B** 切换当前页书签。原有 **F**、**M**、**L**、**/** 不变。帮助页已列出这些键。
 
-建议在仓库 **Settings → Actions → General** 中允许工作流读写仓库并创建 Pull Request。
+模块：`js/page-layout.js`、`js/pdf-enhance.js`、`js/fork-keys.js`。
+
+### 5. 文字便签与 Markdown 导出
+
+- 阅读工具栏或划词菜单中的 **文字便签**：点击页面添加，图钉可再打开编辑或删除。按书、页码和相对坐标存在本地。
+- 书籍详情或阅读笔记中可 **导出笔记（Markdown）**，包含书名、书签、按页排序的高亮和便签。
+- 整库 ZIP 备份会带上便签；从备份恢复时会合并便签。
+
+模块：`js/sticky-notes.js`、`js/md-export.js`。
+
+### 6. WebDAV 与 Google Drive 云备份
+
+设置面板中可配置：
+
+- **WebDAV**：服务器地址（如坚果云 `https://dav.jianguoyun.com/dav/`）、用户名、应用密码（可仅本次会话或记住在本机）、远程路径（默认 `Folio/folio-backup.zip`）。提供测试连接、上传、恢复，并显示云端备份时间与大小。
+- **Google Drive**：使用 Google Identity Services 的浏览器 Token Client，只申请 `https://www.googleapis.com/auth/drive.file`。仓库中不包含任何 Client Secret。需自行填写 OAuth Client ID（记在 `localStorage`）。
+
+Google Cloud 简明步骤：
+
+1. 打开 [Google Cloud Console](https://console.cloud.google.com/) → APIs & Services → Credentials，创建 **OAuth client ID**，类型选 **Web application**。
+2. 在 **Authorized JavaScript origins** 中加入实际访问来源，例如 `https://pickman-model.github.io`，本地调试可加 `http://127.0.0.1:8080`。
+3. 启用 **Google Drive API**，把 Client ID 粘贴到 Folio 设置中，再点 **连接 Google 账号**。备份文件位于云端硬盘的 `Folio/folio-backup.zip`。
+
+**CORS 说明：** 纯前端页面直接访问 WebDAV 时，若服务器未返回允许本站来源的 CORS 头，浏览器会拦截请求。这不是 Folio 账号错误。可改用支持 CORS 的网盘/代理，或先在本机下载 ZIP 再手动上传。Google Drive API 本身允许浏览器跨域，但仍需正确的授权来源和用户同意。
+
+模块：`js/cloud-sync.js`。备份仍复用上游的 `makeBackup` / `openBackup` / `restoreBackup`。
+
+### 7. 跟随上游自动同步
+
+工作流：`.github/workflows/sync-upstream.yml`。合并后运行 `tools/ensure-fork-sw.mjs`，把本分支文件写回 `sw.js`。
+
+## 本分支文件
+
+`js/folio-fork.js`、`js/i18n-zh.js`、`js/flat-view.js`、`js/fork-kit.js`、`js/zh-reading.js`、`js/page-layout.js`、`js/pdf-enhance.js`、`js/fork-keys.js`、`js/sticky-notes.js`、`js/md-export.js`、`js/cloud-sync.js`、`css/folio-fork.css`。
+
+合并上游时请留意：`index.html`、`sw.js`、`js/reader-common.js`、`js/reader-fit.js`、`js/shelfdeco.js`、`js/titles.js`、`js/textures.js`、`css/app.css`。
 
 ## 开启 GitHub Pages
 
-本应用是纯静态站点，根目录已包含 `.nojekyll`。
-
-1. 打开本仓库的 **Settings → Pages**。
-2. **Build and deployment** 的 Source 选 **Deploy from a branch**。
-3. Branch 选 `main`，文件夹选 `/ (root)`，保存。
-4. 等待部署完成后，用 Pages 提供的 `https://<用户名>.github.io/folio/` 访问。
-5. 若更新后仍看到旧界面，请强制刷新，或在开发者工具中注销旧的 Service Worker。
+1. **Settings → Pages**，Source 选 **Deploy from a branch**。
+2. Branch 选 `main`，文件夹选 `/ (root)`。
+3. 用 `https://<用户名>.github.io/folio/` 访问。更新后如仍是旧界面，请强制刷新或注销旧的 Service Worker。
 
 本地预览：
 
@@ -54,20 +80,12 @@
 python3 -m http.server 8080
 ```
 
-然后打开 `http://127.0.0.1:8080/?dev`（加上 `?dev` 可避免 Service Worker 挡住正在修改的文件）。
+然后打开 `http://127.0.0.1:8080/?dev`。
 
 ## 如何同步上游
 
-### 在 GitHub 上
-
-1. 打开 **Actions → Sync upstream**。
-2. 点击 **Run workflow**。
-3. 若生成了同步 PR，检查差异后合并。
-
-### 在本地
-
 ```bash
-git remote add upstream https://github.com/proclus381/folio.git   # 只需做一次
+git remote add upstream https://github.com/proclus381/folio.git
 git fetch upstream
 git checkout main
 git merge upstream/main
@@ -77,8 +95,6 @@ git commit -m "Keep fork files in the offline cache after upstream sync"
 git push origin main
 ```
 
-合并时请特别留意这些本分支改过的文件：`index.html`、`sw.js`、`js/reader-common.js`、`js/reader-fit.js`、`js/shelfdeco.js`、`js/titles.js`、`js/textures.js`、`css/app.css`。本分支自己的文件是 `js/folio-fork.js`、`js/i18n-zh.js`、`js/flat-view.js`、`css/folio-fork.css`。
-
 ## 许可与来源
 
-功能与视觉仍以上游 Folio 为准。本 README 只说明此 Fork 增加的中文化、纯平视角与同步方式。
+功能与视觉仍以上游 Folio 为准。本 README 只说明此 Fork 增加的能力与同步方式。
