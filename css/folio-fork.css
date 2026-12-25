@@ -1,0 +1,25 @@
+/* Fork extras: Chinese fallbacks and the few controls this fork adds. Upstream css/app.css stays untouched. */
+
+html[lang='zh-CN'] body {
+  font-family: var(--ui);
+  letter-spacing: 0.01em;
+}
+
+html[lang='zh-CN'] #panel,
+html[lang='zh-CN'] .pop,
+html[lang='zh-CN'] #bar,
+html[lang='zh-CN'] #tray,
+html[lang='zh-CN'] #empty,
+html[lang='zh-CN'] #toast {
+  font-family: var(--ui);
+}
+
+#lp-flat,
+#st-flat-row,
+#st-lang-row {
+  margin-top: 8px;
+}
+
+#st-lang {
+  min-width: 148px;
+}

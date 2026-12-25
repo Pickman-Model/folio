@@ -34,8 +34,8 @@
 :root {
   --bg: #e6e3db;
   --fg: #1a1917;
-  --ui: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
-  --serif: 'Folio Serif', 'Iowan Old Style', Georgia, serif;
+  --ui: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans', sans-serif;
+  --serif: 'Folio Serif', 'Iowan Old Style', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', Georgia, serif;
   --flag: #d3252e;
   --t: env(safe-area-inset-top, 0px);
   --b: env(safe-area-inset-bottom, 0px);

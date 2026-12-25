@@ -6,8 +6,8 @@ import { hash01, rng, clamp } from './anim.js';
 import { defaultBinding } from './binding.js';
 
 export const FONTS = {
-  caps: '"Folio Caps", "Folio Serif", Georgia, serif',
-  serif: '"Folio Serif", "Iowan Old Style", Georgia, serif',
+  caps: '"Folio Caps", "Folio Serif", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Georgia, serif',
+  serif: '"Folio Serif", "Iowan Old Style", "Songti SC", "STSong", "SimSun", Georgia, serif',
 };
 
 // Binding cloths, sampled from the kinds of colours seen on the reference shelf.
