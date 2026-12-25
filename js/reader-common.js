@@ -2,7 +2,12 @@
 import * as THREE from 'three';
 
 export const DEG = Math.PI / 180;
-export const READ_PITCH = -22 * DEG;
+/** The original reading tilt (−22°). Flat view sets `READ_PITCH` to 0; see js/flat-view.js. */
+export const READ_TILT = -22 * DEG;
+export let READ_PITCH = READ_TILT;
+export function setReadPitch(pitch) {
+  READ_PITCH = pitch;
+}
 
 export const _v = new THREE.Vector3();
 export const _q = new THREE.Quaternion();

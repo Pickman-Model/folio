@@ -201,7 +201,7 @@ function holderGeometry(w, h) {
  */
 export function makeLabel(text, h, { strong = false } = {}) {
   // set like the books' own spines: capitals and small capitals, well apart
-  const t = text;
+  const t = (typeof window !== 'undefined' && window.folioT ? window.folioT(String(text || '')) : text) || text;
   const px = 128; // canvas pixels per world unit of height
   const H = Math.round(h * px);
   const probe = canvas(8, 8).getContext('2d');

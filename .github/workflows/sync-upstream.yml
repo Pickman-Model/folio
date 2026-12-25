@@ -1,0 +1,98 @@
+name: Sync upstream
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily at 03:17 UTC
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch upstream
+        run: |
+          git remote add upstream https://github.com/proclus381/folio.git
+          git fetch upstream main
+          git checkout main
+          git pull --ff-only origin main || true
+
+      - name: Compare with upstream
+        id: compare
+        run: |
+          UP=$(git rev-parse upstream/main)
+          echo "upstream=$UP" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$UP" HEAD; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "Upstream is already contained in this fork."
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "Upstream has new commits."
+          fi
+
+      - name: Merge upstream
+        id: merge
+        if: steps.compare.outputs.needed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          BRANCH="sync/upstream-$(date -u +%Y%m%d-%H%M%S)"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          git checkout -b "$BRANCH"
+          if git merge --no-ff --no-edit upstream/main; then
+            echo "conflict=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "conflict=true" >> "$GITHUB_OUTPUT"
+            git merge --abort || true
+          fi
+
+      - name: Keep fork files in the offline cache
+        if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'false'
+        run: node tools/ensure-fork-sw.mjs
+
+      - name: Commit cache list if it changed
+        if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'false'
+        run: |
+          git add sw.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Keep fork files in the offline cache after upstream sync"
+          fi
+
+      - name: Open a pull request
+        if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="${{ steps.merge.outputs.branch }}"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "同步上游 proclus381/folio" \
+            --body "上游 \`proclus381/folio\` 的 \`main\` 有新提交，已无冲突合并到 \`$BRANCH\`。确认无误后合并到 \`main\`。" || true
+
+      - name: Fast-forward main when the merge is clean
+        if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'false'
+        continue-on-error: true
+        run: |
+          git checkout main
+          git merge --ff-only "${{ steps.merge.outputs.branch }}"
+          git push origin main
+
+      - name: Ask for a manual merge when there are conflicts
+        if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "同步上游时出现冲突，需要人工处理" \
+            --body "上游 \`proclus381/folio\` 的 \`main\`（${{ steps.compare.outputs.upstream }}）与本仓库冲突。请在本地执行 \`git fetch upstream && git merge upstream/main\`，解决冲突后提交。请勿强制推送覆盖本仓库改动。合并后请运行 \`node tools/ensure-fork-sw.mjs\` 更新离线缓存。"
