@@ -62,11 +62,19 @@ Google Cloud 简明步骤：
 
 工作流：`.github/workflows/sync-upstream.yml`。合并后运行 `tools/ensure-fork-sw.mjs`，把本分支文件写回 `sw.js`。GitHub 不会因为 `GITHUB_TOKEN` 推送到 `main` 而自动部署 Pages，所以同步成功后工作流会再请求一次 Pages 构建（站点仍从 `main` 分支根目录发布）。
 
+### 8. 界面字体、纸张、书架与三维细节
+
+- 界面默认使用阿里巴巴普惠体（中文模式），展示标题可选得意黑、钉钉进步体。字体经 CDN 分片异步加载，失败时回退系统字体。
+- 中文阅读字体增加阿里巴巴普惠体，设置里改为两列按钮，避免挤成多行。
+- 纸张增加道林纸、宣纸、竹纸、羊皮纸、墨灰夜读纸；中文模式下预览使用中文样张。
+- 主界面书架条可切换、新建、重命名、删除书架；右键书籍可移至书架。每个书架可设强调色与背景。
+- 中文书脊汉字直立竖排；长书名随窗口与侧栏缩放，避免裁切。
+
 ## 本分支文件
 
-`js/folio-fork.js`、`js/i18n-zh.js`、`js/flat-view.js`、`js/fork-kit.js`、`js/zh-reading.js`、`js/page-layout.js`、`js/pdf-enhance.js`、`js/fork-keys.js`、`js/sticky-notes.js`、`js/md-export.js`、`js/cloud-sync.js`、`css/folio-fork.css`。
+`js/folio-fork.js`、`js/i18n-zh.js`、`js/flat-view.js`、`js/fork-kit.js`、`js/zh-reading.js`、`js/page-layout.js`、`js/pdf-enhance.js`、`js/fork-keys.js`、`js/sticky-notes.js`、`js/md-export.js`、`js/cloud-sync.js`、`js/fork-fonts.js`、`js/fork-papers.js`、`js/fork-shelves.js`、`css/folio-fork.css`。
 
-合并上游时请留意：`index.html`、`sw.js`、`js/reader-common.js`、`js/reader-fit.js`、`js/shelfdeco.js`、`js/titles.js`、`js/textures.js`、`css/app.css`。
+合并上游时请留意：`index.html`、`sw.js`、`js/reader-common.js`、`js/reader-fit.js`、`js/shelfdeco.js`、`js/titles.js`、`js/stamping.js`、`js/paper.js`、`js/textures.js`、`css/app.css`。
 
 ## 开启 GitHub Pages
 
