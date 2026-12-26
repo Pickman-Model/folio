@@ -128,6 +128,10 @@ export async function resetBook(book, fileBlob, made, marks = null, coverBlob = 
   });
 }
 
+export function putCover(id, blob) {
+  return tx(['covers'], 'readwrite', t => { t.objectStore('covers').put({ id, blob }); commit(t); });
+}
+
 export function getCover(id) {
   return tx(['covers'], 'readonly', (t) => reqP(t.objectStore('covers').get(id))).then((r) => r && r.blob);
 }

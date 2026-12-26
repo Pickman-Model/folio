@@ -941,6 +941,7 @@ export class Reader {
     // your place is where you were reading: a look elsewhere doesn't move it
     const at = this.finger || this;
     this.meta.spread = at.s;
+    this.meta.v4Page = this.pageHere(at.s, at.side);
     if (this.solo) this.meta.side = at.side;
     else delete this.meta.side;
     // zoomed in, also the spot of the page

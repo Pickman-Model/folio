@@ -1,0 +1,25 @@
+name: Verify Folio V4
+on:
+  push:
+    branches: [main]
+    paths: ['js/**','css/**','tests/**','tools/**','index.html','sw.js','.github/workflows/verify-v4.yml']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/v4-core.test.mjs
+      - run: node tools/ensure-fork-sw.mjs && git diff --exit-code -- sw.js
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/v4-browser.mjs
+      - run: node tests/v4-offline.mjs

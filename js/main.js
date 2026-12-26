@@ -15,6 +15,7 @@ import { UI } from './ui.js';
 import { Loupe } from './loupe.js';
 import * as store from './store.js';
 import { makeBackup, openBackup, restoreBackup } from './backup.js';
+import { previewRestore } from './v4-core.js';
 import { importFiles, exportAnnotated, folderShelves, filesFromDrop } from './library.js';
 import { fromFor, fromOf, relay } from './leaves.js';
 import { openPdf, renderPageToCanvas, samplePages, TONE_V } from './pdfdoc.js';
@@ -553,6 +554,12 @@ class App {
    * A book made from a text is set in another way (textbook.js); lying open, it stays open at your place. step(0 … 1).
    */
   resetText(id, choice, step = null) {
+    // Page-coordinate sticky notes are not text anchors. Reflowing them onto a differently paginated PDF
+    // would silently place them on the wrong passages, so leave original book intact.
+    try {
+      const notes=JSON.parse(localStorage.getItem('folio.notes.'+id)||'[]');
+      if(notes.some(n=>n&&!n.deleted)) return Promise.reject(new Error(localStorage.getItem('folio.lang')==='en'?'Export and remove page-position notes before changing this book layout.':'该书有按页定位的便签。为避免错位，请先导出便签，移除后再重新排版。'));
+    }catch{}
     const go = () => this.resetNow(id, choice, step);
     const run = (this.resetting || Promise.resolve()).then(go, go); // (one after another)
     this.resetting = run;
@@ -985,6 +992,12 @@ class App {
     return this.queueImport(1, async () => {
       const back = await openBackup(file);
       if (!back) return this.ui.toast('That is not a Folio backup', 5000);
+      const pre=previewRestore(back.lib,back.parts,this.metas);
+      const zh=localStorage.getItem('folio.lang')!=='en';
+      const details=zh? `恢复预览：新增 ${pre.added}，合并 ${pre.joined}，缺失 ${pre.missing}，版式冲突 ${pre.conflicts}，笔迹 ${pre.annotations}，便签 ${pre.notes}。` :
+        `Restore preview: ${pre.added} new, ${pre.joined} joined, ${pre.missing} missing, ${pre.conflicts} layout conflicts, ${pre.annotations} strokes, ${pre.notes} notes.`;
+      const missing=pre.missingTitles.slice(0,8).join('、');
+      if(!window.confirm(details+(missing?'\n'+missing:'')+'\n'+(zh?'继续合并？现有书籍不会删除。':'Continue merging? Existing books will not be deleted.')))return;
       this.saveNow();
       const res = await restoreBackup(back, this.metas, (i, n, title) => this.ui.toast(title, 60000, (i + 0.5) / n));
       if (res.settings) {
@@ -995,7 +1008,8 @@ class App {
       const parts = [`${res.added.length} added`];
       if (res.joined) parts.push(`${res.joined} already here`);
       if (res.lost.length) parts.push(`missing: ${res.lost.slice(0, 2).join(', ')}${res.lost.length > 2 ? ` and ${res.lost.length - 2} more` : ''}`);
-      this.ui.toast(parts.join(', '), res.lost.length ? 9000 : 3000);
+      if(res.conflicts?.length)parts.push((zh?'版式不一致，部分批注需复核，原备份请保留：':'Layout conflicts; retain original backup: ')+res.conflicts.slice(0,4).join('、'));
+      this.ui.toast(parts.join(', '), res.lost.length||res.conflicts?.length ? 9000 : 3000);
       if (this.reader.isOpen) {
         this.metas = await store.listBooks().then((all) => all.map((m) => this.metas.find((x) => x.id === m.id) || m)); // (the open book stays the same object)
         this.libraryDirty = true;

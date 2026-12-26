@@ -1,6 +1,6 @@
 // After an upstream merge, put this fork's extra files back into sw.js and bump VERSION.
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 
 const EXTRA = [
   'css/folio-fork.css',
@@ -18,7 +18,11 @@ const EXTRA = [
   'js/fork-fonts.js',
   'js/fork-papers.js',
   'js/fork-shelves.js',
+  'js/v4-core.js','js/v4-library.js','js/v4-reader.js',
+  'vendor/pdf-lib/pdf-lib.esm.min.js',
 ];
+// PDF CMaps are required for offline Chinese and mixed-script documents.
+for(const file of readdirSync('vendor/pdfjs/cmaps')) if(file.endsWith('.bcmap')) EXTRA.push('vendor/pdfjs/cmaps/'+file);
 const path = 'sw.js';
 if (!existsSync(path)) {
   console.error('sw.js is missing');
@@ -43,7 +47,7 @@ files.sort((a, b) => {
 const hash = createHash('sha256');
 for (const f of files) {
   hash.update(f);
-  if (f !== './' && existsSync(f)) hash.update(readFileSync(f));
+  if (f !== './') { if(!existsSync(f))throw Error('Missing offline asset '+f); hash.update(readFileSync(f)); } else hash.update(readFileSync('index.html'));
 }
 const version = hash.digest('hex').slice(0, 12);
 

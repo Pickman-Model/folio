@@ -76,30 +76,37 @@ export async function zip(files, step = () => {}) {
 }
 
 /** What is in an archive: Map(name → Blob), slices of it. (Repacked by another program, its files may be squeezed: undone.) */
-export async function unzip(file) {
+export async function unzip(file, { verify = false } = {}) {
   const view = async (a, b) => new DataView(await file.slice(Math.max(0, a), b).arrayBuffer());
   const tail = await view(file.size - 66000, file.size);
   let e = tail.byteLength - 22;
   while (e >= 0 && tail.getUint32(e, true) !== 0x06054b50) e--;
   if (e < 0) throw new Error('not a ZIP file');
+  let expectedCount = tail.getUint16(e + 10, true);
   let size = tail.getUint32(e + 12, true);
   let dir = tail.getUint32(e + 16, true);
   if (e >= 20 && tail.getUint32(e - 20, true) === 0x07064b50) {
     const at = Number(tail.getBigUint64(e - 12, true));
     const v = await view(at, at + 56);
+    expectedCount = Number(v.getBigUint64(32,true));
     size = Number(v.getBigUint64(40, true));
     dir = Number(v.getBigUint64(48, true));
   }
+  if(verify&&(!Number.isSafeInteger(dir)||!Number.isSafeInteger(size)||dir<0||size<0||dir+size>file.size||expectedCount>100000))throw Error("Invalid ZIP directory");
   const d = await view(dir, dir + size);
   const out = new Map();
   const dec = new TextDecoder();
-  for (let p = 0; p + 46 <= d.byteLength && d.getUint32(p, true) === 0x02014b50; ) {
+  let count=0,p=0;
+  for (; p + 46 <= d.byteLength && d.getUint32(p, true) === 0x02014b50; ) {
+    count++;
     const how = d.getUint16(p + 10, true);
+    const expectedCrc = d.getUint32(p + 16, true);
     let len = d.getUint32(p + 20, true);
     let full = d.getUint32(p + 24, true);
     const n = d.getUint16(p + 28, true);
     const x = d.getUint16(p + 30, true);
     let from = d.getUint32(p + 42, true);
+    if(verify&&p+46+n+x+d.getUint16(p+32,true)>d.byteLength)throw Error("Invalid ZIP entry");
     const name = dec.decode(new Uint8Array(d.buffer, d.byteOffset + p + 46, n));
     for (let q = p + 46 + n, end = q + x; q + 4 <= end; q += 4 + d.getUint16(q + 2, true)) {
       if (d.getUint16(q, true) !== 1) continue;
@@ -111,12 +118,17 @@ export async function unzip(file) {
     }
     p += 46 + n + x + d.getUint16(p + 32, true);
     if (name.endsWith('/')) continue;
+    if(verify&&(!Number.isSafeInteger(from)||from+30>file.size||len<0))throw Error("Invalid ZIP entry offset");
     const h = await view(from, from + 30);
+    if(verify&&h.getUint32(0,true)!==0x04034b50)throw Error("Invalid ZIP local header");
     const start = from + 30 + h.getUint16(26, true) + h.getUint16(28, true);
+    if(verify&&(!Number.isSafeInteger(len)||start+len>dir))throw Error("Invalid ZIP payload");
     let blob = file.slice(start, start + len);
     if (how === 8) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
-    else if (how) continue;
+    else if (how) { if (verify) throw new Error('Unsupported ZIP compression'); continue; }
+    if (verify && (out.has(name) || blob.size !== full || await crc32(blob) !== expectedCrc)) throw new Error('ZIP checksum or duplicate entry error: '+name);
     out.set(name, blob);
   }
+  if(verify&&(count!==expectedCount||p!==d.byteLength))throw Error("Invalid ZIP directory entry count");
   return out;
 }

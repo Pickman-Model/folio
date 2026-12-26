@@ -555,6 +555,12 @@ export function lookFor(choice, story) {
     look.lead = Math.max(look.lead * 1.16, 1.5);
     look.indent = look.apart ? 0 : 2;
     look.indentFirst = !look.apart;
+    // Explicit Chinese layout preset overrides style defaults; retain old behavior when absent.
+    if(['compact','indent','spaced'].includes(choice.zhParagraph)){
+      look.apart=choice.zhParagraph==='spaced'?0.8:0;
+      look.indent=choice.zhParagraph==='indent'?2:0;
+      look.indentFirst=choice.zhParagraph==='indent';
+    }
     look.leadCaps = false;
     look.initial = 0;
     look.hang = 0.5;

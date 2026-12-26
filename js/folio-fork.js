@@ -13,6 +13,8 @@ import { bootCloudSync } from './cloud-sync.js';
 import { bootForkFonts } from './fork-fonts.js';
 import { bootForkPapers } from './fork-papers.js';
 import { bootForkShelves } from './fork-shelves.js';
+import { bootV4Library } from './v4-library.js';
+import { bootV4Reader } from './v4-reader.js';
 
 applyPitchFromPref();
 bootI18n();
@@ -26,3 +28,6 @@ bootStickyNotes();
 bootMdExport();
 bootCloudSync();
 bootForkShelves();
+
+bootV4Library();
+bootV4Reader();

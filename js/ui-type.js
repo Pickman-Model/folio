@@ -172,7 +172,7 @@ export class TypeUI {
     } catch (err) {
       if (!t.again) {
         console.error(err);
-        this.toast('It could not be set like this', 5000);
+        this.toast(err.message || 'It could not be set like this', 5000);
         t.choice = { ...meta.text.choice, style: meta.text.style };
       }
     }

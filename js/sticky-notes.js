@@ -1,6 +1,7 @@
 // Sticky notes on a page: pin, edit, delete. Stored locally by book, page and relative place.
 
-import { openBackup } from './backup.js';
+
+import { mergeNotes } from './v4-core.js';
 import { pref, setPref, t, toast, whenApp, watchDom, typingTarget } from './fork-kit.js';
 
 const PREFIX = 'folio.notes.';
@@ -17,7 +18,7 @@ function keyOf(id) {
   return PREFIX + id;
 }
 
-export function notesOf(id) {
+function noteRecords(id) {
   try {
     const raw = localStorage.getItem(keyOf(id));
     const list = raw ? JSON.parse(raw) : [];
@@ -27,8 +28,12 @@ export function notesOf(id) {
   }
 }
 
+export function notesOf(id) { return noteRecords(id).filter(n=>n && !n.deleted); }
+
 function saveNotes(id, list) {
-  setPref(keyOf(id), JSON.stringify(list));
+  const active=new Set(list.map(n=>n.id));
+  const tombstones=noteRecords(id).filter(n=>n.deleted&&!active.has(n.id));
+  setPref(keyOf(id), JSON.stringify([...list,...tombstones]));
 }
 
 export function allNotes() {
@@ -84,16 +89,9 @@ function backupIdMap(lib, localMetas, beforeMetas) {
 }
 
 function mergeNoteList(id, incoming) {
-  const have = notesOf(id);
-  const seen = new Set(have.map((n) => n && n.id).filter(Boolean));
-  for (const n of incoming) {
-    if (n && n.id && !seen.has(n.id)) {
-      have.push(n);
-      seen.add(n.id);
-    }
-  }
-  saveNotes(id, have);
-  return have;
+  const merged=mergeNotes(noteRecords(id),incoming);
+  setPref(keyOf(id),JSON.stringify(merged));
+  return merged;
 }
 
 export function mergeNotesFromSettings(settings, lib = null, localMetas = null, beforeMetas = null) {
@@ -107,7 +105,8 @@ export function mergeNotesFromSettings(settings, lib = null, localMetas = null, 
       const incoming = JSON.parse(v);
       if (!Array.isArray(incoming)) continue;
       const oldId = k.slice(PREFIX.length);
-      const id = idMap.get(oldId) || oldId;
+      const id = idMap.get(oldId);
+      if (!id || !liveIds.has(id)) continue;
       mergeNoteList(id, incoming);
       // Notes restored under a previous backup id should follow the local book, unless that id still belongs to another book.
       if (id !== oldId && !liveIds.has(oldId)) {
@@ -146,6 +145,7 @@ function closeEditor() {
 function openEditor(note, x, y) {
   closeEditor();
   editing = note.id;
+  const editBookId=bookId();
   const box = document.createElement('div');
   box.id = 'note-edit';
   box.innerHTML = `<textarea aria-label="${t('Note')}" rows="5"></textarea>
@@ -165,12 +165,14 @@ function openEditor(note, x, y) {
     const act = e.target.closest('[data-act]');
     if (!act) return;
     const id = bookId();
-    if (!id) return;
+    if (!id || id!==editBookId) {closeEditor();return;}
     const list = notesOf(id);
     const i = list.findIndex((n) => n.id === note.id);
     if (act.dataset.act === 'del') {
-      if (i >= 0) list.splice(i, 1);
-      saveNotes(id, list);
+      if (i >= 0) {
+        list[i]={id:note.id,deleted:true,updated:new Date().toISOString()};
+        saveNotes(id,list);
+      }
       closeEditor();
       paint();
       toast('Note deleted', 1400);
@@ -189,18 +191,20 @@ function openEditor(note, x, y) {
 function paint() {
   const root = ensureLayer();
   const r = window.folio && window.folio.reader;
-  root.replaceChildren();
   if (!r || !r.isOpen || r.phase !== 'reading') {
     root.hidden = true;
+    if(root.childElementCount)root.replaceChildren();
+    root.dataset.sig="";
     return;
   }
   root.hidden = false;
   const id = r.meta.id;
   const pages = new Set(Object.values(r.spreadPages()).filter(Boolean));
-  for (const note of notesOf(id)) {
-    if (!pages.has(note.page)) continue;
-    const px = r.pagePx(note.page, note.u, note.v);
-    if (!px) continue;
+  const pins=notesOf(id).filter(n=>pages.has(n.page)).map(note=>[note,r.pagePx(note.page,note.u,note.v)]).filter(([,px])=>px);
+  const sig=JSON.stringify(pins.map(([note,px])=>[id,note.id,note.text,Math.round(px[0]),Math.round(px[1])]));
+  if(root.dataset.sig===sig)return;
+  root.dataset.sig=sig;root.replaceChildren();
+  for (const [note,px] of pins) {
     const pin = document.createElement('button');
     pin.type = 'button';
     pin.className = 'note-pin';
@@ -303,30 +307,8 @@ function bindCanvas() {
   });
 }
 
-function wrapBackupRestore() {
-  const app = window.folio;
-  const orig = app.bringBack.bind(app);
-  app.bringBack = async (file) => {
-    let lib = null;
-    let settings = null;
-    const before = snapshotMetas(app.metas);
-    try {
-      const opened = await openBackup(file.slice ? file.slice() : file);
-      lib = opened && opened.lib;
-      settings = lib && lib.settings;
-    } catch {
-      /* original path will toast */
-    }
-    const result = await orig(file);
-    mergeNotesFromSettings(settings, lib, snapshotMetas(app.metas), before);
-    paint();
-    return result;
-  };
-}
-
 export function bootStickyNotes() {
   whenApp(() => {
-    wrapBackupRestore();
     injectTool();
     bindCanvas();
     watchDom(() => {

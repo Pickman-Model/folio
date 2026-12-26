@@ -1,6 +1,7 @@
 // Cloud backup: WebDAV and Google Drive. Reuses Folio's ZIP backup; no secrets live in the repo.
 
-import { makeBackup, openBackup } from './backup.js';
+import { makeBackup } from './backup.js';
+import { versionedName } from './v4-core.js';
 import { bytesLabel, pref, setPref, t, timeLabel, toast, whenApp, watchDom } from './fork-kit.js';
 
 const DAV = {
@@ -38,6 +39,7 @@ function corsHint(err) {
 }
 
 async function davFetch(conf, url, opt = {}) {
+  if (new URL(url).protocol !== 'https:' && new URL(url).hostname !== 'localhost' && new URL(url).hostname !== '127.0.0.1') throw new Error('WebDAV requires HTTPS');
   const headers = new Headers(opt.headers || {});
   headers.set('Authorization', 'Basic ' + btoa(unescape(encodeURIComponent(`${conf.user}:${conf.pass}`))));
   const res = await fetch(url, { ...opt, headers, mode: 'cors' });
@@ -78,8 +80,6 @@ async function makeLocalBackup() {
 
 async function restoreFromBlob(blob) {
   const file = new File([blob], 'folio-backup.zip', { type: 'application/zip' });
-  const opened = await openBackup(file);
-  if (!opened) throw new Error(t('That is not a Folio backup'));
   await window.folio.bringBack(file);
 }
 
@@ -123,6 +123,10 @@ async function uploadDav() {
     toast('Uploading backup…', 60000, 0.1);
     await ensureDavDir(conf);
     const file = await makeLocalBackup();
+    // Preserve a uniquely named historical snapshot before changing the latest pointer.
+    const snap = versionedName(conf.path,new Date(),crypto.randomUUID().slice(0,8));
+    const history = await davFetch(conf,davHref(conf,snap),{method:'PUT',headers:{'Content-Type':'application/zip','If-None-Match':'*'},body:file});
+    if(!history.ok)throw new Error('Could not preserve backup history: '+history.status);
     const res = await davFetch(conf, davHref(conf, conf.path), { method: 'PUT', headers: { 'Content-Type': 'application/zip' }, body: file });
     if (!res.ok) throw new Error(`${t('WebDAV error')} ${res.status}`);
     toast('Backup uploaded', 2200);
@@ -130,6 +134,39 @@ async function uploadDav() {
   } catch (err) {
     toast(corsHint(err), 7000);
   }
+}
+
+async function davHistory() {
+  const conf=davConf();
+  if(!conf.url||!conf.user||!conf.pass)return toast('Fill in the WebDAV server, user name and password.',3000);
+  try {
+    const dir=conf.path.split('/').slice(0,-1).join('/');
+    const base=conf.path.split('/').pop().replace(/\.zip$/i,'');
+    const res=await davFetch(conf,davHref(conf,dir?dir+'/':''),{method:'PROPFIND',headers:{Depth:'1','Content-Type':'application/xml'},body:'<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:getlastmodified/><d:getcontentlength/></d:prop></d:propfind>'});
+    if(!res.ok&&res.status!==207)throw Error('WebDAV '+res.status);
+    const xml=new DOMParser().parseFromString(await res.text(),'application/xml');
+    const server=new URL(davHref(conf,dir?dir+'/':''));
+    const files=[...xml.getElementsByTagNameNS('*','href')].map(x=>{
+      try{return new URL(x.textContent,server)}catch{return null}
+    }).filter(u=>u&&u.origin===server.origin&&u.pathname.startsWith(server.pathname))
+    .filter(u=>{const name=decodeURIComponent(u.pathname.split('/').pop());return name.startsWith(base+'-')&&name.endsWith('.zip')})
+    .sort((a,b)=>b.pathname.localeCompare(a.pathname));
+    const selected=await chooseSnapshot(files.map(u=>({label:decodeURIComponent(u.pathname.split('/').pop()),value:u.href})));
+    if(!selected)return;
+    const got=await davFetch(conf,selected,{method:'GET'});if(!got.ok)throw Error('WebDAV '+got.status);
+    await restoreFromBlob(await got.blob());
+  }catch(e){toast(corsHint(e),6000)}
+}
+function chooseSnapshot(items) {
+  if(!items.length){toast(t('No backup history'),3000);return Promise.resolve(null)}
+  return new Promise(resolve=>{
+    const dialog=document.createElement('dialog');dialog.className='v4-dialog';
+    const title=document.createElement('h2');title.textContent=t('Backup history');dialog.append(title);
+    const list=document.createElement('div');list.className='v4-history';
+    for(const item of items){const b=document.createElement('button');b.className='btn';b.textContent=item.label;b.onclick=()=>{resolve(item.value);dialog.close()};list.append(b)}
+    const close=document.createElement('button');close.className='btn';close.textContent=t('Cancel');close.onclick=()=>dialog.close();
+    dialog.append(list,close);document.body.append(dialog);dialog.addEventListener('close',()=>{dialog.remove();resolve(null)},{once:true});dialog.showModal();
+  });
 }
 
 async function downloadDav() {
@@ -244,6 +281,12 @@ async function uploadDrive() {
     toast('Uploading backup…', 60000, 0.1);
     const file = await makeLocalBackup();
     const { folder, file: existing } = await driveFile();
+    const snap=versionedName('folio-backup.zip',new Date(),crypto.randomUUID().slice(0,8));
+    const history=await driveApi('/drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:snap,parents:[folder]})});
+    if(!history.ok)throw new Error('Could not create backup history');
+    const hist=await history.json();if(!hist.id)throw new Error('Missing historical file id');
+    const snapshot=await driveApi(`/upload/drive/v3/files/${hist.id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/zip'},body:file});
+    if(!snapshot.ok)throw Error('Could not upload backup history');
     let id = existing && existing.id;
     if (!id) {
       const made = await driveApi('/drive/v3/files', {
@@ -266,6 +309,24 @@ async function uploadDrive() {
   } catch (err) {
     toast(String(err.message || err), 6000);
   }
+}
+
+async function driveHistory(){
+  try{
+    const folder=await driveFolder();
+    const q=encodeURIComponent(`name contains 'folio-backup-' and '${folder}' in parents and trashed=false`);
+    const found=[];
+    let pageToken='';
+    do {
+      const resp=await driveApi(`/drive/v3/files?q=${q}&fields=nextPageToken,files(id,name,size)&pageSize=100&orderBy=createdTime%20desc${pageToken?'&pageToken='+encodeURIComponent(pageToken):''}`);
+      if(!resp.ok)throw Error('Google Drive '+resp.status);
+      const batch=await resp.json();found.push(...(batch.files||[]).filter(f=>Number(f.size)>0&&f.name.endsWith('.zip')));
+      pageToken=batch.nextPageToken||'';
+    }while(pageToken);
+    const id=await chooseSnapshot(found.map(f=>({label:f.name,value:f.id})));
+    if(!id)return;const resp=await driveApi(`/drive/v3/files/${id}?alt=media`);if(!resp.ok)throw Error('Google Drive '+resp.status);
+    await restoreFromBlob(await resp.blob());
+  }catch(e){toast(String(e.message||e),6000)}
 }
 
 async function downloadDrive() {
@@ -311,7 +372,7 @@ function inject() {
   box.id = 'cloud-sync';
   const conf = davConf();
   box.innerHTML = `<h3>${t('Cloud backup')}</h3>
-    <p class="quiet">${t('WebDAV and Google Drive keep one ZIP of this library. Browser CORS rules may block some WebDAV hosts.')}</p>`;
+    <p class="quiet">${t('Each upload keeps a dated snapshot as well as the latest ZIP. Credentials are excluded. WebDAV may be blocked by browser CORS rules.')}</p>`;
   const dav = document.createElement('div');
   dav.className = 'cloud-block';
   dav.innerHTML = `<h4>WebDAV</h4>`;
@@ -334,7 +395,7 @@ function inject() {
   dav.append(remember);
   const davBtns = document.createElement('div');
   davBtns.className = 'cloud-btns';
-  davBtns.append(btn('dav-test', t('Test connection')), btn('dav-up', t('Upload backup to the cloud')), btn('dav-down', t('Restore from the cloud')));
+  davBtns.append(btn('dav-test', t('Test connection')), btn('dav-up', t('Upload backup to the cloud')), btn('dav-down', t('Restore from the cloud')),btn('dav-history',t('Backup history')));
   const davStatus = document.createElement('p');
   davStatus.className = 'quiet';
   davStatus.id = 'dav-status';
@@ -348,7 +409,7 @@ function inject() {
   gd.append(field('gd-client', t('Google OAuth Client ID'), 'text', pref(GD.client, ''), 'xxxxx.apps.googleusercontent.com'));
   const gdBtns = document.createElement('div');
   gdBtns.className = 'cloud-btns';
-  gdBtns.append(btn('gd-connect', t('Connect Google account')), btn('gd-up', t('Upload backup to Google Drive')), btn('gd-down', t('Restore from Google Drive')));
+  gdBtns.append(btn('gd-connect', t('Connect Google account')), btn('gd-up', t('Upload backup to Google Drive')), btn('gd-down', t('Restore from Google Drive')),btn('gd-history',t('Backup history')));
   const gdStatus = document.createElement('p');
   gdStatus.className = 'quiet';
   gdStatus.id = 'gd-status';
@@ -384,6 +445,8 @@ function inject() {
     saveDav();
     downloadDav();
   });
+  document.getElementById('dav-history').addEventListener('click',()=>{saveDav();davHistory()});
+  document.getElementById('gd-history').addEventListener('click',driveHistory);
   document.getElementById('gd-client').addEventListener('change', () => setPref(GD.client, document.getElementById('gd-client').value.trim()));
   document.getElementById('gd-connect').addEventListener('click', connectDrive);
   document.getElementById('gd-up').addEventListener('click', uploadDrive);

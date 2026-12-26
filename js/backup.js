@@ -7,9 +7,10 @@ import { openPdf } from './pdfdoc.js';
 import * as store from './store.js';
 import { carry, setAlike } from './textbook.js';
 import { unzip, zip } from './zip.js';
+import { portableSettings, mergeStrokes, mergeNotes, matchBook } from './v4-core.js';
 
 const VERSION = 1;
-const NOT_KEPT = /^folio\.(hint\.|test)/;
+const NOTES = 'folio.notes.';
 
 /** → a File. `step(i, n, title)` as it goes. */
 export async function makeBackup(metas, step = () => {}) {
@@ -20,7 +21,7 @@ export async function makeBackup(metas, step = () => {}) {
   for (const m of metas) {
     const kept = await store.getMade(m.id);
     const pdf = kept && kept.blob;
-    if (!pdf) continue;
+    if (!pdf) throw new Error('Book file missing: '+(m.title||m.id));
     const base = [m.author, m.title].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 110) || m.id;
     let name = base;
     for (let k = 2; names.has(name.toLowerCase()); k++) name = `${base} (${k})`;
@@ -40,12 +41,13 @@ export async function makeBackup(metas, step = () => {}) {
     if (its.size) marks[m.id] = [...its];
   }
   const settings = {};
+  const savedIds=new Set(books.map(b=>b.id));
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k.startsWith('folio.') && !NOT_KEPT.test(k)) settings[k] = localStorage.getItem(k);
+    if (k.startsWith('folio.')&&(!k.startsWith(NOTES)||savedIds.has(k.slice(NOTES.length)))) settings[k] = localStorage.getItem(k);
   }
   const made = new Date();
-  const json = new Blob([JSON.stringify({ folio: VERSION, made: made.toISOString(), books, marks, shelves: loadShelves(), settings })], { type: 'application/json' });
+  const json = new Blob([JSON.stringify({ folio: VERSION, made: made.toISOString(), books, marks, shelves: loadShelves(), settings: portableSettings(settings) })], { type: 'application/json' });
   const out = await zip([{ name: 'library.json', blob: json }, ...files], (i) => step(i, files.length + 1, i ? files[i - 1].title : ''));
   const day = [made.getFullYear(), made.getMonth() + 1, made.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
   return new File([out], `Folio ${day}.zip`, { type: 'application/zip' });
@@ -54,7 +56,7 @@ export async function makeBackup(metas, step = () => {}) {
 /** Is this file a backup? → what is in it, or null. */
 export async function openBackup(file) {
   try {
-    const parts = await unzip(file);
+    const parts = await unzip(file, { verify: true });
     const json = parts.get('library.json');
     if (!json) return null;
     const lib = JSON.parse(await json.text());
@@ -72,7 +74,7 @@ export async function openBackup(file) {
  */
 export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
   const fresh = !metas.length;
-  const res = { added: [], joined: 0, lost: [], settings: false, marked: [] };
+  const res = { added: [], joined: 0, lost: [], settings: false, marked: [], conflicts: [] };
   const shelves = loadShelves();
   const shelfOf = new Map(); // the backup's shelf → the one here
   const shelfFor = (id, name) => {
@@ -86,14 +88,22 @@ export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
   };
   if (fresh) for (const s of lib.shelves || []) if (s && s.id) shelfFor(s.id, s.name);
   const here = new Map(metas.filter((m) => m.fingerprint).map((m) => [m.fingerprint, m]));
+  const idMap = new Map();
   const ids = new Set(metas.map((m) => m.id));
   let i = 0;
   for (const { file, made, ...was } of lib.books) {
     step(i++, lib.books.length, was.title);
     const marks = new Map((lib.marks || {})[was.id] || []);
-    const mine = here.get(was.fingerprint) || metas.find((m) => m.id === was.id && m.size === was.size);
+    const mine = matchBook(was, metas) || (was.fingerprint && here.get(was.fingerprint));
     if (mine) {
-      if (await join(mine, was, marks, { pdf: parts.get(file), map: made && parts.get(made.map) })) res.marked.push(mine.id);
+      const sameLayout=mine.pages===was.pages && (!!mine.text===!!was.text) && (!mine.text||setAlike(mine,was));
+      const incompatible=!!mine.text!==!!was.text||(!mine.text&&!was.text&&mine.pages!==was.pages);
+      const result=incompatible?null:await join(mine,was,marks,{pdf:parts.get(file),map:made&&parts.get(made.map)});
+      if(result===null){res.conflicts.push(was.title||was.id);continue;}
+      if(result)res.marked.push(mine.id);
+      // Reflowed text can map anchored ink via carry(), but arbitrary sticky-note positions cannot safely be copied.
+      if(sameLayout)idMap.set(was.id,mine.id);
+      else if(lib.settings?.[NOTES+was.id])res.conflicts.push(was.title||was.id);
       res.joined++;
       continue;
     }
@@ -111,11 +121,23 @@ export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
     await store.addBook(meta, new Blob([await pdf.arrayBuffer()], { type: 'application/pdf' }), cover && new Blob([await cover.arrayBuffer()], { type: 'image/jpeg' }), await madeOf(made, parts));
     for (const [page, strokes] of marks) await store.putMarks(meta.id, page, strokes);
     if (meta.fingerprint) here.set(meta.fingerprint, meta);
+    idMap.set(was.id, meta.id);
     res.added.push(meta);
   }
   if (fresh && res.added.length) {
-    for (const [k, v] of Object.entries(lib.settings || {})) if (k.startsWith('folio.') && !NOT_KEPT.test(k)) localStorage.setItem(k, v);
+    for (const [k,v] of Object.entries(portableSettings(lib.settings))) if (!k.startsWith(NOTES)) localStorage.setItem(k,v);
     res.settings = true;
+  }
+  // Resolve note IDs using the actual restore result, before a fresh-profile reload.
+  // Do not attach source-only or unmatched notes to an unrelated local book.
+  for (const [k,v] of Object.entries(portableSettings(lib.settings))) {
+    if (!k.startsWith(NOTES)) continue;
+    const id=idMap.get(k.slice(NOTES.length));
+    if (!id) continue;
+    try {
+      const incoming=JSON.parse(v), local=JSON.parse(localStorage.getItem(NOTES+id)||'[]');
+      if (Array.isArray(incoming)&&Array.isArray(local)) localStorage.setItem(NOTES+id,JSON.stringify(mergeNotes(local,incoming)));
+    } catch {}
   }
   saveShelves(shelves);
   return res;
@@ -131,12 +153,12 @@ async function join(mine, was, marks, theirs) {
   if (mine.text && was.text && !setAlike(mine, was)) {
     // the same text, set in another way: its places and marks are where the words are here
     const own = await store.getMade(mine.id);
-    if (!own || !own.map || !theirs.pdf || !theirs.map) return false;
+    if (!own || !own.map || !theirs.pdf || !theirs.map) return null;
     const doc = await openPdf(await own.blob.arrayBuffer());
     try {
       const gone = await carry({ meta: was, marks, blob: theirs.pdf, map: JSON.parse(await theirs.map.text()) }, { doc, map: own.map, rtl: !!mine.rtl, pages: mine.pages });
       marks = gone.marks || new Map();
-      was = { ...was, spread: gone.spread ?? mine.spread, bookmarks: gone.bookmarks, flagNames: gone.flagNames };
+      was = { ...was, v4Page: undefined, spread: gone.spread ?? mine.spread, bookmarks: gone.bookmarks, flagNames: gone.flagNames };
     } finally {
       doc.destroy();
     }
@@ -146,18 +168,26 @@ async function join(mine, was, marks, theirs) {
   const names = { ...(was.flagNames || {}), ...(mine.flagNames || {}) };
   if (Object.keys(names).length) mine.flagNames = names;
   if (!mine.own && was.own) mine.own = was.own;
+  mine.tags = [...new Set([...(mine.tags||[]),...(was.tags||[])])];
+  if(mine.favorite===undefined) mine.favorite=!!was.favorite;
+  if(!mine.v4Status && was.v4Status) mine.v4Status=was.v4Status;
   if ((was.openedAt || 0) > (mine.openedAt || 0)) {
     mine.spread = was.spread;
     mine.openedAt = was.openedAt;
+    if(was.v4Page)mine.v4Page=was.v4Page;
   }
   await store.putBook(mine);
   let added = 0;
   if (marks.size) {
     const have = await store.getMarks(mine.id);
     for (const [page, strokes] of marks)
-      if (!have.has(page)) {
-        await store.putMarks(mine.id, page, strokes);
-        added++;
+      {
+        const previous=have.get(page)||[];
+        const merged=mergeStrokes(previous,strokes);
+        if(merged.length!==previous.length){
+          await store.putMarks(mine.id,page,merged);
+          added++;
+        }
       }
   }
   return added > 0;

@@ -5,9 +5,11 @@ import { BookText } from './text.js';
 import { Reader } from './reader.js';
 import { pref, setPref, t, toast, whenApp, watchDom, line, chips } from './fork-kit.js';
 import { FONT_CDN, loadFontCss } from './fork-fonts.js';
+import { keepChoice, newChoice } from './textbook.js';
 
 const FONT_KEY = 'folio.zhFont';
 const LEAD_KEY = 'folio.zhLead';
+const PARAGRAPH_KEY='folio.zhParagraph';
 const HAN = /[\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 
@@ -202,14 +204,14 @@ async function applyToOpenTextBook() {
   const meta = app && ((app.reader.isOpen && app.reader.meta) || app.currentMeta && app.currentMeta());
   if (!meta || !meta.text) return;
   const spec = FONTS[zhFont()];
-  const choice = { ...(meta.text.choice || {}), lead: zhLead() };
+  const choice = { ...(meta.text.choice || {}), lead: zhLead(),zhParagraph:pref(PARAGRAPH_KEY,'indent') };
   if (spec.style) choice.style = spec.style;
   try {
     toast('Setting the book again…', 8000);
     await app.resetText(meta.id, choice);
     toast('Type updated', 1600);
   } catch (err) {
-    toast('Could not change the type', 3000);
+    toast(err.message || 'Could not change the type', 5000);
     console.warn(err);
   }
 }
@@ -232,7 +234,12 @@ function fontControls(id = 'zh-font') {
   lead.step = '1';
   lead.value = String(zhLead());
   lead.setAttribute('aria-label', 'Chinese line spacing');
-  wrap.append(line('Chinese typeface', fonts), line('Chinese line spacing', lead));
+  const para=document.createElement('select');
+  const labels=pref('folio.lang','zh-CN')==='en'?[['indent','First-line indent'],['spaced','Paragraph spacing'],['compact','Compact']]:[['indent','首行缩进'],['spaced','段落留白'],['compact','紧凑']];
+  for(const [v,label] of labels){const opt=document.createElement('option');opt.value=v;opt.textContent=label;para.append(opt);}
+  para.value=pref(PARAGRAPH_KEY,'indent');
+  para.addEventListener('change',()=>{setPref(PARAGRAPH_KEY,para.value);keepChoice({...newChoice(),zhParagraph:para.value});applyToOpenTextBook()});
+  wrap.append(line('Chinese typeface', fonts), line('Chinese line spacing', lead),line(pref('folio.lang','zh-CN')==='en'?'Paragraph style':'段落版式',para));
   fonts.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-value]');
     if (!b) return;

@@ -391,6 +391,10 @@ const ZH = {
   Highlights: '高亮',
   '(no words)': '（无文字）',
   '(empty note)': '（空白便签）',
+  'Backup history': '历史备份',
+  'No backup history': '尚无历史备份',
+  'Each upload keeps a dated snapshot as well as the latest ZIP. Credentials are excluded. WebDAV may be blocked by browser CORS rules.': '每次上传保留独立的时间快照及最新 ZIP；凭证不进入备份。部分 WebDAV 服务受跨域限制。',
+  'Cancel': '取消',
   'Cloud backup': '云端备份',
   'WebDAV and Google Drive keep one ZIP of this library. Browser CORS rules may block some WebDAV hosts.':
     'WebDAV 与 Google Drive 可保存这一书库的 ZIP 备份。部分 WebDAV 服务可能被浏览器的跨域（CORS）规则拦截。',

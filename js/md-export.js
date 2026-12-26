@@ -4,6 +4,8 @@ import { flagsOf } from './markers.js';
 import { notesOn } from './textmarks.js';
 import * as store from './store.js';
 import { wordsUnder } from './words.js';
+import { openPdf } from './pdfdoc.js';
+import { readPage } from './text.js';
 import { notesOf } from './sticky-notes.js';
 import { downloadBlob, t, toast, whenApp, watchDom } from './fork-kit.js';
 
@@ -17,30 +19,36 @@ function colorName(c) {
   return `rgb(${r},${g},${b})`;
 }
 
-async function highlightLines(meta, reader) {
+export async function highlightLines(meta, reader=null) {
   const marks = reader && reader.isOpen && reader.meta.id === meta.id && reader.ink ? reader.ink.marks : await store.getMarks(meta.id);
   const lines = [];
   const pages = [...marks.keys()].sort((a, b) => a - b);
-  for (const page of pages) {
+  let doc=null;
+  try { for (const page of pages) {
     const strokes = marks.get(page) || [];
-    const groups = notesOn(strokes, 0.7);
+    const groups = notesOn(strokes, meta.aspect||0.7);
     for (const g of groups.filter((x) => x.color)) {
       let text = (g.strokes || []).map((s) => s.t).filter(Boolean).join(' ');
       if (!text && reader && reader.text) {
         const packed = reader.text.words(page, null);
         if (packed) text = (g.strokes || []).map((s) => wordsUnder(packed, s)).filter(Boolean).join(' ');
       }
+      if (!text) {
+        try {
+          if(!doc){const file=await store.getFile(meta.id);if(file)doc=await openPdf(await file.arrayBuffer());}
+          if(doc){const packed=await readPage(doc,page,meta.aspect||0.7);text=(g.strokes||[]).map(s=>wordsUnder(packed,s)).filter(Boolean).join(' ');}
+        }catch{}
+      }
       if (!text) text = t('(no words)');
       lines.push({ page, color: colorName(g.color), text });
     }
-  }
+  } } finally { if(doc) await doc.destroy(); }
   return lines;
 }
 
-export async function exportMarkdown(meta = null) {
+export async function markdownFor(meta) {
   const app = window.folio;
-  meta = meta || (app.reader.isOpen ? app.reader.meta : app.currentMeta && app.currentMeta());
-  if (!meta) return toast('Open a book first', 2000);
+  if(!meta)return '';
   const reader = app.reader.isOpen && app.reader.meta.id === meta.id ? app.reader : null;
   const flags = flagsOf(meta);
   const highs = await highlightLines(meta, reader);
@@ -49,6 +57,8 @@ export async function exportMarkdown(meta = null) {
   const md = [];
   md.push(`# ${title}`);
   if (meta.author) md.push(`*${meta.author}*`);
+  if(meta.fileName)md.push(`Source: ${meta.fileName}`);
+  if(meta.tags?.length)md.push(`Tags: ${meta.tags.join(', ')}`);
   md.push('');
   md.push(`## ${t('Bookmarks')}`);
   if (!flags.length) md.push(`- ${t('None')}`);
@@ -62,10 +72,24 @@ export async function exportMarkdown(meta = null) {
   if (!notes.length) md.push(`- ${t('None')}`);
   else for (const n of notes) md.push(`- p. ${n.page}: ${n.text || t('(empty note)')}`);
   md.push('');
-  const blob = new Blob([md.join('\n')], { type: 'text/markdown;charset=utf-8' });
+  return md.join('\n');
+}
+
+export async function exportMarkdown(meta=null) {
+ const app=window.folio;meta=meta||(app.reader.isOpen?app.reader.meta:app.currentMeta());
+ if(!meta)return toast('Open a book first',2000);
+ const title=meta.title||'Folio';
+ const blob=new Blob([await markdownFor(meta)],{type:'text/markdown;charset=utf-8'});
   const name = `${title.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'folio'}-notes.md`;
   downloadBlob(blob, name);
   toast('Notes exported', 1800);
+}
+
+export async function exportLibraryMarkdown(metas) {
+ const chunks=[];
+ for(const meta of metas)chunks.push(await markdownFor(meta));
+ downloadBlob(new Blob([chunks.join('\n\n---\n\n')],{type:'text/markdown;charset=utf-8'}),'Folio-library-notes.md');
+ toast('Notes exported',1800);
 }
 
 function button() {
