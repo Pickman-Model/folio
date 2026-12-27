@@ -109,7 +109,7 @@ export async function openNotes(app=window.folio){
   q.oninput=book.onchange=type.onchange=date.onchange=render;
   for(const m of app.metas){
     if(!d.open)return;
-    for(const n of notesOf(m.id))entries.push({...n,meta:m,kind:'note'});
+    for(const n of notesOf(m.id,m))entries.push({...n,meta:m,kind:'note'});
     try{for(const h of await highlightLines(m,app.reader.isOpen&&app.reader.meta.id===m.id?app.reader:null))entries.push({...h,meta:m,kind:'highlight'})}catch{}
     render();
   }
@@ -123,7 +123,7 @@ export function bootV4Library(){
   watchDom(()=>{
     const pane=document.querySelector('#panel-body [data-pane="app"]');if(!pane||pane.querySelector('#v4-about'))return;
     const section=el('section');section.id='v4-about';
-    section.append(el('h3','', 'Folio V4'),el('p','v4-muted',tr('阅读与知识沉淀 · 书籍与笔记保存在此浏览器 / WebView 的本地 IndexedDB。桌面和浏览器数据不会自动互通。','Reading & knowledge · books and notes are stored in this browser/WebView profile. Desktop and browser libraries are independent.')));
+    section.append(el('h3','', 'Folio V4.1'),el('p','v4-muted',tr('阅读与知识沉淀 · 书籍与笔记保存在此浏览器 / WebView 的本地 IndexedDB。桌面和浏览器数据不会自动互通。','Reading & knowledge · books and notes are stored in this browser/WebView profile. Desktop and browser libraries are independent.')));
     const storage=el('p','v4-muted',tr('正在读取存储状态…','Checking storage…'));section.append(storage);pane.append(section);
     Promise.all([navigator.storage?.estimate?.(),navigator.storage?.persisted?.()]).then(([est,persisted])=>{if(!est)return;storage.textContent=tr('本地已用约 ','Local storage ~')+Math.round((est.usage||0)/1048576)+' MB · '+(persisted?tr('已获得持久存储','Persistent storage granted'):tr('建议定期导出备份','Regular backup recommended'))}).catch(()=>{});
    });

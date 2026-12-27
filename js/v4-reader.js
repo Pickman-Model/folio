@@ -1,10 +1,10 @@
 // Scroll reading is an independent, lazy, read-only view of the original stored PDF.
 // Edit/erase annotations in the established 3D reader; no alternate annotation coordinate system.
 import * as store from './store.js';
-import { openPdf, renderPageToCanvas } from './pdfdoc.js';
+import { openBookPdf, renderPageToCanvas } from './pdfdoc.js';
 import { drawStroke, strokeLook } from './ink.js';
 import { notesOf } from './sticky-notes.js';
-import { validMargins } from './v4-core.js';
+import { validMargins, pdfCount } from './v4-core.js';
 import { pref, setPref, whenApp, watchDom } from './fork-kit.js';
 import { setPageMode } from './page-layout.js';
 import { setFlat, applyPitchFromPref } from './flat-view.js';
@@ -21,7 +21,7 @@ export async function openScrollReader(meta,app=window.folio){
  const dialog=el('dialog','v4-scroll-reader'),head=el('header','v4-scroll-head'),controls=el('div','v4-controls');
  const title=el('strong','v4-scroll-title',meta.title||''),status=el('p','v4-muted',tr('正在打开…','Opening…'));
  const viewport=el('div','v4-scroll-pages');dialog.append(head,controls,status,viewport);
- let doc=null,closed=false,observer=null,revision=0,serial=Promise.resolve(),current=Math.max(1,Math.min(meta.pages||1,meta.v4Page||(app.reader.isOpen&&app.reader.meta.id===meta.id?app.reader.pageHere():2*(meta.spread||0)+fromOf(meta)-1))),pages=[];
+ let doc=null,closed=false,observer=null,revision=0,serial=Promise.resolve(),current=Math.max(1,Math.min(pdfCount(meta)||1,meta.v4Page||(app.reader.isOpen&&app.reader.meta.id===meta.id?app.reader.pageHere():2*(meta.spread||0)+fromOf(meta)-1))),pages=[],displayPages=[];
  let fit=meta.v4Reader?.fit==='page'?'page':'width',zoom=Number(meta.v4Reader?.zoom)||1;
  zoom=Math.max(.75,Math.min(2,zoom));let margins=validMargins(meta.v4Reader?.margins)||[0,0,0,0];
  let immersive=false,dirty=false,scrollT=null;
@@ -31,7 +31,7 @@ export async function openScrollReader(meta,app=window.folio){
    if(!dirty)return;
    meta.v4Page=current;meta.openedAt=Date.now();meta.v4Reader={fit,zoom,margins:[...margins]};
    // Store place without changing an ongoing 3D reader's native geometry.
-   if(!app.reader.isOpen||app.reader.meta.id!==meta.id){meta.spread=spreadOf(fromOf(meta),current);meta.side=onRight(fromOf(meta),current)?1:0;}
+   if(!app.reader.isOpen||app.reader.meta.id!==meta.id){const inside=Math.min(meta.pages,current);meta.spread=spreadOf(fromOf(meta),inside);meta.side=onRight(fromOf(meta),inside)?1:0;}
    store.putBook(meta).catch(err=>{status.textContent=String(err.message||err);});
  }
  function closeAtPage(open3d=false){save();dialog.close();if(open3d){app.ui.closePanel();app.openBookById(meta.id,current);}}
@@ -39,11 +39,11 @@ export async function openScrollReader(meta,app=window.folio){
  head.append(title,focus,button(tr('返回实体书页','Open physical page'),()=>closeAtPage(true)),button(tr('关闭','Close'),()=>closeAtPage()));
  const fitSelect=el('select');fitSelect.append(option('width',tr('适合宽度','Fit width')),option('page',tr('适合整页','Fit page')));fitSelect.value=fit;
  const zoomLabel=el('span','v4-muted',Math.round(zoom*100)+'%');
- const jump=el('input');jump.type='number';jump.min='1';jump.max=String(meta.pages||1);jump.value=String(current);jump.setAttribute('aria-label',tr('页码','Page'));
+ const jump=el('input');jump.type='number';jump.min='1';jump.max=String(pdfCount(meta)||1);jump.value=String(current);jump.setAttribute('aria-label',tr('页码','Page'));
  const section=el('select');section.append(option('',tr('目录','Contents')));for(const o of meta.outline||[])if(o.page)section.append(option(String(o.page),'　'.repeat(Math.min(3,o.depth||0))+o.title));
  section.onchange=()=>{if(section.value)go(Number(section.value));};
  jump.onchange=()=>go(Number(jump.value));
- controls.append(fitSelect,button('−',()=>changeZoom(-.25)),zoomLabel,button('+',()=>changeZoom(.25)),jump,el('span','v4-muted','/ '+meta.pages),section,
+ controls.append(fitSelect,button('−',()=>changeZoom(-.25)),zoomLabel,button('+',()=>changeZoom(.25)),jump,el('span','v4-muted','/ '+pdfCount(meta)),section,
   button(tr('裁边','Crop'),()=>{
    const text=window.prompt(tr('上、右、下、左裁剪百分比（每边 0–40，原文件不变）','Top, right, bottom, left crop percentages (0–40, original unchanged)'),margins.join(','));
    if(text===null)return;const nums=text.split(/[,，]/).map(x=>x.trim()===''?NaN:Number(x));if(!validMargins(nums)){status.textContent=tr('无效裁边范围','Invalid crop margins');return}
@@ -80,7 +80,7 @@ export async function openScrollReader(meta,app=window.folio){
       const canvas=await renderPageToCanvas(doc,n,WW,H);
       if(closed||rev!==revision||holder.dataset.rendered!=='queued'){canvas.width=canvas.height=1;return}
       const ctx=canvas.getContext('2d');for(const s of marks.get(n)||[]){ctx.save();ctx.globalCompositeOperation=strokeLook(s).kind==='pen'?'source-over':'multiply';drawStroke(ctx,s,canvas.width,canvas.height);ctx.restore()}
-      for(const note of notesOf(meta.id).filter(x=>x.page===n)){
+      for(const note of notesOf(meta.id,meta).filter(x=>x.page===n)){
         ctx.fillStyle='#c7a14e';ctx.beginPath();ctx.arc(note.u*canvas.width,note.v*canvas.height,Math.max(8,canvas.width*.009),0,Math.PI*2);ctx.fill();
       }
       const left=Math.round(canvas.width*margins[3]/100),top=Math.round(canvas.height*margins[0]/100);
@@ -92,9 +92,9 @@ export async function openScrollReader(meta,app=window.folio){
  function updateCurrent(){
    const box=viewport.getBoundingClientRect();const mid=box.top+box.height*.30;
    // Binary search by offset avoids inspecting hundreds of DOM rects on each scroll.
-   let lo=0,hi=pages.length-1;
-   while(lo<hi){const m=Math.floor((lo+hi)/2);if(pages[m].getBoundingClientRect().bottom<mid)lo=m+1;else hi=m;}
-   if(pages.length){current=lo+1;jump.value=String(current);dirty=true}
+   let lo=0,hi=displayPages.length-1;
+   while(lo<hi){const m=Math.floor((lo+hi)/2);if(displayPages[m].getBoundingClientRect().bottom<mid)lo=m+1;else hi=m;}
+   if(pages.length){current=Number(displayPages[lo].dataset.page);jump.value=String(current);dirty=true}
  }
  viewport.addEventListener('scroll',()=>{clearTimeout(scrollT);scrollT=setTimeout(()=>{updateCurrent();save()},180)},{passive:true});
  let resizeT;
@@ -104,11 +104,12 @@ export async function openScrollReader(meta,app=window.folio){
  document.body.append(dialog);dialog.showModal();
  try{
    const file=await store.getFile(meta.id);if(!file)throw Error(tr('原文件已缺失','Original PDF missing'));
-   const opened=await openPdf(await file.arrayBuffer());if(closed){await opened.destroy();return}doc=opened;
+   const opened=await openBookPdf(await file.arrayBuffer(),meta);if(closed){await opened.destroy();return}doc=opened;
    marks=app.reader.isOpen&&app.reader.meta.id===meta.id&&app.reader.ink?app.reader.ink.marks:await store.getMarks(meta.id);
    if(closed)return;
-   meta.pages=doc.numPages;jump.max=String(doc.numPages);current=Math.max(1,Math.min(doc.numPages,current));
-   for(let n=1;n<=doc.numPages;n++){const p=el('section','v4-scroll-page');p.dataset.page=String(n);pages.push(p);viewport.append(p);}
+   jump.max=String(doc.numPages);current=Math.max(1,Math.min(doc.numPages,current));
+   for(let n=1;n<=doc.numPages;n++){const p=el('section','v4-scroll-page');p.dataset.page=String(n);pages.push(p);}
+   displayPages=meta.rtl?[...pages].reverse():pages;viewport.append(...displayPages);
    status.textContent=tr('滚动阅读 · 批注可查看，编辑请返回实体书页','Scroll reading · annotations visible; edit in physical book view');
    layout();dirty=true;save();
  }catch(err){if(!closed)status.textContent=String(err.message||err)}

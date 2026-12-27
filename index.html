@@ -50,6 +50,7 @@
 <section id="empty" hidden>
   <button type="button" id="empty-add" data-i="plus" data-n="Add books"></button>
   <button type="button" class="btn" id="empty-folder">Add a folder</button>
+  <button type="button" class="btn" id="empty-catalogue">Catalogue</button>
 </section>
 
 <nav id="tray" aria-label="Pages and tools" hidden>
@@ -75,6 +76,7 @@
 <button type="button" id="tray-mini" aria-label="Tools"></button>
 
 <div class="pop menu" id="add-menu" role="menu" hidden>
+  <button type="button" role="menuitem" id="add-catalogue"><span data-i="globe"></span>Catalogue</button>
   <button type="button" role="menuitem" id="add-files"><span data-i="file"></span>Files</button>
   <button type="button" role="menuitem" id="add-folder-btn"><span data-i="folder"></span>A folder, as a shelf</button>
 </div>
@@ -120,7 +122,7 @@
 <button type="button" id="flag-tip" hidden></button>
 <div id="toast" role="status" aria-live="polite"><span></span><i></i></div>
 <div id="drop" hidden><span data-i="plus"></span></div>
-<input type="file" id="file-input" accept="application/pdf,.pdf,application/epub+zip,.epub,text/plain,.txt,.md" multiple hidden>
+<input type="file" id="file-input" accept="application/pdf,.pdf,application/epub+zip,.epub,text/plain,.txt,.md,text/xml,.xml,.json,.gz" multiple hidden>
 <input type="file" id="folder-input" webkitdirectory multiple hidden>
 <input type="file" id="backup-input" accept=".zip,application/zip" hidden>
 

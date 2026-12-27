@@ -108,3 +108,6 @@ try{
  console.log('PASS: reload and narrow viewport library');
  assert.deepEqual(errors,[]);console.log('PASS: no uncaught browser errors');
 }finally{await browser?.close();server.kill();}
+
+// Keep the existing read-only CI workflow; run the V4.1 directional identity regression as part of its browser suite.
+await import('./v41-reversal.mjs');

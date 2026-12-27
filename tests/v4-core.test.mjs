@@ -63,3 +63,31 @@ test('Chinese paragraph choices change actual typesetting geometry, not only lab
  assert.equal(indent.indent,2);assert.equal(spaced.indent,0);assert.ok(spaced.apart>0);
  assert.equal(compact.indent,0);assert.equal(compact.apart,0);
 });
+
+test('PDF page identity survives reversal, external cover, and roundtrip',async()=>{
+ const {pdfCount,notesInOrder,rebasePage}=await import('../js/v4-core.js');
+ const normal={pages:6}, reverse={pages:5,turned:6,rtl:true};
+ assert.equal(pdfCount(reverse),6);
+ assert.equal(rebasePage(2,normal,reverse),5);
+ assert.equal(rebasePage(5,reverse,normal),2);
+ const raw=[{id:'a',page:2,text:'physical 2'},{id:'b',page:5,text:'physical 5'},{id:'d',deleted:true}];
+ const mapped=notesInOrder(raw,normal,reverse);
+ assert.deepEqual(mapped.map(n=>[n.id,n.page,n.sourcePage]),[['a',5,2],['b',2,5],['d',undefined,undefined]]);
+ assert.deepEqual(notesInOrder(mapped,reverse,normal).map(n=>n.page),[2,5,undefined]);
+ assert.equal(rebasePage(9,normal,reverse),null);
+ assert.equal(rebasePage(2,normal,{pages:7}),null);
+});
+
+test('previous study typesetting preset remains selectable',async()=>{
+ const {lookFor}=await import('../js/type/styles.js');
+ const look=lookFor({style:'study'},{han:true,blocks:[]});
+ assert.equal(look.id,'study');
+ assert.deepEqual(look.page,[148,215]);
+});
+
+test('typeset note coordinates require exactly the same rendered PDF bytes',async()=>{
+ const {samePdf}=await import('../js/v4-core.js');
+ assert.equal(await samePdf(new Blob(['page A']),new Blob(['page A'])),true);
+ assert.equal(await samePdf(new Blob(['page A']),new Blob(['page B'])),false);
+ assert.equal(await samePdf(new Blob(['page A']),null),false);
+});

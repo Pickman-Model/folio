@@ -4,7 +4,7 @@ import { flagsOf } from './markers.js';
 import { notesOn } from './textmarks.js';
 import * as store from './store.js';
 import { wordsUnder } from './words.js';
-import { openPdf } from './pdfdoc.js';
+import { openBookPdf } from './pdfdoc.js';
 import { readPage } from './text.js';
 import { notesOf } from './sticky-notes.js';
 import { downloadBlob, t, toast, whenApp, watchDom } from './fork-kit.js';
@@ -35,7 +35,7 @@ export async function highlightLines(meta, reader=null) {
       }
       if (!text) {
         try {
-          if(!doc){const file=await store.getFile(meta.id);if(file)doc=await openPdf(await file.arrayBuffer());}
+          if(!doc){const file=await store.getFile(meta.id);if(file)doc=await openBookPdf(await file.arrayBuffer(),meta);}
           if(doc){const packed=await readPage(doc,page,meta.aspect||0.7);text=(g.strokes||[]).map(s=>wordsUnder(packed,s)).filter(Boolean).join(' ');}
         }catch{}
       }
@@ -52,7 +52,7 @@ export async function markdownFor(meta) {
   const reader = app.reader.isOpen && app.reader.meta.id === meta.id ? app.reader : null;
   const flags = flagsOf(meta);
   const highs = await highlightLines(meta, reader);
-  const notes = notesOf(meta.id).slice().sort((a, b) => a.page - b.page || a.v - b.v);
+  const notes = notesOf(meta.id,meta).slice().sort((a, b) => a.page - b.page || a.v - b.v);
   const title = meta.title || 'Folio';
   const md = [];
   md.push(`# ${title}`);

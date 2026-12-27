@@ -1,7 +1,7 @@
 // Sticky notes on a page: pin, edit, delete. Stored locally by book, page and relative place.
 
 
-import { mergeNotes } from './v4-core.js';
+import { notesInOrder } from './v4-core.js';
 import { pref, setPref, t, toast, whenApp, watchDom, typingTarget } from './fork-kit.js';
 
 const PREFIX = 'folio.notes.';
@@ -28,12 +28,25 @@ function noteRecords(id) {
   }
 }
 
-export function notesOf(id) { return noteRecords(id).filter(n=>n && !n.deleted); }
+function metaOf(id) {
+  const app=window.folio, r=app?.reader;
+  return r?.isOpen&&r.meta?.id===id?r.meta:app?.metas?.find(m=>m.id===id);
+}
+export function notesOf(id, meta=metaOf(id)) {
+  const records=noteRecords(id).filter(n=>n&&!n.deleted);
+  if(!meta)return records;
+  try { return notesInOrder(records,meta); } catch { return []; }
+}
 
 function saveNotes(id, list) {
   const active=new Set(list.map(n=>n.id));
   const tombstones=noteRecords(id).filter(n=>n.deleted&&!active.has(n.id));
-  setPref(keyOf(id), JSON.stringify([...list,...tombstones]));
+  const meta=metaOf(id);
+  if(!meta)return;
+  try {
+    notesInOrder(noteRecords(id),meta); // Never overwrite an unmappable legacy record.
+    setPref(keyOf(id), JSON.stringify(notesInOrder([...list,...tombstones],meta)));
+  } catch { toast('Note page cannot be mapped', 3000); }
 }
 
 export function allNotes() {
@@ -47,81 +60,6 @@ export function allNotes() {
     /* ignore */
   }
   return out;
-}
-
-function snapshotMetas(list) {
-  return (list || []).map((m) => ({
-    id: m.id,
-    fingerprint: m.fingerprint,
-    size: m.size,
-    title: m.title,
-    pages: m.pages,
-  }));
-}
-
-/** Map a backup book onto the copy already in this library (fingerprint, then id+size, then a newly added twin). */
-function localIdForBackupBook(was, localMetas, beforeIds) {
-  if (!was || !localMetas || !localMetas.length) return null;
-  if (was.fingerprint) {
-    const byPrint = localMetas.find((m) => m.fingerprint && m.fingerprint === was.fingerprint);
-    if (byPrint) return byPrint.id;
-  }
-  const byIdSize = localMetas.find((m) => m.id === was.id && m.size === was.size);
-  if (byIdSize) return byIdSize.id;
-  if (beforeIds && !beforeIds.has(was.id)) {
-    const added = localMetas.find((m) => m.id === was.id);
-    if (added) return added.id;
-  }
-  const pool = beforeIds ? localMetas.filter((m) => !beforeIds.has(m.id)) : localMetas;
-  const twin = pool.find((m) => m.size === was.size && m.pages === was.pages && (m.title || '') === (was.title || ''));
-  return twin ? twin.id : null;
-}
-
-function backupIdMap(lib, localMetas, beforeMetas) {
-  const map = new Map();
-  const beforeIds = beforeMetas && beforeMetas.length ? new Set(beforeMetas.map((m) => m.id)) : null;
-  for (const was of (lib && lib.books) || []) {
-    if (!was || !was.id) continue;
-    const localId = localIdForBackupBook(was, localMetas, beforeIds);
-    if (localId) map.set(was.id, localId);
-  }
-  return map;
-}
-
-function mergeNoteList(id, incoming) {
-  const merged=mergeNotes(noteRecords(id),incoming);
-  setPref(keyOf(id),JSON.stringify(merged));
-  return merged;
-}
-
-export function mergeNotesFromSettings(settings, lib = null, localMetas = null, beforeMetas = null) {
-  if (!settings) return;
-  const metas = localMetas || snapshotMetas(window.folio && window.folio.metas);
-  const idMap = backupIdMap(lib, metas, beforeMetas);
-  const liveIds = new Set(metas.map((m) => m.id));
-  for (const [k, v] of Object.entries(settings)) {
-    if (!k.startsWith(PREFIX) || !v) continue;
-    try {
-      const incoming = JSON.parse(v);
-      if (!Array.isArray(incoming)) continue;
-      const oldId = k.slice(PREFIX.length);
-      const id = idMap.get(oldId);
-      if (!id || !liveIds.has(id)) continue;
-      mergeNoteList(id, incoming);
-      // Notes restored under a previous backup id should follow the local book, unless that id still belongs to another book.
-      if (id !== oldId && !liveIds.has(oldId)) {
-        const leftover = notesOf(oldId);
-        if (leftover.length) mergeNoteList(id, leftover);
-        try {
-          localStorage.removeItem(keyOf(oldId));
-        } catch {
-          /* ignore */
-        }
-      }
-    } catch {
-      /* skip */
-    }
-  }
 }
 
 function uid() {

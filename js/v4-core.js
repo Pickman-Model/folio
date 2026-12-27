@@ -41,7 +41,7 @@ export function previewRestore(lib,parts,metas=[]) {
   const r={added:0,joined:0,missing:0,missingTitles:[],conflicts:0,annotations:0,notes:0};
   for(const was of lib.books||[]) {
     const mine=matchBook(was,metas);
-    if(mine){r.joined++;if(mine.pages!==was.pages||!!mine.text!==!!was.text||(mine.text&&was.text&&(mine.text.style!==was.text.style||canonical(mine.text.choice||{})!==canonical(was.text.choice||{}))))r.conflicts++;}
+    if(mine){r.joined++;if(!compatibleNoteLayout(mine,was)||(mine.text&&was.text&&(mine.text.style!==was.text.style||canonical(mine.text.choice||{})!==canonical(was.text.choice||{}))))r.conflicts++;}
     else if(was.file && parts.has(was.file))r.added++;
     else {r.missing++;r.missingTitles.push(was.title||was.id);}
   }
@@ -77,4 +77,37 @@ export function validMargins(vals){
 export function versionedName(path,date=new Date(),suffix=''){
   const stamp=date.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
   return path.replace(/\.zip$/i,'')+'-'+stamp+(suffix?'-'+suffix:'')+'.zip';
+}
+
+// PDF page numbers are an immutable identity; logical display order can change.
+export function pdfCount(meta) { return Number(meta?.turned || meta?.pages)||0; }
+export function rebasePage(page, from, to) {
+  const n=pdfCount(from), m=pdfCount(to);
+  if(!Number.isInteger(page)||page<1||page>n||n!==m)return null;
+  const source=from.turned?n+1-page:page;
+  return to.turned?n+1-source:source;
+}
+export function notesInOrder(list, from, to=from) {
+  return list.map(note=>{
+    if(!note||note.deleted)return note;
+    const n=pdfCount(from);
+    const source=note.sourcePage??rebasePage(note.page,from,{pages:n});
+    const page=rebasePage(source,{pages:n},to);
+    if(page===null)throw Error('Note page cannot be mapped');
+    return {...note,page,sourcePage:source};
+  });
+}
+export function compatibleNoteLayout(a,b) {
+  return !!a.text===!!b.text && (a.text ? a.pages===b.pages && !!a.turned===!!b.turned : pdfCount(a)===pdfCount(b));
+}
+
+// Chunked byte equality avoids treating an identical source fingerprint as an identical rendered book.
+export async function samePdf(a,b) {
+  if(!a||!b||a.size!==b.size)return false;
+  for(let offset=0;offset<a.size;offset+=1048576){
+    const [x,y]=await Promise.all([a.slice(offset,offset+1048576).arrayBuffer(),b.slice(offset,offset+1048576).arrayBuffer()]);
+    const u=new Uint8Array(x),v=new Uint8Array(y);
+    if(u.some((byte,i)=>byte!==v[i]))return false;
+  }
+  return true;
 }

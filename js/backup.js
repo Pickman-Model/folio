@@ -3,11 +3,12 @@
 // you were, bookmarks, all you marked and wrote, and the settings. Bringing one back never takes anything away.
 import { loadShelves, saveShelves } from './arrange.js';
 import { fromOf, relay } from './leaves.js';
+import { turnAround } from './turned.js';
 import { openPdf } from './pdfdoc.js';
 import * as store from './store.js';
 import { carry, setAlike } from './textbook.js';
 import { unzip, zip } from './zip.js';
-import { portableSettings, mergeStrokes, mergeNotes, matchBook } from './v4-core.js';
+import { portableSettings, mergeStrokes, mergeNotes, matchBook, pdfCount, notesInOrder, rebasePage, compatibleNoteLayout, samePdf } from './v4-core.js';
 
 const VERSION = 1;
 const NOTES = 'folio.notes.';
@@ -45,6 +46,10 @@ export async function makeBackup(metas, step = () => {}) {
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (k.startsWith('folio.')&&(!k.startsWith(NOTES)||savedIds.has(k.slice(NOTES.length)))) settings[k] = localStorage.getItem(k);
+  }
+  for (const book of books) {
+    const k=NOTES+book.id;
+    if(settings[k]!=null)settings[k]=JSON.stringify(notesInOrder(JSON.parse(settings[k]),book));
   }
   const made = new Date();
   const json = new Blob([JSON.stringify({ folio: VERSION, made: made.toISOString(), books, marks, shelves: loadShelves(), settings: portableSettings(settings) })], { type: 'application/json' });
@@ -96,13 +101,17 @@ export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
     const marks = new Map((lib.marks || {})[was.id] || []);
     const mine = matchBook(was, metas) || (was.fingerprint && here.get(was.fingerprint));
     if (mine) {
-      const sameLayout=mine.pages===was.pages && (!!mine.text===!!was.text) && (!mine.text||setAlike(mine,was));
-      const incompatible=!!mine.text!==!!was.text||(!mine.text&&!was.text&&mine.pages!==was.pages);
-      const result=incompatible?null:await join(mine,was,marks,{pdf:parts.get(file),map:made&&parts.get(made.map)});
+      // The upstream typesetter changed. Identical source text, settings and page count
+      // are not proof of identical note coordinates across versions.
+      const textSame=(!mine.text||!was.text)?true:
+        setAlike(mine,was)&&await samePdf(await store.getFile(mine.id),parts.get(file));
+      const sameLayout=compatibleNoteLayout(mine,was) && textSame;
+      const incompatible=!!mine.text!==!!was.text||(!mine.text&&!was.text&&pdfCount(mine)!==pdfCount(was));
+      const result=incompatible?null:await join(mine,{...was},marks,{pdf:parts.get(file),map:made&&parts.get(made.map),differentLayout:!textSame});
       if(result===null){res.conflicts.push(was.title||was.id);continue;}
       if(result)res.marked.push(mine.id);
       // Reflowed text can map anchored ink via carry(), but arbitrary sticky-note positions cannot safely be copied.
-      if(sameLayout)idMap.set(was.id,mine.id);
+      if(sameLayout)idMap.set(was.id,{from:was,to:mine});
       else if(lib.settings?.[NOTES+was.id])res.conflicts.push(was.title||was.id);
       res.joined++;
       continue;
@@ -121,7 +130,7 @@ export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
     await store.addBook(meta, new Blob([await pdf.arrayBuffer()], { type: 'application/pdf' }), cover && new Blob([await cover.arrayBuffer()], { type: 'image/jpeg' }), await madeOf(made, parts));
     for (const [page, strokes] of marks) await store.putMarks(meta.id, page, strokes);
     if (meta.fingerprint) here.set(meta.fingerprint, meta);
-    idMap.set(was.id, meta.id);
+    idMap.set(was.id,{from:was,to:meta});
     res.added.push(meta);
   }
   if (fresh && res.added.length) {
@@ -132,12 +141,14 @@ export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
   // Do not attach source-only or unmatched notes to an unrelated local book.
   for (const [k,v] of Object.entries(portableSettings(lib.settings))) {
     if (!k.startsWith(NOTES)) continue;
-    const id=idMap.get(k.slice(NOTES.length));
-    if (!id) continue;
+    const mapping=idMap.get(k.slice(NOTES.length));
+    if (!mapping) continue;
+    const {from,to}=mapping, id=to.id;
     try {
-      const incoming=JSON.parse(v), local=JSON.parse(localStorage.getItem(NOTES+id)||'[]');
-      if (Array.isArray(incoming)&&Array.isArray(local)) localStorage.setItem(NOTES+id,JSON.stringify(mergeNotes(local,incoming)));
-    } catch {}
+      const incoming=notesInOrder(JSON.parse(v),from,to);
+      const local=notesInOrder(JSON.parse(localStorage.getItem(NOTES+id)||'[]'),to);
+      localStorage.setItem(NOTES+id,JSON.stringify(mergeNotes(local,incoming)));
+    } catch { res.conflicts.push(from.title||from.id); }
   }
   saveShelves(shelves);
   return res;
@@ -150,7 +161,7 @@ async function madeOf(made, parts) {
 }
 
 async function join(mine, was, marks, theirs) {
-  if (mine.text && was.text && !setAlike(mine, was)) {
+  if (mine.text && was.text && theirs.differentLayout) {
     // the same text, set in another way: its places and marks are where the words are here
     const own = await store.getMade(mine.id);
     if (!own || !own.map || !theirs.pdf || !theirs.map) return null;
@@ -162,7 +173,12 @@ async function join(mine, was, marks, theirs) {
     } finally {
       doc.destroy();
     }
-  } else relay(was, fromOf(mine)); // (its places counted as they are here)
+  } else {
+    const savedPage=rebasePage(was.v4Page,was,mine);
+    if (!!was.turned !== !!mine.turned) marks = turnAround(was, marks); // (there it was read from the other end)
+    was.v4Page=savedPage??undefined;
+    relay(was, fromOf(mine)); // (its places counted as they are here)
+  }
   const flags = new Set([...(mine.bookmarks || []), ...(was.bookmarks || [])]);
   mine.bookmarks = [...flags].sort((a, b) => a - b);
   const names = { ...(was.flagNames || {}), ...(mine.flagNames || {}) };
@@ -174,7 +190,7 @@ async function join(mine, was, marks, theirs) {
   if ((was.openedAt || 0) > (mine.openedAt || 0)) {
     mine.spread = was.spread;
     mine.openedAt = was.openedAt;
-    if(was.v4Page)mine.v4Page=was.v4Page;
+    if(was.v4Page)mine.v4Page=was.v4Page;else delete mine.v4Page;
   }
   await store.putBook(mine);
   let added = 0;

@@ -45,6 +45,8 @@ files.sort((a, b) => {
 });
 
 const hash = createHash('sha256');
+// Also version the worker logic; ignore generated fields to keep regeneration idempotent.
+hash.update(src.replace(/const VERSION = '[^']*';/,"const VERSION = '';").replace(/const FILES = \[[\s\S]*?\];/, 'const FILES = [];'));
 for (const f of files) {
   hash.update(f);
   if (f !== './') { if(!existsSync(f))throw Error('Missing offline asset '+f); hash.update(readFileSync(f)); } else hash.update(readFileSync('index.html'));
