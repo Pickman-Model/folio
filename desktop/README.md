@@ -28,7 +28,7 @@ npm run dist     # installers for this system, in dist/
 ## Making a release
 
 Add the version's notes, `releases/1.2.0.md`, in a pull request. **Merging it releases that version:** GitHub builds and tries
-the apps on Windows, macOS and Linux and, if all is well, publishes them with these notes and sets the tag. Nothing else holds
+the apps on Windows and macOS and, if all is well, publishes them with these notes and sets the tag. Nothing else holds
 a version number. The downloads are written in where the notes say `<!-- download -->`, else at the end. A version like
 `1.2.0-beta.1` becomes a pre-release.
 
@@ -41,9 +41,9 @@ To try the installers before anyone sees them: **Actions ▸ Desktop ▸ Run wor
 
 - **Not signed yet.** Windows shows a SmartScreen warning ("More info" ▸ "Run anyway"). macOS blocks the first start; it is
   allowed under System Settings ▸ Privacy & Security ▸ "Open Anyway".
-- **Updates.** Folio looks among the published releases soon after it starts and once a day. The Windows app and the AppImage
-  fetch a new version by themselves and put it in place when Folio is closed. On macOS (until the app is signed) and with the
-  `.deb`, Folio says that there is one and opens the download. It can be switched off in the Help menu (Alt shows the menu on
-  Windows and Linux). A release needs its `latest*.yml` files: the apps read them.
+- **Updates.** Folio looks among the published releases soon after it starts and once a day. The Windows app
+  fetches a new version by itself and puts it in place when Folio is closed. On macOS (until the app is signed),
+  Folio says that there is one and opens the download. It can be switched off in the Help menu (Alt shows the menu on
+  Windows). A release needs its `latest*.yml` files: the apps read them.
 - **The library is the app's own**, apart from the website's. Books are moved with a backup from the one restored in the other.
 - **Never change** the `app://folio` address (`main.cjs`), the `appId` or `productName`: libraries are found by them.
