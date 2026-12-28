@@ -51,8 +51,23 @@ const ZH = {
   'These words': '所选文字',
   Copy: '复制',
   'Find in this book': '在本书中查找',
+  'Another colour': '换一种颜色',
+  'Remove the highlight': '去掉划线',
+  'A note on the page': '页面上的笔记',
+  'No tool': '收起工具',
   Tool: '工具',
   Close: '关闭',
+  Catalogue: '书目',
+  Library: '书库',
+  'Search free libraries': '搜索免费书库',
+  Clear: '清除',
+  'Fetch it': '获取',
+  'Fetching it': '正在获取',
+  'On the shelf': '已在书架上',
+  'No connection': '无法连接',
+  'Nothing found': '没有找到',
+  'Ancient Greek': '古希腊语',
+  Greek: '希腊语',
   'Could not start: ': '无法启动：',
   'Search your books': '搜索藏书',
   'Search in this book': '在本书中搜索',
@@ -89,6 +104,20 @@ const ZH = {
   'Delete the ticked books': '删除勾选的书籍',
   'Tick all': '全选',
   'Tick several': '多选',
+  'Removed books': '已移除的书',
+  Bin: '回收站',
+  'Onto a shelf': '放入书架',
+  'Put the ticked books on a shelf': '将勾选的书放入书架',
+  'Delete them for good': '彻底删除',
+  'Bring back': '恢复',
+  'Bind all books like this': '全部书籍都用这种装帧',
+  'Leave them': '保持原样',
+  'Right to left': '从右向左',
+  'The book is read from right to left': '这本书从右向左阅读',
+  'Its own cover': '自选封面',
+  'The bookmark': '书签',
+  'The shelf': '书架',
+  'A section': '分区',
   'New shelf': '新书架',
   'Name of a new shelf': '新书架名称',
   'Make the shelf': '创建书架',
@@ -299,6 +328,7 @@ const ZH = {
   'Touch a page in the air and it stops': '轻触空中的书页即可停住',
   'Tap a flag, then once more to go there': '点一下书签，再点一次即可前往',
   'Hold a tool for its colours and more': '长按工具可选择颜色等设置',
+  'Pen in hand, tap the paper and type': '拿起钢笔后点按纸面即可打字',
   'Hold a book to move it along the shelf': '长按书籍可在书架上移动位置',
   'Page, or book': '翻页或换书',
   Open: '打开',
@@ -473,6 +503,8 @@ const PATTERNS = [
   [/^(.+): (\d+) of (\d+)$/, (_, q, a, b) => `${q}：第 ${a} / ${b} 条`],
   [/^(.+): (\d+)$/, (_, q, n) => `${q}：${n} 条`],
   [/^Could not open this PDF\.$/, () => '无法打开此 PDF。'],
+  [/^Bring back (.+)$/, (_, t) => `恢复 ${t}`],
+  [/^(\d+) gsm · ([\d.]+) mm · (\d+) % opaque$/, (_, g, mm, o) => `${g} 克 · ${mm} 毫米 · 不透明度 ${o}%`],
 ];
 
 function translateSitting(s) {
@@ -523,10 +555,12 @@ const SKIP_TEXT = [
   '#d-flags',
   '#note-layer',
   '#note-edit textarea',
+  '#note-in',
   '#ap-shelves [data-shelf] span:not(.n)',
+  '.found .w',
 ].join(', ');
 
-const UI_PANEL_TITLES = new Set(['Settings', '设置', 'Type', '排版', 'About this book', '本书详情']);
+const UI_PANEL_TITLES = new Set(['Settings', '设置', 'Type', '排版', 'About this book', '本书详情', 'Catalogue', '书目', 'Bin', '回收站']);
 
 function isUiPanelTitle(text) {
   const s = String(text || '').trim();

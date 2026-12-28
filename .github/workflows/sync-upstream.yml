@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out this fork
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -55,6 +55,11 @@ jobs:
             echo "conflict=false" >> "$GITHUB_OUTPUT"
           else
             echo "conflict=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "files<<EOF"
+              git diff --name-only --diff-filter=U
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
             git merge --abort || true
           fi
 
@@ -102,11 +107,43 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             "/repos/${{ github.repository }}/pages/builds"
 
-      - name: Ask for a manual merge when there are conflicts
+      - name: Report merge conflicts
         if: steps.compare.outputs.needed == 'true' && steps.merge.outputs.conflict == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM: ${{ steps.compare.outputs.upstream }}
+          CONFLICT_FILES: ${{ steps.merge.outputs.files }}
         run: |
-          gh issue create \
-            --title "同步上游时出现冲突，需要人工处理" \
-            --body "上游 \`proclus381/folio\` 的 \`main\`（${{ steps.compare.outputs.upstream }}）与本仓库冲突。请在本地执行 \`git fetch upstream && git merge upstream/main\`，解决冲突后提交。请勿强制推送覆盖本仓库改动。合并后请运行 \`node tools/ensure-fork-sw.mjs\` 更新离线缓存。"
+          set -u
+          TITLE="同步上游时出现冲突，需要人工处理"
+          BODY="上游 \`proclus381/folio\` 的 \`main\`（${UPSTREAM}）与本仓库冲突。请在本地执行 \`git fetch upstream && git merge upstream/main\`，解决冲突后提交。请勿强制推送覆盖本仓库改动。合并后请运行 \`node tools/ensure-fork-sw.mjs\` 更新离线缓存。"
+
+          {
+            echo "## ${TITLE}"
+            echo
+            echo "${BODY}"
+            echo
+            echo "### 冲突文件"
+            if [ -n "${CONFLICT_FILES}" ]; then
+              printf '%s\n' "${CONFLICT_FILES}" | sed '/^$/d; s/^/- `/; s/$/`/'
+            else
+              echo "- （未能列出冲突文件）"
+            fi
+            echo
+            echo "本仓库可能关闭了 Issues，或 \`GITHUB_TOKEN\` 无法创建 Issue。冲突详情写在本次运行摘要中。"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Upstream merge conflicted at ${UPSTREAM}."
+          if [ -n "${CONFLICT_FILES}" ]; then
+            echo "Conflicted files:"
+            printf '%s\n' "${CONFLICT_FILES}"
+          fi
+
+          if gh issue create --title "$TITLE" --body "$BODY"; then
+            echo "Opened an issue for the merge conflict."
+          else
+            echo "Could not create an issue (Issues may be disabled or inaccessible). The conflict report is in the job summary."
+          fi
+
+          echo "::error::Upstream merge has conflicts and needs a manual merge."
+          exit 1

@@ -5,7 +5,7 @@
 //            shelf?, shelfName? (one of your shelves), order? (your own order) }
 //   files  { id, blob, src?, srcName?, map? } — the PDF; for a book made here (textbook.js) also the text or EPUB it was made
 //            from, and where each line of it went
-//   covers { id, blob }                 — JPEG of page 1, rendered once at import
+//   covers { id, blob }                 — JPEG of page 1, rendered once at import; under "<id>|own" a picture you chose yourself
 //   marks  { key:"<id>|<page>", bookId, page, strokes[] }
 
 import { drop } from './pagestore.js';
@@ -69,9 +69,12 @@ export async function persist() {
   return false;
 }
 
-export function listBooks() {
-  return tx(['books'], 'readonly', (t) => reqP(t.objectStore('books').getAll()));
-}
+const allBooks = () => tx(['books'], 'readonly', (t) => reqP(t.objectStore('books').getAll()));
+
+export const listBooks = () => allBooks().then((all) => all.filter((m) => !m.gone));
+
+/** Books that were removed (meta.gone: when), and are kept for as long as that can be taken back. */
+export const goneBooks = () => allBooks().then((all) => all.filter((m) => m.gone));
 
 // (`commit`: written even if the app is closed the next moment)
 const commit = (t) => t.commit && t.commit();
@@ -94,11 +97,21 @@ export function putBooks(books) {
 
 /** made: { src, srcName, map }, for a book made here. */
 export async function addBook(book, fileBlob, coverBlob, made = null) {
-  return tx(['books', 'files', 'covers'], 'readwrite', (t) => {
-    t.objectStore('books').put(book);
-    t.objectStore('files').put({ id: book.id, blob: fileBlob, ...(made || {}) });
-    if (coverBlob) t.objectStore('covers').put({ id: book.id, blob: coverBlob });
-  });
+  const add = () =>
+    tx(['books', 'files', 'covers'], 'readwrite', (t) => {
+      t.objectStore('books').put(book);
+      t.objectStore('files').put({ id: book.id, blob: fileBlob, ...(made || {}) });
+      if (coverBlob) t.objectStore('covers').put({ id: book.id, blob: coverBlob });
+    });
+  try {
+    return await add();
+  } catch (err) {
+    // no room left: what lies in the bin makes some
+    const gone = err && err.name === 'QuotaExceededError' ? await goneBooks() : [];
+    if (!gone.length) throw err;
+    for (const m of gone) await deleteBook(m.id);
+    return add();
+  }
 }
 
 export function getFile(id) {
@@ -150,6 +163,15 @@ export function getCover(id) {
   return tx(['covers'], 'readonly', (t) => reqP(t.objectStore('covers').get(id))).then((r) => r && r.blob);
 }
 
+/** The picture you put on a book yourself. */
+export const getOwnCover = (id) => getCover(`${id}|own`);
+export function putOwnCover(id, blob) {
+  return tx(['covers'], 'readwrite', (t) => {
+    t.objectStore('covers').put({ id: `${id}|own`, blob });
+    commit(t);
+  });
+}
+
 export async function deleteBook(id) {
   drop(id);
   dropText(id);
@@ -160,6 +182,7 @@ export async function deleteBook(id) {
     t.objectStore('books').delete(id);
     t.objectStore('files').delete(id);
     t.objectStore('covers').delete(id);
+    t.objectStore('covers').delete(`${id}|own`);
     const m = t.objectStore('marks');
     for (const k of keys) m.delete(k);
   });
