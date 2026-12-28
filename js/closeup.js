@@ -9,6 +9,7 @@ import { NC, NR } from './airleaf.js';
 import { lerp } from './anim.js';
 import { closeUps } from './bookmats.js';
 import { renderPageToCanvas, renderQueue } from './pdfdoc.js';
+import { closeUpRequest, cropKnown, finishCloseUp } from './pdf-enhance.js';
 
 const REST = 0.12; // s: so long the view has all but stood still. It is looked at now
 const DOTS = { touch: 11e6, desk: 14e6 }; // the most dots all pieces have together
@@ -126,6 +127,7 @@ export class CloseUp {
     let dots = 0;
     for (const [n, [x0, y0, x1, y1]] of this.inView()) {
       const rec = r.pages.get(n);
+      if (!cropKnown(n)) continue;
       // a page without letters is a picture (a scan): finer than that is, there's nothing to be seen
       // (not known yet? Its large picture will tell, if one is to come: see `again`; else the first piece does)
       if (rec && (rec.words === undefined ? rec.h < r.texMax * 0.85 : !rec.words && rec.native && rec.native <= r.texMax * 1.1)) {
@@ -174,13 +176,14 @@ export class CloseUp {
         run: async (lane) => {
           if (this.turn !== turn || r.visit !== visit || !r.doc) throw new Error('stale');
           const W = Math.round(high * wide);
-          const how = { press: press && { ...press, perCm: high / d.Hp }, part: { x0: w.x0, y0: w.y0, x1: w.x1, y1: w.y1 } };
+          const shot = closeUpRequest(w.n, W, high, { x0: w.x0, y0: w.y0, x1: w.x1, y1: w.y1 });
+          const how = { press: press && { ...press, perCm: shot.H / d.Hp }, part: shot.part };
           // (in the background if somebody is there for it: painted here, it would hold up whatever moves)
           const painter = r.painters[lane] || r.painters[0];
-          return (
-            (painter && (await painter.page({ n: w.n, W, H: high, ...how }))) ||
-            renderPageToCanvas(r.docs[lane] || r.doc, w.n, W, high, { ...how, wanted: () => this.turn === turn && r.visit === visit })
-          );
+          const painted =
+            (painter && (await painter.page({ n: w.n, W: shot.W, H: shot.H, ...how }))) ||
+            renderPageToCanvas(r.docs[lane] || r.doc, w.n, shot.W, shot.H, { ...how, wanted: () => this.turn === turn && r.visit === visit });
+          return finishCloseUp(w.n, painted);
         },
       });
       const rec = r.visit === visit && r.pages.get(w.n);

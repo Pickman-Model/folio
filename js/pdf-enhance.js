@@ -114,6 +114,9 @@ function cropCanvas(canvas, box) {
   out.width = canvas.width;
   out.height = canvas.height;
   out.typed = canvas.typed;
+  out.words = canvas.words;
+  out.native = canvas.native;
+  out.inStrips = canvas.inStrips;
   const ctx = out.getContext('2d');
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, out.width, out.height);
@@ -156,6 +159,90 @@ export function cropBox(page) {
   return cropCache.get(`${bookId()}|${page}`) || null;
 }
 
+/** Cropping is off, or this page has already been measured. */
+export function cropKnown(page) {
+  if (!cropOn()) return true;
+  return cropCache.has(`${bookId()}|${page}`);
+}
+
+function asCanvas(image) {
+  if (!image) return image;
+  if (image.getContext) return image;
+  if (!image.data || !image.width || !image.height) return image;
+  const canvas = document.createElement('canvas');
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const pixels = image.data instanceof Uint8ClampedArray ? image.data : new Uint8ClampedArray(image.data);
+  canvas.getContext('2d').putImageData(new ImageData(pixels, image.width, image.height), 0, 0);
+  canvas.typed = image.typed;
+  canvas.words = image.words;
+  canvas.native = image.native;
+  canvas.piece = image.piece;
+  canvas.took = image.took;
+  canvas.inStrips = true;
+  return canvas;
+}
+
+function cropScale(page) {
+  const box = cropBox(page);
+  if (!box) return null;
+  return {
+    box,
+    x: Math.max(0.05, box.x1 - box.x0),
+    y: Math.max(0.05, box.y1 - box.y0),
+  };
+}
+
+/** Map a close-up request from the cropped page back onto the original PDF page. */
+export function closeUpRequest(page, W, H, part) {
+  const crop = cropScale(page);
+  if (!crop || !part) return { W, H, part };
+  return {
+    W: Math.max(16, Math.round(W / crop.x)),
+    H: Math.max(16, Math.round(H / crop.y)),
+    part: {
+      x0: crop.box.x0 + part.x0 * crop.x,
+      y0: crop.box.y0 + part.y0 * crop.y,
+      x1: crop.box.x0 + part.x1 * crop.x,
+      y1: crop.box.y0 + part.y1 * crop.y,
+    },
+  };
+}
+
+function displayPiece(page, piece) {
+  const crop = cropScale(page);
+  if (!crop || !piece) return piece;
+  return {
+    x0: (piece.x0 - crop.box.x0) / crop.x,
+    y0: (piece.y0 - crop.box.y0) / crop.y,
+    x1: (piece.x1 - crop.box.x0) / crop.x,
+    y1: (piece.y1 - crop.box.y0) / crop.y,
+  };
+}
+
+/** Put a close-up piece into the same crop and page colour as the page under it. */
+export function finishCloseUp(page, image) {
+  if (!image) return image;
+  const piece = displayPiece(page, image.piece);
+  const tone = pageTone();
+  if (tone === 'original') {
+    if (!piece || piece === image.piece) return image;
+    if (image.getContext) {
+      image.piece = piece;
+      return image;
+    }
+    return { ...image, piece };
+  }
+  const canvas = asCanvas(image);
+  if (!canvas || !canvas.getContext) return image;
+  paintTone(canvas, tone);
+  canvas.piece = piece;
+  canvas.typed = image.typed;
+  canvas.words = image.words;
+  canvas.native = image.native;
+  return canvas;
+}
+
 function toDisplay(page, u, v) {
   const c = cropBox(page);
   if (!c) return [u, v];
@@ -182,20 +269,30 @@ function mapStroke(s, page) {
 }
 
 function processCanvas(page, canvas) {
+  const crop = cropOn();
+  const tone = pageTone();
+  if (!crop && tone === 'original') return canvas;
+  canvas = asCanvas(canvas);
+  if (!canvas || !canvas.getContext) return canvas;
   let box = null;
-  if (cropOn()) {
+  if (crop) {
     const key = `${bookId()}|${page}`;
-    box = cropCache.get(key) || detectCrop(canvas);
-    if (box) cropCache.set(key, box);
+    if (cropCache.has(key)) box = cropCache.get(key) || null;
+    else {
+      box = detectCrop(canvas);
+      cropCache.set(key, box || false);
+    }
   }
   let out = box ? cropCanvas(canvas, box) : canvas;
-  const tone = pageTone();
   if (tone !== 'original') {
     if (out === canvas) {
       out = document.createElement('canvas');
       out.width = canvas.width;
       out.height = canvas.height;
       out.typed = canvas.typed;
+      out.words = canvas.words;
+      out.native = canvas.native;
+      out.inStrips = canvas.inStrips;
       out.getContext('2d').drawImage(canvas, 0, 0);
     }
     paintTone(out, tone);
@@ -207,6 +304,7 @@ function rerender() {
   const r = window.folio && window.folio.reader;
   if (!r || !r.isOpen) return;
   cropCache.clear();
+  if (r.closeup) r.closeup.clear();
   if (r.pages) {
     for (const rec of r.pages.values()) {
       if (rec.tex) rec.tex.dispose();
