@@ -41,6 +41,8 @@ const BOOK_CAPS = BOOK_FONTS.caps;
 export function loadFontCss(href, tag = 'fork') {
   return new Promise((resolve) => {
     if (!href) return resolve(false);
+    // The Electron shell only allows its own stylesheets; keep the system fallbacks there.
+    if (typeof location !== 'undefined' && location.protocol === 'app:') return resolve(false);
     if ([...document.querySelectorAll('link[data-fork-font]')].some((l) => l.href === href || l.getAttribute('href') === href)) return resolve(true);
     const link = document.createElement('link');
     link.rel = 'stylesheet';
