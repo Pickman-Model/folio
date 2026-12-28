@@ -2,11 +2,11 @@
 // And two small things over the page: the finds to step through, and what can be done with words picked up.
 import { ICON, nameIt } from './icons.js';
 import { clamp } from './anim.js';
-import { drawStroke, inkSettings } from './ink.js';
+import { MARKER_COLORS, drawStroke, inkSettings } from './ink.js';
 import * as store from './store.js';
 import { firstInside, pageOf } from './leaves.js';
 import { notesOn } from './textmarks.js';
-import { $, esc, field, typing } from './ui-common.js';
+import { clearing, $, esc, field, typing } from './ui-common.js';
 import { wordsUnder } from './words.js';
 
 const AT_ONCE = 120; // rows of finds laid out at a time
@@ -21,7 +21,12 @@ export class BookUI {
     $('picked').addEventListener('click', (e) => {
       const b = e.target.closest('button');
       const r = this.app.reader;
-      if (!b || !r.picked) return;
+      if (!b || !(r.picked || r.lit)) return;
+      if (b.dataset.dye === 'none') return r.dye(null);
+      if (b.dataset.dye) {
+        const i = MARKER_COLORS.indexOf(r.lit.dye);
+        return r.dye(MARKER_COLORS[(i + 1) % MARKER_COLORS.length]);
+      }
       if (b.dataset.mark) return r.markPicked(b.dataset.mark);
       const text = r.pickedText();
       if (b.dataset.act === 'find') {
@@ -34,7 +39,7 @@ export class BookUI {
 
   copyPicked() {
     const r = this.app.reader;
-    this.copy(r.pickedText()).then((ok) => ok && r.dropPicked());
+    this.copy(r.lit ? r.litText() : r.pickedText()).then((ok) => ok && r.dropPicked());
   }
 
   async copy(text) {
@@ -92,6 +97,7 @@ export class BookUI {
     );
     this.panel.setAttribute('aria-label', meta.title);
     const f = $('f-q');
+    clearing(f);
     let wait = 0;
     f.addEventListener('input', () => {
       clearTimeout(wait);
@@ -223,6 +229,18 @@ export class BookUI {
     for (const id of ['find-prev', 'find-next']) $(id).disabled = !s.hits.length;
   }
 
+  /** What the pages are called has been found out: the lists that name them say it. */
+  onNumbers() {
+    if (this.panelMode !== 'book') return;
+    const r = this.app.reader;
+    for (const b of this.panelBody.querySelectorAll('[data-pane="contents"] [data-page]')) if (b.dataset.page) b.lastElementChild.textContent = r.pageName(+b.dataset.page);
+    for (const b of this.panelBody.querySelectorAll('.thumbs [data-page]')) {
+      const name = r.pageName(+b.dataset.page);
+      b.lastChild.textContent = name;
+      b.setAttribute('aria-label', `Page ${name}`);
+    }
+  }
+
   // ------------------------------------------------------------------ pages, by their looks
   fillPages(box) {
     const r = this.app.reader;
@@ -336,6 +354,11 @@ export class BookUI {
   // ------------------------------------------------------------------ words picked up
   showPicked() {
     const el = $('picked');
+    // words: to copy, to highlight, to look for. A highlight: to copy, in another colour, to the bin; in the margin beside it
+    const { lit } = this.app.reader;
+    el.classList.toggle('beside', !!lit);
+    for (const b of el.children) b.hidden = b.dataset.act !== 'copy' && !!lit !== !!b.dataset.dye;
+    if (lit) el.querySelector('[data-dye="next"] .dot').style.background = lit.dye.ui;
     for (const b of el.querySelectorAll('[data-mark]')) {
       const c = inkSettings.markerColor(b.dataset.mark);
       b.firstElementChild.style.background = c.ui;
@@ -360,6 +383,13 @@ export class BookUI {
     const h = el.offsetHeight;
     const W = window.innerWidth;
     const H = window.innerHeight;
+    if (box.side) {
+      // (outside the text: beyond its edge, as far as the screen goes)
+      const x = box.side > 0 ? box.edge + 12 : box.edge - w - 12;
+      el.style.left = `${Math.round(clamp(x, 8, W - w - 8))}px`;
+      el.style.top = `${Math.round(clamp((box.t + box.b) / 2 - h / 2, 8, H - h - 8))}px`;
+      return;
+    }
     const over = box.t - h - 22;
     const under = box.b + 26;
     el.style.left = `${Math.round(clamp((box.l + box.r) / 2 - w / 2, 8, W - w - 8))}px`;

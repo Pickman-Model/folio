@@ -132,8 +132,15 @@ export class Gestures {
     }
     if (this.pointers.size > 2) return;
 
+    // (a tap beside a note being typed ends it, and does nothing else)
+    if (this.endNote() || performance.now() - (this.noteDone || -1e4) < 80) return void this.pointers.delete(e.pointerId);
+
     // something is picked up: by one of its ends it's drawn further out or in; a touch anywhere else lets go of it
     let quiet = false;
+    if (this.lit) {
+      quiet = true;
+      this.dropPicked();
+    }
     if (this.picked) {
       const grip = this.gripPicked(e.clientX, e.clientY);
       if (grip) {
@@ -152,7 +159,7 @@ export class Gestures {
       if (hit) {
         const pen = e.pointerType === 'pen';
         if (this.tool === 'eraser') {
-          this.ink.eraseAt(hit.page, hit.u, hit.v);
+          if (!this.tapOnly) this.ink.eraseAt(hit.page, hit.u, hit.v);
           this.drawing = { mode: 'erase', leaf: hit.leaf, front: hit.front, pen, id: e.pointerId };
         } else if (this.followFrom(hit)) {
           this.drawing = { mode: 'follow', leaf: hit.leaf, front: hit.front, page: hit.page, pen, id: e.pointerId };
@@ -192,7 +199,7 @@ export class Gestures {
         return;
       }
     }
-    if (!hit && !zoomed && !this.fan) {
+    if (!hit && !zoomed && !this.fan && !this.onDesk(e.clientX, e.clientY)) {
       // on the page block's own edge, or just beyond the page: that is its outer edge too
       const dir = this.hitEdge(e.clientX, e.clientY, 1);
       if (dir && this.startDrag(dir, e.clientX, e.clientY)) {
@@ -220,13 +227,15 @@ export class Gestures {
     p.lx = p.x = e.clientX;
     p.ly = p.y = e.clientY;
     p.lt = now;
+    p.far = Math.max(p.far || 0, Math.hypot(p.x - p.x0, p.y - p.y0));
     const g = this.gesture;
 
     if (g && g.mode === 'pinch' && this.pointers.size >= 2) {
       const [a, b] = [...this.pointers.values()];
       const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      const z1 = clamp((g.z0 * dist) / g.d0, 0.85, 4);
-      if (z1 === 4) g.d0 = (g.z0 * dist) / 4; // (as close as it goes: back out from here, at once)
+      const most = this.closest;
+      const z1 = clamp((g.z0 * dist) / g.d0, 0.85, most);
+      if (z1 === most) g.d0 = (g.z0 * dist) / most; // (as close as it goes: back out from here, at once)
       const mx = (a.x + b.x) / 2;
       const my = (a.y + b.y) / 2;
       if (g.hand && Math.max(Math.abs(dist - g.d0), Math.hypot(mx - g.mx, my - g.my)) < HAND.far) return;
@@ -246,8 +255,13 @@ export class Gestures {
       return;
     }
     if (this.drawing && this.drawing.mode === 'follow') {
-      const at = e.pointerId === this.drawing.id && this.spotOn(this.drawing.page, e.clientX, e.clientY);
-      if (at) this.followTo(at[0], at[1]);
+      if (e.pointerId !== this.drawing.id) return;
+      const hit = this.hitPage(e.clientX, e.clientY);
+      if (hit && hit.page !== this.drawing.page && Object.values(this.spreadPages()).includes(hit.page)) this.followTo(hit.u, hit.v, hit.page);
+      else {
+        const at = this.spotOn(this.drawing.page, e.clientX, e.clientY);
+        if (at) this.followTo(at[0], at[1]);
+      }
       return;
     }
     if (this.drawing) {
@@ -363,8 +377,21 @@ export class Gestures {
     if (this.drawing) {
       if (e.pointerId !== this.drawing.id) return;
       if (this.drawing.pen) this.penUpAt = e.timeStamp || performance.now();
-      if (this.drawing.mode === 'ink') this.ink.end();
-      if (this.drawing.mode === 'follow') this.followEnd(e.type !== 'pointercancel');
+      // (a tap that closed a popover was meant for nothing else)
+      const only = this.tapOnly && p && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 8 && (e.timeStamp || performance.now()) - p.t0 < this.app.tapMs;
+      if (this.drawing.mode === 'ink') {
+        const spot = e.type !== 'pointercancel' && !only && this.noteSpot(p, e);
+        only || spot ? this.ink.cancel() : this.ink.end();
+        if (spot) {
+          this.drawing = null;
+          this.pointers.clear();
+          this.gesture = null;
+          return this.openNote(spot);
+        }
+        const last = this.hitPage(e.clientX, e.clientY);
+        if (last) this.wrote = { at: performance.now(), ...last };
+      }
+      if (this.drawing.mode === 'follow') this.followEnd(e.type !== 'pointercancel' && !only);
       this.drawing = null;
       this.updateBar();
       this.app.invalidate();
@@ -416,6 +443,16 @@ export class Gestures {
   }
 
 
+  /** With a pen or pencil in hand: was this no stroke but a tap, to type something there? (The dot of an i just written is a dot.) The spot, or null. */
+  noteSpot(p, e) {
+    if (!this.writes || Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > STILL.touch || (p.far || 0) > STILL.touch) return null;
+    const hit = this.hitPage(p.x0, p.y0);
+    if (!hit) return null;
+    const w = this.wrote;
+    const dot = w && performance.now() - w.at < 1500 && w.page === hit.page && Math.hypot(w.u - hit.u, w.v - hit.v) < 0.12;
+    return dot ? null : hit;
+  }
+
   /** at: when it happened (a busy device may only get to it later). */
   tap(x, y, type, at) {
     // a flag first (its first tap only raises it, see App.flagTap)
@@ -425,7 +462,9 @@ export class Gestures {
       return;
     }
     this.app.clearPeek();
+    if (this.tapLit(x, y)) return;
     const now = at || performance.now();
+    if (this.onDesk(x, y)) return type === 'mouse' ? this.app.ui.pokeChrome() : this.app.ui.toggleChrome();
     // Twice on the text: closer, or back. The first tap has been answered already (nobody waits for a page to turn), so
     // the second takes that back. In the outer margins every tap turns, however fast they come; and so it does while
     // pages are flying over one after another.
@@ -458,6 +497,18 @@ export class Gestures {
     if (dir > 0) this.next();
     else if (dir < 0) this.prev();
     if (this.flights.length > n) this.lastTap.turned = this.flights[n];
+  }
+
+  /** Is this the desk above or below the open book? A tap there is for the bars, as one in the middle of a page is; beside the book it turns. */
+  onDesk(x, y) {
+    if (this.near || this.solo) return false;
+    const mid = this.bookPoint(x, y);
+    if (!mid || this.hitPage(x, y)) return false;
+    // (each page lies as high as the leaves under it)
+    const { tp, leaves, Hp } = this.d;
+    const read = clamp(this.s / Math.max(1, leaves), 0, 1);
+    const bp = this.bookPoint(x, y, tp * (mid.x < 0 ? read : 1 - read));
+    return !!bp && Math.abs(bp.y) > Hp / 2;
   }
 
   /** The outer fifth of a page and beyond, where a tap only ever turns (one page in view: of the screen). */
@@ -569,7 +620,7 @@ export class Gestures {
 
 
   setZoom(z) {
-    z = clamp(z, 0.85, 4);
+    z = clamp(z, 0.85, this.closest);
     this.zoomAround(this.app.width / 2, this.app.height / 2, this.zoomTarget, z, this.panTarget.clone());
     this.panSoft = 0.14;
     this.app.invalidate();

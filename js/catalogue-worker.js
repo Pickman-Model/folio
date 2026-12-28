@@ -13,7 +13,8 @@ function open(name) {
   if (!lists.has(name))
     lists.set(name, fetch(new URL(`../assets/catalogue/${name}.txt`, import.meta.url)).then(async (r) => {
       if (!r.ok) throw new Error(`${name}: ${r.status}`);
-      const text = (await r.text()).trimEnd();
+      // (a copy of Folio that has been through Windows may end its lines with \r: it isn't part of an address)
+      const text = (await r.text()).replace(/\r/g, '').trimEnd();
       const flat = fold(text).split('\n');
       const lines = text.split('\n');
       if (flat.length !== lines.length) throw new Error(name);

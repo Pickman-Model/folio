@@ -246,11 +246,11 @@ export class Shelf {
     const want = [];
     for (let ri = 0; ri < this.rows.length; ri++) {
       const row = this.rows[ri];
-      const near = Math.abs(ri - this.r) <= 1 ? (ri === this.r ? BUILD_NEAR : BUILD_NEAR / 2) : -1;
+      const near = Math.abs(ri - this.r) <= 1 ? BUILD_NEAR : -1; // (of the shelves above and below you see as much)
       row.entries.forEach((e, i) => {
-        const dist = Math.abs(i - row.p) + (ri === this.r ? 0 : 4);
+        const dist = Math.abs(i - row.p);
         if (keep.has(e) || dist <= near) {
-          if (!e.model) want.push({ e, dist: keep.has(e) ? -1 : dist });
+          if (!e.model) want.push({ e, dist: keep.has(e) ? -1 : dist + (ri === this.r ? 0 : 4) });
         } else if (e.model && (near < 0 || dist > BUILD_FAR)) this.dropModel(e);
       });
     }
@@ -474,11 +474,11 @@ export class Shelf {
       e.coverState = 'ready';
       this.app.invalidate();
     };
-    // a typeset cover is stamped into the binding; a PDF's own cover is printed on it
+    // a typeset cover is stamped into the binding; a PDF's own cover, or a picture of yours, is printed on it
     const typeset = () => finish(coverArt(e.meta, e.look, e.d.Wc, e.d.Hc, this.app.maxAniso));
-    if (e.look.coverMode === 'image') {
-      store
-        .getCover(e.meta.id)
+    if (e.look.coverMode === 'image' || e.look.coverMode === 'own') {
+      const own = e.look.coverMode === 'own';
+      (own ? store.getOwnCover(e.meta.id) : store.getCover(e.meta.id))
         .then((blob) => (blob ? createImageBitmap(blob) : null))
         .then((img) => {
           if (img) {
@@ -528,6 +528,11 @@ export class Shelf {
   // ------------------------------------------------------------------ navigation
   get count() {
     return this.entries.length;
+  }
+
+  /** The book that is in front, or will be once the row stands still: the one meant, not the one passing by (`selected`). */
+  get front() {
+    return clamp(Math.round(this.pTarget), 0, Math.max(0, this.entries.length - 1));
   }
 
   select(i, { instant = false } = {}) {
