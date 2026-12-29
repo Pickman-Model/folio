@@ -250,7 +250,7 @@ function makeMenu() {
     { role: 'editMenu' },
     { label: 'View', submenu: [{ role: 'togglefullscreen' }, { type: 'separator' }, { role: 'toggleDevTools' }] },
     { role: 'windowMenu' },
-    { role: 'help', submenu: [...updates.menu(() => win), { type: 'separator' }, { label: 'Folio on GitHub', click: () => shell.openExternal('https://github.com/proclus381/folio') }] },
+    { role: 'help', submenu: [...updates.menu(() => win), { type: 'separator' }, { label: 'Folio on GitHub', click: () => shell.openExternal('https://github.com/Pickman-Model/folio') }] },
   ]);
 }
 

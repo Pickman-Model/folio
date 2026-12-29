@@ -5,7 +5,7 @@
   "private": true,
   "license": "GPL-3.0-only",
   "description": "A 3D bookshelf and reader for your own books.",
-  "homepage": "https://github.com/proclus381/folio",
+  "homepage": "https://github.com/Pickman-Model/folio",
   "author": "proclus381 <proclus381@users.noreply.github.com>",
   "desktopName": "folio.desktop",
   "main": "main.cjs",
