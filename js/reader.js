@@ -73,6 +73,7 @@ export class Reader {
     this.active = false;
     this.phase = null;
     this.tool = null;
+    this.aside = null; // moved over for the lexicon: { x, y (px), k (how much of it) }
     this.zoom = 1;
     this.zoomTarget = 1;
     this.zoomV = { v: 0 };
@@ -147,6 +148,7 @@ export class Reader {
   async open(entry, { at = null } = {}) {
     if (this.active) return;
     const app = this.app;
+    if (app.lexicon.alone && app.reader === this) app.lexicon.drop(); // (the desk is for this one now)
     this.entry = entry;
     this.meta = entry.meta;
     const d = (this.d = entry.d);
@@ -230,17 +232,9 @@ export class Reader {
       this.heavy = true;
       this.prefetchSpread(this.sTarget, 0); // (those there are, already)
     });
-    Promise.all([store.getFile(this.meta.id), known])
-      .then(([blob]) => {
-        if (!blob) throw new Error('The PDF file for this book is missing.');
-        return Promise.all([blob.arrayBuffer().then((buf) => openBookPdf(buf, this.meta)), Painter.hire(blob, this.meta)]);
-      })
-      .then(([doc, painter]) => {
-        if (!this.active || this.visit !== visit) {
-          doc.destroy();
-          if (painter) painter.leave();
-          return;
-        }
+    Promise.all([this.bringDoc(), known])
+      .then(([[doc, painter]]) => {
+        if (!this.active || this.visit !== visit) return this.letDocsGo([doc], painter ? [painter] : []);
         if (painter) this.painters.push(painter);
         this.doc = doc;
         this.docs = [doc];
@@ -271,8 +265,20 @@ export class Reader {
   }
 
 
+  /** Its PDF, and somebody who paints its pages in the background: [doc, painter or null]. */
+  async bringDoc() {
+    const blob = await store.getFile(this.meta.id);
+    if (!blob) throw new Error('The PDF file for this book is missing.');
+    return Promise.all([blob.arrayBuffer().then((buf) => openBookPdf(buf, this.meta)), Painter.hire(blob, this.meta)]);
+  }
+  letDocsGo(docs, painters) {
+    for (const doc of docs) doc.destroy();
+    for (const painter of painters) painter.leave();
+  }
+
   close() {
     if (!this.active || this.phase === 'closing') return;
+    if (this.aside && this.app.lexicon.on) return this.app.lexicon.putAway(); // (that first)
     this.showShelf(true);
     // whatever is in the air lands where it was going (a leaf in your hand, on the nearer side)
     this.lifted = null;
@@ -314,6 +320,7 @@ export class Reader {
   hold() {
     if (this.held) return;
     const { app } = this;
+    app.lexicon.drop();
     clearTimeout(this._saveT);
     this.finishFlights(true);
     this.saveSpread();
@@ -382,8 +389,7 @@ export class Reader {
     this.pages.clear();
     this.carrier.clear();
     renderQueue.cancelWhere((j) => j.key.startsWith(this.meta.id + ':'));
-    for (const doc of this.docs) doc.destroy();
-    for (const painter of this.painters) painter.leave();
+    this.letDocsGo(this.docs, this.painters);
     this.docs = [];
     this.painters = [];
     this.doc = this.visit = null;
@@ -638,6 +644,7 @@ export class Reader {
     const { palette, lighting } = this.app;
     palette.under(u);
     const here = smoothstep(0.6, 1, lighting.at);
+    u.over.value = this.aside ? this.aside.k : 0; // (the lexicon lies under it: lexicon.js)
     u.dish.value.forEach((v, i) => {
       const l = lighting.slots && lighting.slots[i];
       if (!l || !l.active || l.far || l.cone || !l.feet || here <= 0) v.set(0, 0, 0, 0);

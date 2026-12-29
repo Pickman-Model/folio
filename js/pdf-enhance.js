@@ -149,9 +149,18 @@ function paintTone(canvas, tone) {
   return canvas;
 }
 
-function bookId() {
-  const r = window.folio && window.folio.reader;
+function bookId(reader) {
+  const r = reader || (window.folio && window.folio.reader);
   return r && r.meta ? r.meta.id : '';
+}
+
+function skipEnhance(reader) {
+  return !!(reader && reader.lexicon);
+}
+
+function lexiconInk(ink) {
+  const reader = window.folio && window.folio.lexicon && window.folio.lexicon.reader;
+  return !!(reader && reader.ink === ink);
 }
 
 export function cropBox(page) {
@@ -268,7 +277,8 @@ function mapStroke(s, page) {
   return { ...s, pts, w: s.w / Math.max(0.2, c.x1 - c.x0) };
 }
 
-function processCanvas(page, canvas) {
+function processCanvas(page, canvas, reader) {
+  if (skipEnhance(reader)) return canvas;
   const crop = cropOn();
   const tone = pageTone();
   if (!crop && tone === 'original') return canvas;
@@ -276,7 +286,7 @@ function processCanvas(page, canvas) {
   if (!canvas || !canvas.getContext) return canvas;
   let box = null;
   if (crop) {
-    const key = `${bookId()}|${page}`;
+    const key = `${bookId(reader)}|${page}`;
     if (cropCache.has(key)) box = cropCache.get(key) || null;
     else {
       box = detectCrop(canvas);
@@ -323,22 +333,24 @@ function rerender() {
 function wrapReader() {
   const show = Reader.prototype.showPage;
   Reader.prototype.showPage = function (n, canvas, height) {
-    return show.call(this, n, processCanvas(n, canvas), height);
+    return show.call(this, n, processCanvas(n, canvas, this), height);
   };
   const pagePx = Reader.prototype.pagePx;
   Reader.prototype.pagePx = function (page, u, v) {
+    if (skipEnhance(this)) return pagePx.call(this, page, u, v);
     const [uu, vv] = toDisplay(page, u, v);
     return pagePx.call(this, page, uu, vv);
   };
   const hitPage = Reader.prototype.hitPage;
   Reader.prototype.hitPage = function (x, y) {
     const hit = hitPage.call(this, x, y);
-    if (!hit) return hit;
+    if (!hit || skipEnhance(this)) return hit;
     const [u, v] = toOriginal(hit.page, hit.u, hit.v);
     return { ...hit, u, v };
   };
   const spotOn = Reader.prototype.spotOn;
   Reader.prototype.spotOn = function (page, x, y) {
+    if (skipEnhance(this)) return spotOn.call(this, page, x, y);
     const hit = this.hitPage(x, y);
     if (hit && hit.page === page) return [hit.u, hit.v];
     const got = spotOn.call(this, page, x, y);
@@ -346,7 +358,7 @@ function wrapReader() {
   };
   const request = Reader.prototype.requestPage;
   Reader.prototype.requestPage = function (n, priority, height) {
-    if ((cropOn() || pageTone() !== 'original') && this.kept) this.kept.delete(n);
+    if (!skipEnhance(this) && (cropOn() || pageTone() !== 'original') && this.kept) this.kept.delete(n);
     return request.call(this, n, priority, height);
   };
 }
@@ -354,7 +366,7 @@ function wrapReader() {
 function wrapInk() {
   const redraw = InkLayer.prototype.redraw;
   InkLayer.prototype.redraw = function (page) {
-    if (!cropBox(page)) return redraw.call(this, page);
+    if (lexiconInk(this) || !cropBox(page)) return redraw.call(this, page);
     const marks = this.marks.get(page);
     const live = this.live;
     const finds = this.finds.get(page);
@@ -380,7 +392,7 @@ function wrapInk() {
   };
   const redrawRect = InkLayer.prototype.redrawRect;
   InkLayer.prototype.redrawRect = function (page, l, r) {
-    if (!cropBox(page)) return redrawRect.call(this, page, l, r);
+    if (lexiconInk(this) || !cropBox(page)) return redrawRect.call(this, page, l, r);
     this.redraw(page);
   };
 }

@@ -58,6 +58,21 @@ const ZH = {
   Tool: '工具',
   Close: '关闭',
   Catalogue: '书目',
+  Dictionaries: '词典',
+  Dictionary: '词典',
+  'Look it up': '查词典',
+  'Look up a word': '查找词语',
+  'All dictionaries': '全部词典',
+  'Look words up in this one': '用这部词典查词',
+  'Search in this dictionary': '在这部词典中搜索',
+  'Another dictionary': '另一部词典',
+  'No dictionary for this script': '没有适合这种文字的词典',
+  'Desktop app': '桌面应用',
+  'Download the desktop app': '下载桌面应用',
+  Filters: '筛选',
+  Subject: '主题',
+  Period: '时期',
+  Back: '返回',
   Library: '书库',
   'Search free libraries': '搜索免费书库',
   Clear: '清除',
@@ -357,6 +372,10 @@ const ZH = {
   'Name of the new shelf': '新书架的名称',
   'Chinese typeface': '中文字体',
   'Chinese line spacing': '中文行距',
+  'Paragraph style': '段落版式',
+  'First-line indent': '首行缩进',
+  'Paragraph spacing': '段落留白',
+  Compact: '紧凑',
   'System default': '系统默认',
   'Source Han Serif': '思源宋体',
   'Source Han Sans': '思源黑体',
@@ -504,6 +523,7 @@ const PATTERNS = [
   [/^(.+): (\d+)$/, (_, q, n) => `${q}：${n} 条`],
   [/^Could not open this PDF\.$/, () => '无法打开此 PDF。'],
   [/^Bring back (.+)$/, (_, t) => `恢复 ${t}`],
+  [/^Remove (.+)$/, (_, t) => `移除 ${t}`],
   [/^(\d+) gsm · ([\d.]+) mm · (\d+) % opaque$/, (_, g, mm, o) => `${g} 克 · ${mm} 毫米 · 不透明度 ${o}%`],
 ];
 
@@ -560,7 +580,7 @@ const SKIP_TEXT = [
   '.found .w',
 ].join(', ');
 
-const UI_PANEL_TITLES = new Set(['Settings', '设置', 'Type', '排版', 'About this book', '本书详情', 'Catalogue', '书目', 'Bin', '回收站']);
+const UI_PANEL_TITLES = new Set(['Settings', '设置', 'Type', '排版', 'About this book', '本书详情', 'Catalogue', '书目', 'Dictionaries', '词典', 'Bin', '回收站']);
 
 function isUiPanelTitle(text) {
   const s = String(text || '').trim();

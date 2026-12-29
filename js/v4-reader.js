@@ -43,6 +43,7 @@ export async function openScrollReader(meta,app=window.folio){
  const section=el('select');section.append(option('',tr('目录','Contents')));for(const o of meta.outline||[])if(o.page)section.append(option(String(o.page),'　'.repeat(Math.min(3,o.depth||0))+o.title));
  section.onchange=()=>{if(section.value)go(Number(section.value));};
  jump.onchange=()=>go(Number(jump.value));
+ jump.onkeydown=(e)=>{if(e.key==='Enter'){e.preventDefault();go(Number(jump.value));jump.blur();}};
  controls.append(fitSelect,button('−',()=>changeZoom(-.25)),zoomLabel,button('+',()=>changeZoom(.25)),jump,el('span','v4-muted','/ '+pdfCount(meta)),section,
   button(tr('裁边','Crop'),()=>{
    const text=window.prompt(tr('上、右、下、左裁剪百分比（每边 0–40，原文件不变）','Top, right, bottom, left crop percentages (0–40, original unchanged)'),margins.join(','));
@@ -90,11 +91,12 @@ export async function openScrollReader(meta,app=window.folio){
     }catch(err){if(!closed&&rev===revision){holder.dataset.rendered='';holder.replaceChildren(el('p','v4-muted',String(err.message||err)));}}
  }
  function updateCurrent(){
+   if(document.activeElement===jump)return;
    const box=viewport.getBoundingClientRect();const mid=box.top+box.height*.30;
    // Binary search by offset avoids inspecting hundreds of DOM rects on each scroll.
    let lo=0,hi=displayPages.length-1;
    while(lo<hi){const m=Math.floor((lo+hi)/2);if(displayPages[m].getBoundingClientRect().bottom<mid)lo=m+1;else hi=m;}
-   if(pages.length){current=Number(displayPages[lo].dataset.page);jump.value=String(current);dirty=true}
+   if(pages.length){current=Number(displayPages[lo].dataset.page);if(document.activeElement!==jump)jump.value=String(current);dirty=true}
  }
  viewport.addEventListener('scroll',()=>{clearTimeout(scrollT);scrollT=setTimeout(()=>{updateCurrent();save()},180)},{passive:true});
  let resizeT;

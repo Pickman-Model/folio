@@ -1,6 +1,6 @@
 // The catalogue: free libraries, searched and read from without a server of Folio's own.
 //
-//   lists of its own (js/catalogue-worker.js: nothing leaves the device)   Project Gutenberg, Standard Ebooks, Perseus and
+//   lists of its own (js/find: nothing leaves the device)                  Project Gutenberg, Standard Ebooks, Perseus and
 //                                                                          First1KGreek, The Greek Library, Eulogikon,
 //                                                                          Idealism Edition
 //   asked while you type                                                   the Internet Archive's scans, Wikisource
@@ -8,6 +8,7 @@
 // A page may only read from sites that allow it (CORS). gutenberg.org doesn't: its books come from the Internet Archive's
 // copies, or from GitHub's (GITenberg); the Archive's own files by its address for that, archive.org/cors.
 
+import { pointed, read } from './find/texts.js';
 import { zip } from './zip.js';
 import { wikiBook, wikiSearch } from './wikisource.js';
 
@@ -23,31 +24,14 @@ export const LIBRARIES = [
 ];
 
 // ------------------------------------------------------------------ searching
-let worker = null;
-let turn = 0;
-const waiting = new Map();
-/** In the lists that came with the app: { total, lost, langs: [[code, n]], rows } */
-export function search(q) {
-  if (!worker) {
-    worker = new Worker(new URL('./catalogue-worker.js', import.meta.url), { type: 'module' });
-    worker.onmessage = ({ data }) => {
-      const done = waiting.get(data.id);
-      waiting.delete(data.id);
-      if (done) done(data);
-    };
-  }
-  const id = ++turn;
-  return new Promise((done) => {
-    waiting.set(id, done);
-    // (between two that fit as well: what you read)
-    worker.postMessage({ id, mine: (navigator.languages || []).map((l) => l.slice(0, 2)), ...q });
-  });
-}
-/** The lists take room: gone when the catalogue is shut for good. */
-export function forget() {
-  if (worker) worker.terminate();
-  worker = null;
-  waiting.clear();
+/** In the lists that came with the app (find/texts.js says what may be asked, and what comes back). */
+export { find as search, forget, warm, whenTold } from './find/ask.js';
+export { ERAS, SUBJECTS } from './find/subjects.js';
+/** … and what of it is for those that are asked: the words, without author: or -this. '' if it is a book's own number or link. */
+export function asked(text) {
+  if (/^\s*#?\d+\s*$/.test(text) || pointed(text)?.sure) return '';
+  const q = read(text);
+  return [q.author, q.words, q.title, q.tr, ...q.phrases].filter(Boolean).join(' ');
 }
 
 const CODES = { en: 'eng English', de: 'ger deu German', fr: 'fre fra French', it: 'ita Italian', es: 'spa Spanish', la: 'lat Latin', grc: 'grc "Ancient Greek"', el: 'gre ell Greek', nl: 'dut nld Dutch', pt: 'por Portuguese', he: 'heb Hebrew', ar: 'ara Arabic', fa: 'per fas Persian', ru: 'rus Russian', zh: 'chi zho Chinese', ja: 'jpn Japanese', pl: 'pol Polish', sv: 'swe Swedish', da: 'dan Danish', no: 'nor Norwegian', fi: 'fin Finnish', hu: 'hun Hungarian', cs: 'cze ces Czech', tr: 'tur Turkish', yi: 'yid Yiddish', ur: 'urd Urdu', sa: 'san Sanskrit' };

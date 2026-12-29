@@ -10,7 +10,7 @@ import * as store from './store.js';
 import { CLOTHS, CLOTH_NAMES } from './textures.js';
 import { flagsOf } from './markers.js';
 import { Numbers, fold } from './text.js';
-import { $, books, choose, esc, field, fill, slider, typing, clearing } from './ui-common.js';
+import { $, DESKTOP, books, choose, esc, field, fill, slider, typing, clearing, wantsDesktop } from './ui-common.js';
 import { SKIN_TILES, coverPic, spinePic, spineSize, tile } from './ui-pictures.js';
 
 const bytes = (n) => (n > 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n > 1e6 ? `${(n / 1e6).toFixed(n > 1e7 ? 0 : 1)} MB` : `${Math.max(1, Math.round((n || 0) / 1e3))} KB`);
@@ -67,7 +67,7 @@ export class PanelUI {
     this.panelBody.scrollTop = 0;
     this.panel.removeAttribute('data-scrolled');
     if (inside) this.panel.focus({ preventScroll: true });
-    for (const [id, m] of [['now-btn', 'index'], ['now-btn', 'bin'], ['now-btn', 'book'], ['details-btn', 'details'], ['type-btn', 'type'], ['settings-btn', 'settings']]) if (id !== 'now-btn' || m === mode || m === 'index') $(id).setAttribute('aria-pressed', String(m === mode));
+    for (const [id, m] of [['now-btn', 'index'], ['now-btn', 'bin'], ['now-btn', 'book'], ['details-btn', 'details'], ['type-btn', 'type'], ['settings-btn', 'settings'], ['dict-btn', 'dicts']]) if (id !== 'now-btn' || m === mode || m === 'index') $(id).setAttribute('aria-pressed', String(m === mode));
     return this.panelBody;
   }
 
@@ -82,7 +82,9 @@ export class PanelUI {
       this.app.reader.forgetThumbs();
       this.syncFinder();
     }
-    for (const id of ['now-btn', 'details-btn', 'type-btn', 'settings-btn']) $(id).setAttribute('aria-pressed', 'false');
+    if (was === 'catalogue') this.leaveCatalogue();
+    if (was === 'dicts') this.app.lexicon.rest();
+    for (const id of ['now-btn', 'details-btn', 'type-btn', 'settings-btn', 'dict-btn']) $(id).setAttribute('aria-pressed', 'false');
   }
 
   // ------------------------------------------------------------------ every book
@@ -301,6 +303,7 @@ export class PanelUI {
          <div class="line"><span>Strong shine-through</span><button type="button" class="switch" id="st-through" role="switch" aria-checked="${app.strongThrough}" aria-label="The other side’s print shows through more strongly"></button></div></section>
          <section><h3>New books</h3><div class="kinds" id="st-bind" role="radiogroup" aria-label="Binding for new books">${this.kinds(defaultBinding(), '#6b2238')}</div></section>
          <section><div class="line"><span>Storage</span><span class="quiet" id="st-storage"></span></div><div class="meter"><i id="st-bar"></i></div><div class="line" style="margin-top:6px"><span>Backup</span><span style="display:flex"><button type="button" class="ib" id="st-save" aria-label="Save everything in one file" title="Save everything in one file"${app.metas.length ? '' : ' disabled'}>${ICON.keep}</button><button type="button" class="ib" id="st-back" aria-label="Bring a backup back" title="Bring a backup back">${ICON.restore}</button></span></div><p class="quiet" id="st-keep" hidden>Add Folio to the Home Screen to keep your books safe.</p></section>
+         ${wantsDesktop() ? `<section><div class="line"><span>Desktop app</span><a class="ib" id="st-desktop" href="${DESKTOP}" target="_blank" rel="noopener" aria-label="Download the desktop app" title="Download the desktop app">${ICON.desktop}</a></div></section>` : ''}
        </div>
        <div data-pane="help">${HOW}</div>`,
     );

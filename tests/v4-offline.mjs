@@ -31,8 +31,9 @@ try{
  await page.click('#v4-library');await page.locator('.v4-book').getByRole('button',{name:'滚动',exact:true}).click();
  await page.waitForSelector('.v4-scroll-page canvas',{timeout:30000});
  assert.equal(await page.locator('.v4-scroll-page').count(),90);
- await page.locator('.v4-scroll-reader input[type=number]').fill('80');await page.locator('.v4-scroll-reader input[type=number]').press('Tab');
- await page.waitForFunction(()=>document.querySelector('.v4-scroll-page[data-page="80"] canvas'),null,{timeout:30000});
+ await page.locator('.v4-scroll-reader input[type=number]').fill('80');
+ await page.locator('.v4-scroll-reader input[type=number]').press('Enter');
+ await page.waitForFunction(()=>document.querySelector('.v4-scroll-reader input[type=number]')?.value==='80'&&document.querySelector('.v4-scroll-page[data-page="80"] canvas'),null,{timeout:30000});
  assert.ok(await page.locator('.v4-scroll-page canvas').count()<15);
  await page.locator('.v4-scroll-reader').getByRole('button',{name:'沉浸',exact:true}).click();
  assert.equal(await page.locator('.v4-scroll-reader>.v4-controls').isVisible(),false);

@@ -64,7 +64,7 @@ Google Cloud 简明步骤：
 
 ### 7. 跟随上游自动同步
 
-工作流：`.github/workflows/sync-upstream.yml`。合并后运行 `tools/ensure-fork-sw.mjs`，把本分支文件写回 `sw.js`。GitHub 不会因为 `GITHUB_TOKEN` 推送到 `main` 而自动部署 Pages，所以同步成功后工作流会再请求一次 Pages 构建（站点仍从 `main` 分支根目录发布）。若合并冲突，工作流会把冲突文件写进运行摘要；Issues 可用时再开 Issue，不可用时也不会因此中断报告。
+工作流：`.github/workflows/sync-upstream.yml`。`sw.js` 由 `tools/ensure-fork-sw.mjs` 生成：合并后把本分支文件和上游新模块写回离线缓存，并保留词典路径不走 Cache Storage 的规则。若冲突只发生在 `sw.js`，工作流会自动重新生成该文件并继续同步。GitHub 不会因为 `GITHUB_TOKEN` 推送到 `main` 而自动部署 Pages，所以同步成功后工作流会再请求一次 Pages 构建（站点仍从 `main` 分支根目录发布）。若还有其他冲突，工作流会把冲突文件写进运行摘要；Issues 可用时再开 Issue，不可用时也不会因此中断报告。
 
 ### 8. 界面字体、纸张、书架与三维细节
 
@@ -78,7 +78,7 @@ Google Cloud 简明步骤：
 
 `js/folio-fork.js`、`js/i18n-zh.js`、`js/flat-view.js`、`js/fork-kit.js`、`js/zh-reading.js`、`js/page-layout.js`、`js/pdf-enhance.js`、`js/fork-keys.js`、`js/sticky-notes.js`、`js/md-export.js`、`js/cloud-sync.js`、`js/fork-fonts.js`、`js/fork-papers.js`、`js/fork-shelves.js`、`css/folio-fork.css`。
 
-合并上游时请留意：`index.html`、`sw.js`、`js/reader-common.js`、`js/reader-fit.js`、`js/shelfdeco.js`、`js/titles.js`、`js/stamping.js`、`js/paper.js`、`js/textures.js`、`css/app.css`。
+合并上游时请留意：`index.html`、`js/reader-common.js`、`js/reader-fit.js`、`js/shelfdeco.js`、`js/titles.js`、`js/stamping.js`、`js/paper.js`、`js/textures.js`、`css/app.css`。`sw.js` 不要手工改，合并后运行 `node tools/ensure-fork-sw.mjs`。
 
 ## 开启 GitHub Pages
 
@@ -101,6 +101,8 @@ git remote add upstream https://github.com/proclus381/folio.git
 git fetch upstream
 git checkout main
 git merge upstream/main
+# 若只有 sw.js 冲突：
+# node tools/ensure-fork-sw.mjs --resolve-merge && git add sw.js && git commit --no-edit
 node tools/ensure-fork-sw.mjs
 git add sw.js
 git commit -m "Keep fork files in the offline cache after upstream sync"

@@ -10,6 +10,9 @@ const BOOK = 'M12 20c-2.3-1.4-5-1.7-8.2-1.2v-8.6c3.2-.5 5.9-.2 8.2 1.2 2.3-1.4 5
 export const ICON = {
   // the library
   index: svg(`<path d="M9.2 6.4h11M9.2 12h11M9.2 17.6h11"/>${dot(4.8, 6.4)}${dot(4.8, 12)}${dot(4.8, 17.6)}`),
+  // (one of several: its dot is seen when it is the one)
+  one: svg('<circle cx="12" cy="12" r="7.6"/><circle class="in" cx="12" cy="12" r="3.9" fill="currentColor" stroke="none"/>'),
+  filter: svg('<path d="M4 7.2h16M7.4 12h9.2M10.4 16.8h3.2"/>'),
   arrange: svg('<path d="M8 19.2V5M4.2 8.8 8 5l3.8 3.8M16 4.8V19M12.2 15.2 16 19l3.8-3.8"/>'),
   plus: svg('<path d="M12 4.8v14.4M4.8 12h14.4"/>'),
   file: svg('<path d="M6.3 3.6h7.4L18 7.9v12.5H6.3zM13.5 3.8V8.2h4.3"/>'),
@@ -20,6 +23,8 @@ export const ICON = {
   help: svg(`<circle cx="12" cy="12" r="8.6"/><path d="M9.5 9.6a2.6 2.6 0 1 1 3.8 2.4c-.9.5-1.3 1-1.3 1.8"/>${dot(12, 16.7, 1.05)}`),
   // to act
   close: svg('<path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/>'),
+  // (a computer, and something for it)
+  desktop: svg('<path d="M5 4.6h14v10.6H5zM2.8 18.9h18.4M12 7.2v5M9.8 10.1l2.2 2.2 2.2-2.2"/>'),
   fetch: svg('<path d="M12 4.6v10.6M7.4 10.8l4.6 4.6 4.6-4.6M5 19.4h14"/>'),
   globe: svg('<circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.4 2.3 3.6 5 3.6 8.2s-1.2 5.9-3.6 8.2c-2.4-2.3-3.6-5-3.6-8.2s1.2-5.9 3.6-8.2z"/>'),
   check: svg('<path d="M4.8 12.6l4.7 4.7L19.4 7"/>'),
@@ -37,6 +42,7 @@ export const ICON = {
   right: svg('<path d="M9.2 4.8l7.2 7.2-7.2 7.2"/>'),
   hand: svg('<path d="M8 13V6.3a1.4 1.4 0 0 1 2.8 0v4.9M10.8 10.8V4.9a1.4 1.4 0 0 1 2.8 0v5.9M13.6 11V5.9a1.4 1.4 0 0 1 2.8 0v5.9M16.4 11.8V8.5a1.4 1.4 0 0 1 2.8 0v5.7c0 3.7-2.4 6.3-6 6.3-2.8 0-4.4-1.1-5.8-3.3L4.5 12.7c-.9-1.5.9-2.8 2.1-1.6L8 12.8"/>'),
   flag: svg('<path d="M7 3.8h10v16.4l-5-4.1-5 4.1z"/>'),
+  lexicon: svg('<path d="M5.4 19.2V5.4a2 2 0 0 1 2-2h11.4v14H7.3a1.9 1.9 0 0 0-1.9 1.8zm0 0A1.6 1.6 0 0 0 7.1 20.8h11.7v-3.4"/><path stroke-width="1.5" d="M15.4 7.1c-.6 3.6-1.8 6-3.5 6-1.3 0-2.1-1-2.1-2.8s.9-3.1 2.2-3.1c1.7 0 2.3 2.7 3.6 5.8"/>'),
   book: svg('<path d="M6 19V5.6a2 2 0 0 1 2-2h10.4v13.6H7.9A1.9 1.9 0 0 0 6 19zm0 0a1.6 1.6 0 0 0 1.7 1.5h10.7v-3.3"/>'),
   open: svg(`<path d="M12 18.6c-2.3-1.4-5-1.7-8.2-1.2V6.8c3.2-.5 5.9-.2 8.2 1.2 2.3-1.4 5-1.7 8.2-1.2v10.6c-3.2-.5-5.9-.2-8.2 1.2zM12 8v10.6"/>`),
   loupe: svg('<circle cx="10.4" cy="10.4" r="6.2"/><path d="M15 15l5.2 5.2"/>'),

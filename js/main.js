@@ -2,6 +2,7 @@
 
 import * as THREE from 'three';
 import { Shelf, SHELF_Z } from './shelf.js';
+import { Lexicon } from './lexicon.js';
 import { Reader } from './reader.js';
 import { Lighting } from './lighting.js';
 import { Palette, WALLS } from './palette.js';
@@ -133,6 +134,7 @@ class App {
     this.shelf = new Shelf(this);
     this.reader = new Reader(this);
     this.lighting = new Lighting(this);
+    this.lexicon = new Lexicon(this);
     this.magnifier = new Loupe();
     this.shelf.onSelect = (e) => this.onSelect(e);
     this.setTheme(null, true);
@@ -172,6 +174,7 @@ class App {
     this.lighting.beams.restore();
     this.stage.stale = true;
     this.reader.repaint();
+    this.lexicon.repaint();
     this.invalidate();
   }
 
@@ -232,6 +235,7 @@ class App {
     this.magnifier && this.magnifier.setSize(w, h, this.renderer.getPixelRatio(), this.renderer.capabilities.maxTextureSize);
     this.titles.layout();
     if (this.reader) this.reader.resize();
+    if (this.lexicon) this.lexicon.resize();
     if (this.ui) this.ui.placePop();
     this.invalidate();
   }
@@ -243,6 +247,7 @@ class App {
 
   invalidate() {
     this.dirty = Math.max(this.dirty, 2);
+    this.stirred = true;
   }
 
   // ================================================================= library
@@ -839,7 +844,7 @@ class App {
   /** The theme's colours, or a book's ('color'). */
   setTheme(look, now = false) {
     // (dark pages want a dark room: while you read, the wall and the bars are black too, unless you choose another then)
-    const reading = this.reader && this.reader.isOpen && this.reader.phase !== 'closing';
+    const reading = this.reader && this.atTable;
     const theme = reading && this.lighting.dark && !this.ownWall ? 'dark' : this.theme;
     this.ui.setTheme(theme);
     this.palette.set(theme, look, now);
@@ -890,6 +895,7 @@ class App {
         return;
       }
       this.pending = { id, page };
+      this.lexicon.drop();
       this.reader.close();
       return;
     }
@@ -1024,6 +1030,7 @@ class App {
   async removeBook(meta) {
     if (this.reader.isOpen && this.reader.meta.id === meta.id) {
       this.pending = { remove: meta };
+      this.lexicon.drop();
       this.reader.close();
       return;
     }
@@ -1060,6 +1067,7 @@ class App {
     const ids = new Set(metas.map((m) => m.id));
     if (this.reader.isOpen && ids.has(this.reader.meta.id)) {
       this.pending = { removeMany: metas };
+      this.lexicon.drop();
       this.reader.close();
       return;
     }
@@ -1466,6 +1474,11 @@ class App {
   }
 
   onPointerDown(e) {
+    if (this.lexicon.alone && this.ui.chromeHidden && e.clientY < 70) {
+      this.woke = true;
+      return this.ui.pokeChrome(); // (as over your own book, below)
+    }
+    if (this.lexicon.on) return this.besideDown(e);
     if (this.reader.isOpen && this.ui.chromeHidden && (e.clientY < 70 || e.clientY > this.height - 90) && !this.reader.hitBook(e.clientX, e.clientY) && !this.reader.pickFlag(e.clientX, e.clientY)) {
       this.ui.pokeChrome(); // a touch at the top or bottom edge brings the bars back (but a page's corner is there to be taken hold of)
       this.woke = true; // (it only shows them: the button that is there now isn't meant by it)
@@ -1517,7 +1530,24 @@ class App {
     }, this.liftMs || 430);
   }
 
+  /** The lexicon is out: a touch on its part of the screen is for it, one on your book for that (gestures.js: aside). */
+  besideDown(e) {
+    try {
+      this.canvas.setPointerCapture?.(e.pointerId);
+    } catch {
+      /* as above */
+    }
+    if (this.ui.panelMode) this.ui.closePanel();
+    if (this.ui.closePopovers()) return;
+    if (this.lexicon.has(e.clientX, e.clientY)) {
+      (this.forLexicon ||= new Set()).add(e.pointerId);
+      this.lexicon.input('pointerDown', e);
+    } else if (this.reader.isOpen) this.reader.pointerDown(e);
+  }
+
   onPointerMove(e) {
+    if (this.lexicon.alone && e.pointerType === 'mouse' && !e.buttons && e.clientY < 80) this.ui.pokeChrome();
+    if (this.lexicon.on && (e.buttons ? this.forLexicon?.has(e.pointerId) : this.lexicon.has(e.clientX, e.clientY))) return this.lexicon.input('pointerMove', e);
     if (this.reader.isOpen && e.pointerType === 'mouse' && !e.buttons) {
       // the mouse near the top or the bottom brings the bars; while you're close to the text, only right at the edge, and if it stays
       const { near } = this.reader;
@@ -1581,6 +1611,7 @@ class App {
   }
 
   onPointerUp(e) {
+    if (this.forLexicon?.delete(e.pointerId)) return void (this.lexicon.on && this.lexicon.input('pointerUp', e));
     if (this.lens && this.lens.id === e.pointerId) {
       const l = this.lens;
       this.lens = null;
@@ -1667,10 +1698,9 @@ class App {
 
   onWheel(e) {
     e.preventDefault();
-    if (this.reader.isOpen) {
-      this.reader.wheel(e);
-      return;
-    }
+    if (this.lexicon.has(e.clientX, e.clientY)) return this.lexicon.input('wheel', e);
+    if (this.lexicon.alone) return; // (on its way)
+    if (this.reader.isOpen) return this.reader.wheel(e);
     // in the bookcase, a vertical wheel moves between shelves (one shelf per gesture)
     if (this.shelf.mode === 'case' && Math.abs(e.deltaY) > Math.abs(e.deltaX) * 1.5) {
       const now = performance.now();
@@ -1695,17 +1725,19 @@ class App {
       if (this.magnifier.enabled && this.reader.isOpen) return this.toggleMagnifier();
     }
     if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f')) {
-      if (this.metas.length) this.ui.openSearch();
+      if (this.metas.length || this.lexicon.alone) this.ui.openSearch();
       e.preventDefault();
       return;
     }
     if (this.ui.panelMode) return; // (what lies behind an open panel isn't meant)
     const plain = !e.ctrlKey && !e.metaKey;
+    if ((plain || this.lexicon.alone) && this.lexicon.on && this.lexicon.key(e)) return e.preventDefault();
     if (plain && (e.key === 'l' || (e.key === 'c' && this.reader.isOpen))) {
       this.ui.toggleLightPop();
       e.preventDefault();
       return;
     }
+    if (this.lexicon.alone) return;
     if (this.reader.isOpen && this.reader.phase === 'closing' && (e.key === 'Enter' || e.key === ' ')) {
       // (on its way back to the shelf: open again as soon as it's there)
       this.pending = { id: this.reader.meta.id };
@@ -1766,6 +1798,12 @@ class App {
     this.ui.syncLight(this.lighting);
   }
 
+  /** Does a book lie on the table (yours, or a dictionary by itself), and is not on its way back? */
+  get atTable() {
+    const { reader, lexicon } = this;
+    return (reader.isOpen && reader.phase !== 'closing') || !!(lexicon && lexicon.alone && !lexicon.leaving);
+  }
+
   /** Debug/testing: step the simulation by `sec` seconds without waiting for frames. */
   advance(sec, step = 1 / 60) {
     const n = Math.max(1, Math.round(sec / step));
@@ -1775,10 +1813,12 @@ class App {
       this.clock += dt;
       this.shelf.update(dt);
       this.reader.update(dt, this.clock);
+      this.lexicon.update(dt, this.clock);
       this.lighting.update(dt);
       this.palette.update(dt, this.lighting.evening);
     }
     this.stepping = false;
+    this.aim(); // (what is under a finger is asked of the camera)
     this.invalidate();
   }
 
@@ -1789,10 +1829,18 @@ class App {
     const z = isOpen ? zoom : 1;
     const x = this.cameraBase.x + (isOpen ? pan.x : 0);
     const y = this.cameraBase.y + (isOpen ? pan.y : 0);
-    if (cam.zoom === z && cam.position.x === x && cam.position.y === y) return false;
+    // (moved over for the lexicon: the picture goes, not the book)
+    const { aside } = this.reader;
+    const ax = aside ? aside.x * aside.k : 0;
+    const ay = aside ? aside.y * aside.k : 0;
+    const off = cam.view && cam.view.enabled ? cam.view : null;
+    if (cam.zoom === z && cam.position.x === x && cam.position.y === y && (off ? off.offsetX === -ax && off.offsetY === -ay : !ax && !ay)) return false;
+    if (ax || ay) cam.setViewOffset(this.width, this.height, -ax, -ay, this.width, this.height);
+    else if (off) cam.clearViewOffset();
     cam.zoom = z;
     cam.position.set(x, y, this.cameraBase.z);
     cam.updateProjectionMatrix();
+    cam.updateMatrixWorld(); // (a touch may ask what lies under it before the next picture is drawn)
     this.stage.stale = true;
     this.dirty = Math.max(this.dirty, 2);
     return true;
@@ -1836,13 +1884,15 @@ class App {
     if (this.peek) this.placePeek();
 
     const cam = this.camera;
+    const beside = this.lexicon.update(dt, this.clock); // (that alone: your book lies still)
     if (this.aim()) busy = true;
-    if (busy) this.dirty = Math.max(this.dirty, 2);
+    if (busy) this.stirred = true;
+    if (busy || beside) this.dirty = Math.max(this.dirty, 2);
     // a light alone needs only the frames it asks for (flames, leaves and rain 30 a second, or 15 where that is
     // hard work, a lamp none): kinder to the battery during a long sitting
-    if (lightFps && !busy && this.dirty === 0 && t - (this.lastRenderT || 0) >= 1 / (lightFps + 1)) {
+    if (lightFps && !busy && !beside && this.dirty === 0 && t - (this.lastRenderT || 0) >= 1 / (lightFps + 1)) {
       this.dirty = 1;
-      this.lightOnly = true;
+      this.lightOnly = this.stirred = true;
     }
     if (this.dirty > 0) {
       this.lastRenderT = t;
@@ -1862,7 +1912,10 @@ class App {
     // The page's background is drawn here too, so that every pixel leaves this canvas finished. (A clear canvas over the
     // page would have to ask the browser to add light to it, and not every browser does: some cut it off.)
     this.renderer.setClearColor(this.palette.bg, 1);
-    this.renderer.render(this.scene, cam);
+    const mine = () => this.renderer.render(this.scene, cam);
+    if (this.lexicon.on) this.lexicon.draw(this.renderer, mine, this.stirred);
+    else mine();
+    this.stirred = false;
     this.renderer.setClearColor(0x000000, 0);
     if (this.magnifier.enabled && this.reader.isOpen) this.magnifier.render(this.renderer, this.scene, cam, this.stage.uniforms.under.value, this.reader.model.group.position.z);
   }
