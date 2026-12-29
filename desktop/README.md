@@ -10,7 +10,7 @@ above; nothing there is changed for the desktop.
 | `electron-builder.yml` | What goes into the installers |
 | `build/installer.nsh` | "Open with" on Windows, without becoming the default for PDFs |
 | `test/app.test.cjs` | Starts the real app and goes through all that |
-| `test/start.test.cjs` | Only that it starts, for GitHub's Intel Macs, which can't draw the shelf |
+| `test/start.test.cjs` | Only that the packaged app starts, stores a book, and closes |
 | `test/update.test.cjs` | Builds two versions and lets the first update itself to the second |
 
 ## Working on it
@@ -32,8 +32,8 @@ the apps on Windows and macOS and, if all is well, publishes them with these not
 a version number. The downloads are written in where the notes say `<!-- download -->`, else at the end. A version like
 `1.2.0-beta.1` becomes a pre-release.
 
-If a test fails, nothing is published: once the repair is merged, it is tried again. The job **mac, tried out** needs a Mac
-with Apple silicon, which GitHub doesn't always have free; if it gives up waiting, the release goes on without it.
+If a test fails, nothing is published: once the repair is merged, it is tried again. The Mac app is built and tried on a
+Mac with Apple silicon.
 
 To try the installers before anyone sees them: **Actions ▸ Desktop ▸ Run workflow** with a version makes a draft.
 

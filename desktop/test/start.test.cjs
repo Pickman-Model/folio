@@ -1,5 +1,5 @@
-// For machines that can't draw the shelf (GitHub's Intel Macs have no graphics whatever): the app starts, its files are
-// there, books can be stored, and it closes. FOLIO_APP: the packaged app.
+// A short check that the packaged app starts, its files are there, books can be stored, and it closes.
+// FOLIO_APP: the packaged app.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
