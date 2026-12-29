@@ -15,6 +15,7 @@ import { bootForkPapers } from './fork-papers.js';
 import { bootForkShelves } from './fork-shelves.js';
 import { bootV4Library } from './v4-library.js';
 import { bootV4Reader } from './v4-reader.js';
+import { bootForkChrome } from './fork-chrome.js';
 
 applyPitchFromPref();
 bootI18n();
@@ -31,3 +32,4 @@ bootForkShelves();
 
 bootV4Library();
 bootV4Reader();
+bootForkChrome();

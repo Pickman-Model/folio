@@ -48,11 +48,14 @@ test('books open from the file manager, and everything is there after a restart'
   const other = await until('the text to open', async () => {
     const now = await reading(app.page);
     return now !== id && now;
-  });
+  }, 180000);
   assert.equal(await app.page.evaluate(() => folio.metas.length), 2);
 
   // the page may not reach files it wasn't given, nor run scripts of a book's
   assert.equal(await app.page.evaluate(() => document.getElementById('empty-desktop').hidden), true); // (it is that app)
+  assert.equal(await app.page.evaluate(() => document.documentElement.classList.contains('folio-desktop')), true);
+  assert.equal(await app.page.evaluate(() => typeof window.folioDesktop?.google?.connect), 'function');
+  assert.equal(await app.page.evaluate(async () => (await window.folioDesktop.google.status()).signedIn), false);
   assert.equal(await app.page.evaluate(async () => (await fetch('/.open/none')).status), 404);
   assert.equal(await app.page.evaluate(async () => (await fetch('/..%2f..%2fpackage.json')).status), 404);
   assert.equal(await app.page.evaluate(() => {

@@ -97,6 +97,7 @@ export function applyDisplayFont() {
   loadFaces(spec.css);
   const stack = `${spec.family}, ${FALLBACK_DISPLAY}`;
   window.folioTitleFaces = displayFont() === 'default' ? '' : stack;
+  window.folioTitleScale = 0.64; // ~36% smaller than the original shelf heading
   if (displayFont() === 'default') {
     BOOK_FONTS.serif = BOOK_SERIF;
     BOOK_FONTS.caps = BOOK_CAPS;

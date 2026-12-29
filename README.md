@@ -50,13 +50,18 @@
 设置面板中可配置：
 
 - **WebDAV**：服务器地址（如坚果云 `https://dav.jianguoyun.com/dav/`）、用户名、应用密码（可仅本次会话或记住在本机）、远程路径（默认 `Folio/folio-backup.zip`）。提供测试连接、上传、恢复，并显示云端备份时间与大小。
-- **Google Drive**：使用 Google Identity Services 的浏览器 Token Client，只申请 `https://www.googleapis.com/auth/drive.file`。仓库中不包含任何 Client Secret。需自行填写 OAuth Client ID（记在 `localStorage`）。
+- **Google Drive**：网页版使用 Google Identity Services，桌面版使用系统浏览器回环 OAuth。两者只申请 `https://www.googleapis.com/auth/drive.file`，并读写同一套云端路径：文件夹 `Folio`、最新备份 `folio-backup.zip`、历史快照 `folio-backup-*.zip`。仓库中不包含任何 Client Secret。
 
-Google Cloud 简明步骤：
+Google Cloud 简明步骤（网页与桌面必须在**同一个项目**里，否则 `drive.file` 看不到对方创建的文件）：
 
-1. 打开 [Google Cloud Console](https://console.cloud.google.com/) → APIs & Services → Credentials，创建 **OAuth client ID**，类型选 **Web application**。
-2. 在 **Authorized JavaScript origins** 中加入实际访问来源，例如 `https://pickman-model.github.io`，本地调试可加 `http://127.0.0.1:8080`。
-3. 启用 **Google Drive API**，把 Client ID 粘贴到 Folio 设置中，再点 **连接 Google 账号**。备份文件位于云端硬盘的 `Folio/folio-backup.zip`。
+1. 打开 [Google Cloud Console](https://console.cloud.google.com/) → 启用 **Google Drive API**。
+2. 创建 **Web application** OAuth 客户端。Authorized JavaScript origins 加入实际访问来源，例如 `https://pickman-model.github.io`，本地调试可加 `http://127.0.0.1:8080`。
+3. 在同一项目中再创建 **Desktop** OAuth 客户端（桌面应用使用 `http://127.0.0.1:<port>/oauth/google/callback` 回环地址）。
+4. 在仓库 **Settings → Secrets and variables → Actions** 添加：
+   - `FOLIO_GOOGLE_WEB_CLIENT_ID`（Secret 或 Variable，网页版一键登录）
+   - `FOLIO_GOOGLE_CLIENT_ID`（桌面版）
+   - `FOLIO_GOOGLE_CLIENT_SECRET`（桌面版，Google Desktop 客户端会给出 secret；流程仍使用 PKCE）
+5. GitHub Pages 若使用 **GitHub Actions** 作为发布源，`.github/workflows/pages.yml` 会把 Web Client ID 写入站点。若仍从 `main` 分支根目录发布，可在本地运行 `FOLIO_GOOGLE_WEB_CLIENT_ID=… node tools/inject-web-oauth.mjs && node tools/ensure-fork-sw.mjs` 后提交公开的 Client ID。未注入时，设置里 **高级设置（自定义 OAuth 凭据）** 仍可手动填写。
 
 **CORS 说明：** 纯前端页面直接访问 WebDAV 时，若服务器未返回允许本站来源的 CORS 头，浏览器会拦截请求。这不是 Folio 账号错误。可改用支持 CORS 的网盘/代理，或先在本机下载 ZIP 再手动上传。Google Drive API 本身允许浏览器跨域，但仍需正确的授权来源和用户同意。
 
@@ -82,8 +87,8 @@ Google Cloud 简明步骤：
 
 ## 开启 GitHub Pages
 
-1. **Settings → Pages**，Source 选 **Deploy from a branch**。
-2. Branch 选 `main`，文件夹选 `/ (root)`。
+1. **Settings → Pages**，若要让网页版一键 Google 登录，Source 选 **GitHub Actions**（由 `.github/workflows/pages.yml` 注入 `FOLIO_GOOGLE_WEB_CLIENT_ID`）。
+2. 若继续用 **Deploy from a branch**：Branch 选 `main`，文件夹选 `/ (root)`。此时需自行注入或在设置的高级选项中填写 Client ID。
 3. 用 `https://<用户名>.github.io/folio/` 访问。更新后如仍是旧界面，请强制刷新或注销旧的 Service Worker。
 
 本地预览：

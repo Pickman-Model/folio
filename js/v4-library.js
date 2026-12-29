@@ -118,8 +118,8 @@ export async function openNotes(app=window.folio){
 export function bootV4Library(){
  whenApp(app=>{
   const bar=document.querySelector('#bar .cap');if(!bar||document.getElementById('v4-library'))return;
-  const library=button(tr('书架','Library'),()=>openLibrary(app),'ib v4-nav');library.id='v4-library';library.title=tr('网格与列表书架','Grid and list library');
-  const notes=button(tr('笔记','Notes'),()=>openNotes(app),'ib v4-nav');notes.id='v4-notes';bar.append(library,notes);
+  const library=button(tr('书架','Library'),()=>openLibrary(app),'ib v4-nav');library.id='v4-library';library.setAttribute('aria-label',tr('网格与列表书架','Grid and list library'));library.dataset.tip=tr('网格与列表书架','Grid and list library');
+  const notes=button(tr('笔记','Notes'),()=>openNotes(app),'ib v4-nav');notes.id='v4-notes';notes.setAttribute('aria-label',tr('笔记','Notes'));notes.dataset.tip=tr('阅读笔记','Reading notes');bar.append(library,notes);
   watchDom(()=>{
     const pane=document.querySelector('#panel-body [data-pane="app"]');if(!pane||pane.querySelector('#v4-about'))return;
     const section=el('section');section.id='v4-about';

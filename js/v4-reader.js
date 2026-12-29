@@ -116,22 +116,114 @@ export async function openScrollReader(meta,app=window.folio){
    layout();dirty=true;save();
  }catch(err){if(!closed)status.textContent=String(err.message||err)}
 }
+const MODE_LABELS={
+ spread:()=>tr('双页翻书','Book spread'),
+ single:()=>tr('单页平视','Single page'),
+ scroll:()=>tr('连续滚动','Scroll'),
+};
+function currentReadMode(app){
+ const r=app&&app.reader;
+ if(r&&r.isOpen&&r.meta&&r.meta.v4ReaderMode&&MODE_LABELS[r.meta.v4ReaderMode])return r.meta.v4ReaderMode;
+ if(pref('folio.flat','0')==='1'||pref('folio.pages','spread')==='single')return 'single';
+ return 'spread';
+}
+function applyReadMode(app,mode){
+ const r=app.reader;if(!r.isOpen||!MODE_LABELS[mode])return;
+ if(mode==='scroll'){openScrollReader(r.meta,app);return}
+ setPageMode(mode);setFlat(mode==='single');r.meta.v4ReaderMode=mode;store.putBook(r.meta).catch(()=>{});
+}
+function closeModeMenu(){
+ const menu=document.getElementById('v4-read-mode-menu');
+ const btn=document.getElementById('v4-read-mode-btn');
+ if(menu)menu.hidden=true;
+ if(btn)btn.setAttribute('aria-expanded','false');
+}
+function placeModeMenu(){
+ const menu=document.getElementById('v4-read-mode-menu');
+ const btn=document.getElementById('v4-read-mode-btn');
+ if(!menu||!btn||menu.hidden)return;
+ const box=btn.getBoundingClientRect();
+ const w=menu.offsetWidth,h=menu.offsetHeight;
+ let left=box.right-w;
+ left=Math.max(8,Math.min(left,window.innerWidth-w-8));
+ let top=box.bottom+8;
+ if(top+h>window.innerHeight-8)top=Math.max(8,box.top-h-8);
+ menu.style.left=Math.round(left)+'px';
+ menu.style.top=Math.round(top)+'px';
+}
+function syncModeUi(app){
+ const mode=currentReadMode(app);
+ const btn=document.getElementById('v4-read-mode-btn');
+ if(btn){
+  const label=btn.querySelector('.v4-read-mode-label');
+  const next=MODE_LABELS[mode]();
+  if(label&&label.textContent!==next)label.textContent=next;
+  if(btn.dataset.mode!==mode)btn.dataset.mode=mode;
+ }
+ const menu=document.getElementById('v4-read-mode-menu');
+ if(menu)for(const item of menu.querySelectorAll('[data-mode]')){
+  const on=item.dataset.mode===mode;
+  const checked=String(on);
+  if(item.getAttribute('aria-checked')!==checked)item.setAttribute('aria-checked',checked);
+  item.classList.toggle('on',on);
+ }
+}
+function openModeMenu(app){
+ const menu=document.getElementById('v4-read-mode-menu');
+ const btn=document.getElementById('v4-read-mode-btn');
+ if(!menu||!btn)return;
+ syncModeUi(app);
+ menu.hidden=false;
+ btn.setAttribute('aria-expanded','true');
+ placeModeMenu();
+ const on=menu.querySelector('[aria-checked="true"]')||menu.querySelector('[data-mode]');
+ if(on)on.focus();
+}
 export function bootV4Reader(){
  const original=Reader.prototype.open;
  Reader.prototype.open=function(entry,options){
    if(entry?.meta?.v4ReaderMode){const single=entry.meta.v4ReaderMode==='single';setPref('folio.pages',single?'single':'spread');setPref('folio.flat',single?'1':'0');applyPitchFromPref();}
-   return original.call(this,entry,options);
+   const opened=original.call(this,entry,options);
+   Promise.resolve(opened).finally(()=>syncModeUi(window.folio));
+   return opened;
  };
  whenApp(app=>{
   const inject=()=>{
    const bar=document.querySelector('#bar .cap:last-child');if(!bar||document.getElementById('v4-read-modes'))return;
    const group=el('div','v4-read-modes r');group.id='v4-read-modes';
-   const modes=el('select');modes.setAttribute('aria-label',tr('阅读模式','Reading mode'));modes.append(option('',tr('阅读模式','Reading mode')),option('spread',tr('双页翻书','Book spread')),option('single',tr('单页平视','Single page')),option('scroll',tr('连续滚动','Scroll')));
-   modes.onchange=()=>{const mode=modes.value;modes.value='';const r=app.reader;if(!r.isOpen)return;
-      if(mode==='scroll'){openScrollReader(r.meta,app);return}
-      setPageMode(mode);setFlat(mode==='single');r.meta.v4ReaderMode=mode;store.putBook(r.meta).catch(()=>{});
-   };
-   group.append(modes);bar.prepend(group);
+   const btn=el('button','v4-read-mode-btn');btn.type='button';btn.id='v4-read-mode-btn';
+   btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+   btn.setAttribute('aria-label',tr('阅读模式','Reading mode'));
+   btn.append(el('span','v4-read-mode-label',MODE_LABELS[currentReadMode(app)]()),el('span','v4-read-mode-caret','▾'));
+   const menu=el('div','v4-read-mode-menu');menu.id='v4-read-mode-menu';menu.hidden=true;
+   menu.setAttribute('role','listbox');menu.setAttribute('aria-label',tr('阅读模式','Reading mode'));menu.tabIndex=-1;
+   for(const mode of ['spread','single','scroll']){
+    const item=el('button','v4-read-mode-item');item.type='button';item.dataset.mode=mode;
+    item.setAttribute('role','option');item.append(el('span','v4-read-mode-check','✓'),el('span','',MODE_LABELS[mode]()));
+    item.addEventListener('click',()=>{applyReadMode(app,mode);syncModeUi(app);closeModeMenu();btn.focus();});
+    menu.append(item);
+   }
+   btn.addEventListener('click',(e)=>{e.stopPropagation();if(menu.hidden)openModeMenu(app);else closeModeMenu();});
+   btn.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();openModeMenu(app);}
+   });
+   menu.addEventListener('keydown',(e)=>{
+    const items=[...menu.querySelectorAll('[data-mode]')];
+    const i=items.indexOf(document.activeElement);
+    if(e.key==='Escape'){e.preventDefault();closeModeMenu();btn.focus();}
+    else if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}
+    else if(e.key==='Home'){e.preventDefault();items[0].focus();}
+    else if(e.key==='End'){e.preventDefault();items[items.length-1].focus();}
+   });
+   document.addEventListener('pointerdown',(e)=>{
+    if(menu.hidden)return;
+    if(menu.contains(e.target)||btn.contains(e.target))return;
+    closeModeMenu();
+   });
+   document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&!menu.hidden){closeModeMenu();btn.focus();}});
+   window.addEventListener('resize',()=>{if(!menu.hidden)placeModeMenu();});
+   group.append(btn);document.body.append(menu);bar.prepend(group);syncModeUi(app);
   };inject();watchDom(inject);
  });
 }

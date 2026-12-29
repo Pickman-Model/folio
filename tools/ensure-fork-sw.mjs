@@ -24,6 +24,15 @@ const EXTRA = [
   'js/v4-core.js',
   'js/v4-library.js',
   'js/v4-reader.js',
+  'js/fork-chrome.js',
+  'js/google-web-oauth.js',
+  'icons/folio.svg',
+  'icons/favicon.ico',
+  'icons/icon-16.png',
+  'icons/icon-24.png',
+  'icons/icon-32.png',
+  'icons/icon-256.png',
+  'icons/icon-maskable-512.png',
   'vendor/pdf-lib/pdf-lib.esm.min.js',
 ];
 for (const file of readdirSync('vendor/pdfjs/cmaps')) {

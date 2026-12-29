@@ -148,12 +148,16 @@ export class Titles {
     const top = shelf.headroom();
     const bar = 16 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--t')) || 0);
     const room = titleRoom(this.app);
-    let em = Math.round(clamp(Math.min(W * 0.1, room * 0.085, (top - bar) * 0.6), 26, 132));
+    // Default shelf titles sit smaller than the original 10vw heading so long Chinese names stay proportional.
+    const scale = Number(typeof window !== 'undefined' && window.folioTitleScale) || 1;
+    let em = Math.round(clamp(Math.min(W * 0.1, room * 0.085, (top - bar) * 0.6), 26, 132) * scale);
+    const minEm = Math.max(16, Math.round(26 * scale));
     const front = this.list[Math.max(0, Math.min(this.list.length - 1, Math.round(shelf.p || 0)))];
     if (front && front.text) {
       pen.font = `400 100px ${faces()}`;
       const raw = pen.measureText(front.text).width / 100;
-      if (raw * em > room) em = Math.max(26, Math.floor(room / Math.max(raw, 0.01)));
+      const fit = Math.min(room, Math.max(220, room * 0.78));
+      if (raw * em > fit) em = Math.max(minEm, Math.floor(fit / Math.max(raw, 0.01)));
     }
     this.shared.view.value.set(W / 2, H / 2);
     this.shared.line.value = Math.round(top - 18 - em * 0.24 - Math.max(0, top - 190) * 0.12);

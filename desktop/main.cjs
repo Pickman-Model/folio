@@ -1,7 +1,7 @@
 // Folio as a desktop app: a window round the same files the website serves. Nothing in ../js knows about it; what the
 // desktop adds (opening files, menus, a safe goodbye) is done from here through window.folio.
 'use strict';
-const { app, BrowserWindow, Menu, protocol, session, shell, screen } = require('electron');
+const { app, BrowserWindow, Menu, protocol, session, shell, screen, ipcMain, safeStorage } = require('electron');
 const { createHash, randomUUID } = require('node:crypto');
 const { createReadStream, readFileSync, writeFileSync, statSync } = require('node:fs');
 const { readFile } = require('node:fs/promises');
@@ -9,6 +9,7 @@ const path = require('node:path');
 const { Readable } = require('node:stream');
 const { fileURLToPath } = require('node:url');
 const updates = require('./updates.cjs');
+const { createGoogleAuth } = require('./oauth.cjs');
 
 // Everyone's library is stored under this origin. Changing it would leave every book behind.
 const ORIGIN = 'app://folio';
@@ -25,6 +26,8 @@ const TYPES = {
   '.webmanifest': 'application/manifest+json',
   '.webp': 'image/webp',
   '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
 };
@@ -37,6 +40,33 @@ let win = null;
 let policy = '';
 let waiting = []; // files to open once there is a window that can
 const lent = new Map(); // the files on disk the page may read, once each: token → path
+let google = null;
+
+const TITLEBAR = {
+  light: { color: '#e6e3db', symbolColor: '#1a1917' },
+  dark: { color: '#2a2722', symbolColor: '#f3efe6' },
+};
+
+function chromeOptions() {
+  if (MAC) {
+    return { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 14, y: 16 } };
+  }
+  return {
+    titleBarStyle: 'hidden',
+    titleBarOverlay: { ...TITLEBAR.light, height: 40 },
+  };
+}
+
+function applyTitleBar(theme) {
+  if (!win || win.isDestroyed() || MAC) return;
+  const look = theme && theme.color ? theme : TITLEBAR.light;
+  try {
+    win.setTitleBarOverlay({ color: look.color, symbolColor: look.symbolColor || TITLEBAR.light.symbolColor, height: 40 });
+  } catch {
+    /* overlay is Windows/Linux only */
+  }
+  if (look.color) win.setBackgroundColor(look.color);
+}
 
 // ------------------------------------------------------------------ the app's files
 
@@ -180,14 +210,24 @@ function createWindow() {
     title: 'Folio',
     backgroundColor: '#e6e3db',
     autoHideMenuBar: true,
-    icon: process.platform === 'linux' ? path.join(WEB, 'icons/icon-512.png') : undefined,
-    webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false },
+    icon: process.platform === 'linux' ? path.join(WEB, 'icons/icon-512.png') : path.join(__dirname, 'build', process.platform === 'win32' ? 'icon.ico' : 'icon-mac.png'),
+    ...chromeOptions(),
+    webPreferences: {
+      sandbox: true,
+      contextIsolation: true,
+      nodeIntegration: false,
+      spellcheck: false,
+      preload: path.join(__dirname, 'preload.cjs'),
+    },
   });
   win = w;
-  w.once('ready-to-show', () => {
+  const reveal = () => {
+    if (w.isDestroyed() || w.isVisible()) return;
     if (maximized) w.maximize();
     w.show();
-  });
+  };
+  w.once('ready-to-show', reveal);
+  setTimeout(reveal, 4000); // (hidden title bars have occasionally missed ready-to-show)
 
   w.webContents.on('did-start-loading', () => (w.ready = false));
   w.webContents.on('did-finish-load', () =>
@@ -277,6 +317,28 @@ if (!app.requestSingleInstanceLock()) {
     const allowed = new Set(['persistent-storage', 'clipboard-sanitized-write', 'fullscreen']);
     session.defaultSession.setPermissionRequestHandler((_, what, answer) => answer(allowed.has(what)));
     session.defaultSession.setPermissionCheckHandler((_, what) => allowed.has(what));
+    google = createGoogleAuth({
+      userData: app.getPath('userData'),
+      safeStorage,
+      openExternal: (url) => shell.openExternal(url),
+      focusWindow: () => {
+        if (!win || win.isDestroyed()) return;
+        if (win.isMinimized()) win.restore();
+        win.show();
+        win.focus();
+      },
+      credentialRoots: [__dirname, process.resourcesPath],
+    });
+    const fromPage = (e) => win && e.sender === win.webContents;
+    ipcMain.handle('folio:titlebar-theme', (e, theme) => {
+      if (fromPage(e)) applyTitleBar(theme);
+    });
+    ipcMain.handle('folio:google-status', (e) => (fromPage(e) ? google.status() : null));
+    ipcMain.handle('folio:google-connect', (e) => (fromPage(e) ? google.connect() : null));
+    ipcMain.handle('folio:google-disconnect', (e) => (fromPage(e) ? google.disconnect() : null));
+    ipcMain.handle('folio:google-token', (e, opts) => (fromPage(e) ? google.accessToken(opts) : ''));
+    ipcMain.handle('folio:google-custom', (e, creds) => (fromPage(e) ? google.setCustomCredentials(creds) : null));
+    ipcMain.handle('folio:google-custom-get', (e) => (fromPage(e) ? google.customCredentials() : null));
     Menu.setApplicationMenu(makeMenu());
     createWindow();
     updates.watch(

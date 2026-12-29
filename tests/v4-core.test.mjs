@@ -85,6 +85,18 @@ test('previous study typesetting preset remains selectable',async()=>{
  assert.deepEqual(look.page,[148,215]);
 });
 
+test('web and desktop Google Drive share one folder and backup name',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const src=await readFile(new URL('../js/cloud-sync.js', import.meta.url),'utf8');
+  assert.match(src,/folder: 'Folio'/);
+  assert.match(src,/latest: 'folio-backup.zip'/);
+  assert.match(src,/history: 'folio-backup-'/);
+  assert.equal(src.includes("name: 'folio-backup.zip'"),false);
+  const web=await readFile(new URL('../js/google-web-oauth.js', import.meta.url),'utf8');
+  assert.match(web,/FOLIO_GOOGLE_WEB_CLIENT_ID/);
+  assert.equal(/CLIENT_SECRET|client_secret/.test(web),false);
+});
+
 test('typeset note coordinates require exactly the same rendered PDF bytes',async()=>{
  const {samePdf}=await import('../js/v4-core.js');
  assert.equal(await samePdf(new Blob(['page A']),new Blob(['page A'])),true);
