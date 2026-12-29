@@ -3,9 +3,10 @@
 
 import { BookText } from './text.js';
 import { Reader } from './reader.js';
-import { pref, setPref, t, toast, whenApp, watchDom, line, chips } from './fork-kit.js';
+import { pref, setPref, t, toast, whenApp, watchDom, line, chips, seg } from './fork-kit.js';
 import { FONT_CDN, loadFontCss } from './fork-fonts.js';
 import { keepChoice, newChoice } from './textbook.js';
+import { fill } from './ui-common.js';
 
 const FONT_KEY = 'folio.zhFont';
 const LEAD_KEY = 'folio.zhLead';
@@ -49,6 +50,9 @@ const FONTS = {
     style: 'modern',
   },
 };
+
+const LEAD_STEPS = [0.9, 1, 1.12, 1.26];
+const leadLabel = (step) => `${LEAD_STEPS[Math.min(3, Math.max(0, step))].toFixed(2)}×`;
 
 const FULLWIDTH = {
   '，': ',',
@@ -228,18 +232,46 @@ function fontControls(id = 'zh-font') {
   fonts.setAttribute('aria-label', 'Chinese typeface');
   const lead = document.createElement('input');
   lead.type = 'range';
-  lead.id = 'zh-lead';
+  lead.id = id === 'zh-font' ? 'zh-lead' : 'zh-lead-settings';
   lead.min = '0';
   lead.max = '3';
   lead.step = '1';
   lead.value = String(zhLead());
   lead.setAttribute('aria-label', 'Chinese line spacing');
-  const para=document.createElement('select');
-  const labels=pref('folio.lang','zh-CN')==='en'?[['indent','First-line indent'],['spaced','Paragraph spacing'],['compact','Compact']]:[['indent','首行缩进'],['spaced','段落留白'],['compact','紧凑']];
-  for(const [v,label] of labels){const opt=document.createElement('option');opt.value=v;opt.textContent=label;para.append(opt);}
-  para.value=pref(PARAGRAPH_KEY,'indent');
-  para.addEventListener('change',()=>{setPref(PARAGRAPH_KEY,para.value);keepChoice({...newChoice(),zhParagraph:para.value});applyToOpenTextBook()});
-  wrap.append(line('Chinese typeface', fonts), line('Chinese line spacing', lead),line(pref('folio.lang','zh-CN')==='en'?'Paragraph style':'段落版式',para));
+  fill(lead);
+  const leadValue = document.createElement('span');
+  leadValue.className = 'zh-lead-value';
+  leadValue.textContent = leadLabel(zhLead());
+  const leadRow = line('Chinese line spacing', leadValue);
+  leadRow.classList.add('zh-lead-head');
+  const leadBlock = document.createElement('div');
+  leadBlock.className = 'zh-lead-block';
+  leadBlock.append(leadRow, lead);
+  const para = seg(
+    id === 'zh-font' ? 'zh-para' : 'zh-para-settings',
+    [
+      ['indent', 'First-line indent'],
+      ['spaced', 'Paragraph spacing'],
+      ['compact', 'Compact'],
+    ],
+    pref(PARAGRAPH_KEY, 'indent'),
+  );
+  para.setAttribute('aria-label', 'Paragraph style');
+  const paraBlock = document.createElement('div');
+  paraBlock.className = 'zh-para-block';
+  const paraLabel = document.createElement('div');
+  paraLabel.className = 'fork-font-label';
+  paraLabel.textContent = 'Paragraph style';
+  paraBlock.append(paraLabel, para);
+  para.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-value]');
+    if (!b) return;
+    setPref(PARAGRAPH_KEY, b.dataset.value);
+    for (const x of para.querySelectorAll('[data-value]')) x.setAttribute('aria-checked', String(x.dataset.value === b.dataset.value));
+    keepChoice({ ...newChoice(), zhParagraph: b.dataset.value });
+    applyToOpenTextBook();
+  });
+  wrap.append(line('Chinese typeface', fonts), leadBlock, paraBlock);
   fonts.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-value]');
     if (!b) return;
@@ -249,7 +281,13 @@ function fontControls(id = 'zh-font') {
     const meta = window.folio && window.folio.reader.isOpen ? window.folio.reader.meta : window.folio && window.folio.currentMeta && window.folio.currentMeta();
     if (meta && meta.text) applyToOpenTextBook();
   });
+  const syncLead = () => {
+    fill(lead);
+    leadValue.textContent = leadLabel(Number(lead.value));
+  };
+  lead.addEventListener('input', syncLead);
   lead.addEventListener('change', () => {
+    syncLead();
     setPref(LEAD_KEY, lead.value);
     const meta = window.folio && window.folio.reader.isOpen ? window.folio.reader.meta : window.folio && window.folio.currentMeta && window.folio.currentMeta();
     if (meta && meta.text) applyToOpenTextBook();
