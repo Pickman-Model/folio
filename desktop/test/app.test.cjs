@@ -55,6 +55,8 @@ test('books open from the file manager, and everything is there after a restart'
   assert.equal(await app.page.evaluate(() => document.getElementById('empty-desktop').hidden), true); // (it is that app)
   assert.equal(await app.page.evaluate(() => document.documentElement.classList.contains('folio-desktop')), true);
   assert.equal(await app.page.evaluate(() => typeof window.folioDesktop?.google?.connect), 'function');
+  assert.equal(await app.page.evaluate(() => typeof window.folioDesktop?.getVersion), 'function');
+  assert.equal(typeof (await app.page.evaluate(() => window.folioDesktop.getVersion())), 'string');
   assert.equal(await app.page.evaluate(async () => (await window.folioDesktop.google.status()).signedIn), false);
   assert.equal(await app.page.evaluate(async () => (await fetch('/.open/none')).status), 404);
   assert.equal(await app.page.evaluate(async () => (await fetch('/..%2f..%2fpackage.json')).status), 404);
