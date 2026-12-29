@@ -964,6 +964,12 @@ class Cutter {
   }
 
   head(n, lvl, c) {
+    // (a whole paragraph: a machine took its first words for a heading, as in EPUBs Project Gutenberg made of its oldest texts)
+    const all = textOf(n).replace(/\s+/g, ' ').trim();
+    if (all.length > 600 || (all.length > 240 && (all.match(/[.!?]["”’)]*\s+["“‘(]*\p{Lu}/gu) || []).length > 2)) {
+      if (this.pending && flat(all).startsWith(flat(this.pending.title).slice(0, 60))) this.pending = null;
+      return this.para({ ...n, tag: 'p' }, c);
+    }
     const runs = this.runs(n, { ...c, s: 0 }).filter((r) => !r.img && !r.im).map((r) => (r.br ? { t: ' ', s: 0 } : { ...r, ...(r.t !== undefined ? { s: r.s & I } : {}) }));
     const words = runs.map((r) => r.t || '').join('').replace(/\s+/g, ' ').trim();
     const ims = this.runs(n, c).filter((r) => r.img);

@@ -1,7 +1,7 @@
 // Adding books, and how they stand: grouped, in which order, on which of your own shelves.
 import { ICON, nameIt } from './icons.js';
 import { GROUPS, ORDERS } from './arrange.js';
-import { $, choose, esc, typing } from './ui-common.js';
+import { $, DESKTOP, choose, esc, typing, wantsDesktop } from './ui-common.js';
 
 export class ShelfUI {
   initShelf() {
@@ -15,6 +15,8 @@ export class ShelfUI {
     $('empty-catalogue').addEventListener('click', () => this.openCatalogue());
     $('empty-add').addEventListener('click', files);
     $('empty-folder').addEventListener('click', folder);
+    $('empty-desktop').href = DESKTOP;
+    $('empty-desktop').hidden = !wantsDesktop();
 
     $('sort-btn').addEventListener('click', () => this.toggleArrangePop());
     const menu = (box, list, attr) =>
@@ -37,7 +39,9 @@ export class ShelfUI {
   }
 
   toggleAddMenu(force) {
-    if (this.pop('add-menu', force)) this.placePop();
+    if (!this.pop('add-menu', force)) return;
+    this.placePop();
+    this.warmCatalogue().catch(() => {});
   }
 
   setSortLabel(label) {
