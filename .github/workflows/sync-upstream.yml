@@ -54,13 +54,29 @@ jobs:
           if git merge --no-ff --no-edit upstream/main; then
             echo "conflict=false" >> "$GITHUB_OUTPUT"
           else
-            echo "conflict=true" >> "$GITHUB_OUTPUT"
-            {
-              echo "files<<EOF"
-              git diff --name-only --diff-filter=U
-              echo "EOF"
-            } >> "$GITHUB_OUTPUT"
-            git merge --abort || true
+            mapfile -t CONFLICTS < <(git diff --name-only --diff-filter=U)
+            GENERATED_ONLY=true
+            for f in "${CONFLICTS[@]}"; do
+              if [ "$f" != "sw.js" ]; then
+                GENERATED_ONLY=false
+              fi
+            done
+            if [ "$GENERATED_ONLY" = true ] && [ "${#CONFLICTS[@]}" -eq 1 ]; then
+              echo "Only generated sw.js conflicted; regenerating the fork service worker."
+              node tools/ensure-fork-sw.mjs --resolve-merge
+              git add sw.js
+              git commit --no-edit
+              echo "conflict=false" >> "$GITHUB_OUTPUT"
+              echo "resolved_sw=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "conflict=true" >> "$GITHUB_OUTPUT"
+              {
+                echo "files<<EOF"
+                printf '%s\n' "${CONFLICTS[@]}"
+                echo "EOF"
+              } >> "$GITHUB_OUTPUT"
+              git merge --abort || true
+            fi
           fi
 
       - name: Keep fork files in the offline cache
@@ -116,7 +132,7 @@ jobs:
         run: |
           set -u
           TITLE="同步上游时出现冲突，需要人工处理"
-          BODY="上游 \`proclus381/folio\` 的 \`main\`（${UPSTREAM}）与本仓库冲突。请在本地执行 \`git fetch upstream && git merge upstream/main\`，解决冲突后提交。请勿强制推送覆盖本仓库改动。合并后请运行 \`node tools/ensure-fork-sw.mjs\` 更新离线缓存。"
+          BODY="上游 \`proclus381/folio\` 的 \`main\`（${UPSTREAM}）与本仓库冲突。请在本地执行 \`git fetch upstream && git merge upstream/main\`，解决冲突后提交。请勿强制推送覆盖本仓库改动。若只有 \`sw.js\` 冲突，运行 \`node tools/ensure-fork-sw.mjs --resolve-merge\` 即可重新生成离线缓存；其他文件合并后请运行 \`node tools/ensure-fork-sw.mjs\`。"
 
           {
             echo "## ${TITLE}"
@@ -130,6 +146,8 @@ jobs:
               echo "- （未能列出冲突文件）"
             fi
             echo
+            echo "\`sw.js\` 若是唯一冲突文件，同步工作流会自动重新生成它。其余冲突需要人工合并。"
+            echo
             echo "本仓库可能关闭了 Issues，或 \`GITHUB_TOKEN\` 无法创建 Issue。冲突详情写在本次运行摘要中。"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -139,10 +157,15 @@ jobs:
             printf '%s\n' "${CONFLICT_FILES}"
           fi
 
-          if gh issue create --title "$TITLE" --body "$BODY"; then
-            echo "Opened an issue for the merge conflict."
+          # This fork has Issues disabled, so createIssue is expected to fail.
+          if gh api "repos/${{ github.repository }}" --jq .has_issues | grep -qx true; then
+            if gh issue create --title "$TITLE" --body "$BODY"; then
+              echo "Opened an issue for the merge conflict."
+            else
+              echo "Could not create an issue. The conflict report is in the job summary."
+            fi
           else
-            echo "Could not create an issue (Issues may be disabled or inaccessible). The conflict report is in the job summary."
+            echo "Issues are disabled on this repository. The conflict report is in the job summary."
           fi
 
           echo "::error::Upstream merge has conflicts and needs a manual merge."
