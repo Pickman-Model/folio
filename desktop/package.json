@@ -10,10 +10,11 @@
   "desktopName": "folio.desktop",
   "main": "main.cjs",
   "scripts": {
-    "start": "electron .",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder",
+    "start": "node inject-oauth.cjs && electron .",
+    "pack": "node inject-oauth.cjs && electron-builder --dir",
+    "dist": "node inject-oauth.cjs && electron-builder",
     "test": "node --test test/app.test.cjs",
+    "test:oauth": "node --test test/oauth.test.cjs",
     "test:start": "node --test test/start.test.cjs",
     "test:update": "node --test test/update.test.cjs"
   },

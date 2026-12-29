@@ -3,6 +3,14 @@
 import { makeBackup } from './backup.js';
 import { versionedName } from './v4-core.js';
 import { bytesLabel, pref, setPref, t, timeLabel, toast, whenApp, watchDom } from './fork-kit.js';
+import { FOLIO_GOOGLE_WEB_CLIENT_ID } from './google-web-oauth.js';
+
+// Shared by the website and the desktop app: same folder, latest ZIP, and history names.
+export const DRIVE_LAYOUT = {
+  folder: 'Folio',
+  latest: 'folio-backup.zip',
+  history: 'folio-backup-',
+};
 
 const DAV = {
   url: 'folio.webdav.url',
@@ -14,6 +22,18 @@ const DAV = {
 const GD = { client: 'folio.gdrive.client' };
 const sessionPass = { value: '' };
 let driveToken = '';
+
+function desktopGoogle() {
+  return window.folioDesktop && window.folioDesktop.google ? window.folioDesktop.google : null;
+}
+
+function bundledWebClient() {
+  return String(FOLIO_GOOGLE_WEB_CLIENT_ID || '').trim();
+}
+
+function webClientId() {
+  return pref(GD.client, '').trim() || bundledWebClient();
+}
 
 function davConf() {
   return {
@@ -195,7 +215,16 @@ function loadGis() {
 }
 
 async function driveAuth() {
-  const client = pref(GD.client, '').trim();
+  const native = desktopGoogle();
+  if (native) {
+    const st = await native.status();
+    if (!st || !st.configured) throw new Error(t('Google Drive sign-in is not configured on this desktop build'));
+    if (!st.signedIn) await native.connect();
+    driveToken = await native.accessToken();
+    if (!driveToken) throw new Error(t('Connect Google Drive to see the latest backup.'));
+    return driveToken;
+  }
+  const client = webClientId();
   if (!client) throw new Error(t('Enter a Google OAuth Client ID first'));
   await loadGis();
   driveToken = await new Promise((resolve, reject) => {
@@ -219,7 +248,9 @@ async function driveApi(path, opt = {}) {
   const res = await fetch('https://www.googleapis.com' + path, { ...opt, headers });
   if (res.status === 401) {
     driveToken = '';
-    await driveAuth();
+    const native = desktopGoogle();
+    if (native) driveToken = await native.accessToken({ refresh: true });
+    if (!driveToken) await driveAuth();
     headers.set('Authorization', 'Bearer ' + driveToken);
     return fetch('https://www.googleapis.com' + path, { ...opt, headers });
   }
@@ -227,14 +258,14 @@ async function driveApi(path, opt = {}) {
 }
 
 async function driveFolder() {
-  const q = encodeURIComponent("mimeType='application/vnd.google-apps.folder' and name='Folio' and trashed=false");
+  const q = encodeURIComponent(`mimeType='application/vnd.google-apps.folder' and name='${DRIVE_LAYOUT.folder}' and trashed=false`);
   const res = await driveApi(`/drive/v3/files?q=${q}&fields=files(id,name)`);
   const data = await res.json();
   if (data.files && data.files[0]) return data.files[0].id;
   const made = await driveApi('/drive/v3/files', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: 'Folio', mimeType: 'application/vnd.google-apps.folder' }),
+    body: JSON.stringify({ name: DRIVE_LAYOUT.folder, mimeType: 'application/vnd.google-apps.folder' }),
   });
   const folder = await made.json();
   if (!folder.id) throw new Error(t('Could not create the Folio folder in Google Drive'));
@@ -243,14 +274,43 @@ async function driveFolder() {
 
 async function driveFile() {
   const folder = await driveFolder();
-  const q = encodeURIComponent(`name='folio-backup.zip' and '${folder}' in parents and trashed=false`);
+  const q = encodeURIComponent(`name='${DRIVE_LAYOUT.latest}' and '${folder}' in parents and trashed=false`);
   const res = await driveApi(`/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime,size)`);
   const data = await res.json();
   return { folder, file: data.files && data.files[0] };
 }
 
 async function refreshDriveStatus() {
-  if (!pref(GD.client, '').trim()) {
+  const native = desktopGoogle();
+  if (native) {
+    try {
+      const st = await native.status();
+      const connect = document.getElementById('gd-connect');
+      const disconnect = document.getElementById('gd-disconnect');
+      if (connect) connect.hidden = !!(st && st.signedIn);
+      if (disconnect) disconnect.hidden = !(st && st.signedIn);
+      if (!st || !st.configured) {
+        setStatus('gd-status', t('Google Drive sign-in is not configured on this desktop build'));
+        return;
+      }
+      if (!st.signedIn) {
+        setStatus('gd-status', t('Connect Google Drive to see the latest backup.'));
+        return;
+      }
+      driveToken = await native.accessToken();
+      const who = st.account ? `${t('Signed in as')} ${st.account}. ` : `${t('Google Drive connected')}. `;
+      try {
+        const { file } = await driveFile();
+        setStatus('gd-status', who + (file ? `${t('Cloud backup')}: ${timeLabel(file.modifiedTime)} · ${bytesLabel(Number(file.size || 0))}` : t('No cloud backup yet')));
+      } catch (err) {
+        setStatus('gd-status', who + String(err.message || err));
+      }
+    } catch (err) {
+      setStatus('gd-status', String(err.message || err));
+    }
+    return;
+  }
+  if (!webClientId()) {
     setStatus('gd-status', t('Enter a Google OAuth Client ID first'));
     return;
   }
@@ -268,7 +328,15 @@ async function refreshDriveStatus() {
 
 async function connectDrive() {
   try {
-    await driveAuth();
+    const native = desktopGoogle();
+    if (native) {
+      const id = document.getElementById('gd-desk-client');
+      const secret = document.getElementById('gd-desk-secret');
+      if (id) await native.setCustomCredentials({ clientId: id.value.trim(), clientSecret: secret ? secret.value.trim() : '' });
+      await native.connect();
+    } else {
+      await driveAuth();
+    }
     toast('Google Drive connected', 2000);
     refreshDriveStatus();
   } catch (err) {
@@ -276,12 +344,21 @@ async function connectDrive() {
   }
 }
 
+async function disconnectDrive() {
+  const native = desktopGoogle();
+  if (!native) return;
+  await native.disconnect();
+  driveToken = '';
+  toast('Google Drive disconnected', 2000);
+  refreshDriveStatus();
+}
+
 async function uploadDrive() {
   try {
     toast('Uploading backup…', 60000, 0.1);
     const file = await makeLocalBackup();
     const { folder, file: existing } = await driveFile();
-    const snap=versionedName('folio-backup.zip',new Date(),crypto.randomUUID().slice(0,8));
+    const snap=versionedName(DRIVE_LAYOUT.latest,new Date(),crypto.randomUUID().slice(0,8));
     const history=await driveApi('/drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:snap,parents:[folder]})});
     if(!history.ok)throw new Error('Could not create backup history');
     const hist=await history.json();if(!hist.id)throw new Error('Missing historical file id');
@@ -292,7 +369,7 @@ async function uploadDrive() {
       const made = await driveApi('/drive/v3/files', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'folio-backup.zip', parents: [folder] }),
+        body: JSON.stringify({ name: DRIVE_LAYOUT.latest, parents: [folder] }),
       });
       const created = await made.json();
       id = created.id;
@@ -314,7 +391,7 @@ async function uploadDrive() {
 async function driveHistory(){
   try{
     const folder=await driveFolder();
-    const q=encodeURIComponent(`name contains 'folio-backup-' and '${folder}' in parents and trashed=false`);
+    const q=encodeURIComponent(`name contains '${DRIVE_LAYOUT.history}' and '${folder}' in parents and trashed=false`);
     const found=[];
     let pageToken='';
     do {
@@ -403,17 +480,74 @@ function inject() {
 
   const gd = document.createElement('div');
   gd.className = 'cloud-block';
-  gd.innerHTML = `<h4>Google Drive</h4>
-    <p class="quiet">${t('Create an OAuth client (Web) in Google Cloud, add this site as an authorised JavaScript origin, and paste the Client ID. Folio only asks for drive.file.')}</p>
-    <p class="quiet">${t('Authorised origin example')}: https://pickman-model.github.io</p>`;
-  gd.append(field('gd-client', t('Google OAuth Client ID'), 'text', pref(GD.client, ''), 'xxxxx.apps.googleusercontent.com'));
-  const gdBtns = document.createElement('div');
-  gdBtns.className = 'cloud-btns';
-  gdBtns.append(btn('gd-connect', t('Connect Google account')), btn('gd-up', t('Upload backup to Google Drive')), btn('gd-down', t('Restore from Google Drive')),btn('gd-history',t('Backup history')));
-  const gdStatus = document.createElement('p');
-  gdStatus.className = 'quiet';
-  gdStatus.id = 'gd-status';
-  gd.append(gdBtns, gdStatus);
+  const native = desktopGoogle();
+  if (native) {
+    gd.innerHTML = `<h4>Google Drive</h4>
+    <p class="quiet" id="gd-desk-lead">${t('Connect Google Drive in your system browser. Folio only asks for drive.file.')}</p>`;
+    const gdBtns = document.createElement('div');
+    gdBtns.className = 'cloud-btns';
+    gdBtns.append(
+      btn('gd-connect', t('Connect Google account')),
+      btn('gd-disconnect', t('Disconnect Google account')),
+      btn('gd-up', t('Upload backup to Google Drive')),
+      btn('gd-down', t('Restore from Google Drive')),
+      btn('gd-history', t('Backup history')),
+    );
+    const advanced = document.createElement('details');
+    advanced.id = 'gd-advanced';
+    advanced.className = 'gd-advanced';
+    const summary = document.createElement('summary');
+    summary.textContent = t('Advanced settings (custom OAuth credentials)');
+    advanced.append(summary);
+    const hint = document.createElement('p');
+    hint.className = 'quiet';
+    hint.id = 'gd-desk-hint';
+    hint.textContent = t('If this build has no bundled Desktop OAuth client, paste a Desktop Client ID here. Add FOLIO_GOOGLE_CLIENT_ID and FOLIO_GOOGLE_CLIENT_SECRET as GitHub Actions secrets for one-click sign-in.');
+    advanced.append(
+      hint,
+      field('gd-desk-client', t('Desktop OAuth Client ID'), 'text', '', 'xxxxx.apps.googleusercontent.com'),
+      field('gd-desk-secret', t('Desktop OAuth Client Secret (optional)'), 'password', '', ''),
+    );
+    const gdStatus = document.createElement('p');
+    gdStatus.className = 'quiet';
+    gdStatus.id = 'gd-status';
+    gd.append(gdBtns, advanced, gdStatus);
+    native.status().then((st) => {
+      if (st && st.bundled) advanced.open = false;
+      else advanced.open = true;
+      const disc = document.getElementById('gd-disconnect');
+      if (disc) disc.hidden = !(st && st.signedIn);
+      const conn = document.getElementById('gd-connect');
+      if (conn) conn.hidden = !!(st && st.signedIn);
+    }).catch(() => {});
+    native.customCredentials().then((c) => {
+      const id = document.getElementById('gd-desk-client');
+      if (id && c && c.clientId) id.value = c.clientId;
+    }).catch(() => {});
+  } else {
+    const bundled = bundledWebClient();
+    gd.innerHTML = `<h4>Google Drive</h4>
+    <p class="quiet">${bundled ? t('Connect Google Drive to keep the same Folio/folio-backup.zip on the website and the desktop app.') : t('Create an OAuth client (Web) in Google Cloud, add this site as an authorised JavaScript origin, and paste the Client ID. Folio only asks for drive.file.')}</p>`;
+    if (!bundled) gd.insertAdjacentHTML('beforeend', `<p class="quiet">${t('Authorised origin example')}: https://pickman-model.github.io</p>`);
+    const gdBtns = document.createElement('div');
+    gdBtns.className = 'cloud-btns';
+    gdBtns.append(btn('gd-connect', t('Connect Google account')), btn('gd-up', t('Upload backup to Google Drive')), btn('gd-down', t('Restore from Google Drive')),btn('gd-history',t('Backup history')));
+    const advanced = document.createElement('details');
+    advanced.id = 'gd-advanced';
+    advanced.className = 'gd-advanced';
+    advanced.open = !bundled;
+    const summary = document.createElement('summary');
+    summary.textContent = t('Advanced settings (custom OAuth credentials)');
+    advanced.append(summary);
+    const hint = document.createElement('p');
+    hint.className = 'quiet';
+    hint.textContent = t('Optional override. For website and desktop to share Drive backups, create the Web and Desktop OAuth clients in the same Google Cloud project.');
+    advanced.append(hint, field('gd-client', t('Google OAuth Client ID'), 'text', pref(GD.client, ''), bundled || 'xxxxx.apps.googleusercontent.com'));
+    const gdStatus = document.createElement('p');
+    gdStatus.className = 'quiet';
+    gdStatus.id = 'gd-status';
+    gd.append(gdBtns, advanced, gdStatus);
+  }
   box.append(dav, gd);
   pane.append(box);
 
@@ -447,8 +581,19 @@ function inject() {
   });
   document.getElementById('dav-history').addEventListener('click',()=>{saveDav();davHistory()});
   document.getElementById('gd-history').addEventListener('click',driveHistory);
-  document.getElementById('gd-client').addEventListener('change', () => setPref(GD.client, document.getElementById('gd-client').value.trim()));
+  const webClient = document.getElementById('gd-client');
+  if (webClient) webClient.addEventListener('change', () => setPref(GD.client, webClient.value.trim()));
+  const deskClient = document.getElementById('gd-desk-client');
+  const deskSecret = document.getElementById('gd-desk-secret');
+  const saveDesk = () => {
+    const nativeApi = desktopGoogle();
+    if (nativeApi && deskClient) nativeApi.setCustomCredentials({ clientId: deskClient.value.trim(), clientSecret: deskSecret ? deskSecret.value.trim() : '' });
+  };
+  if (deskClient) deskClient.addEventListener('change', saveDesk);
+  if (deskSecret) deskSecret.addEventListener('change', saveDesk);
   document.getElementById('gd-connect').addEventListener('click', connectDrive);
+  const disc = document.getElementById('gd-disconnect');
+  if (disc) disc.addEventListener('click', disconnectDrive);
   document.getElementById('gd-up').addEventListener('click', uploadDrive);
   document.getElementById('gd-down').addEventListener('click', downloadDrive);
   refreshDavStatus();

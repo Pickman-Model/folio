@@ -478,6 +478,23 @@ const ZH = {
   'Create an OAuth client (Web) in Google Cloud, add this site as an authorised JavaScript origin, and paste the Client ID. Folio only asks for drive.file.':
     '在 Google Cloud 创建 Web 类型 OAuth 客户端，把本站加为授权来源，再粘贴 Client ID。Folio 只申请 drive.file 权限。',
   'Authorised origin example': '授权来源示例',
+  'Connect Google Drive in your system browser. Folio only asks for drive.file.':
+    '将在系统浏览器中打开 Google 授权。Folio 只申请 drive.file 权限。',
+  'Disconnect Google account': '断开 Google 账号',
+  'Google Drive disconnected': '已断开 Google Drive',
+  'Advanced settings (custom OAuth credentials)': '高级设置（自定义 OAuth 凭据）',
+  'Desktop OAuth Client ID': '桌面 OAuth 客户端 ID',
+  'Desktop OAuth Client Secret (optional)': '桌面 OAuth 客户端密钥（可选）',
+  'Google Drive sign-in is not configured on this desktop build':
+    '此桌面版本尚未配置 Google 登录。请在高级设置中填写 Desktop 客户端，或在仓库 Secrets 中添加 FOLIO_GOOGLE_CLIENT_ID 与 FOLIO_GOOGLE_CLIENT_SECRET。',
+  'If this build has no bundled Desktop OAuth client, paste a Desktop Client ID here. Add FOLIO_GOOGLE_CLIENT_ID and FOLIO_GOOGLE_CLIENT_SECRET as GitHub Actions secrets for one-click sign-in.':
+    '若此安装包未内置 Desktop OAuth 客户端，请在此填写 Desktop 客户端 ID。一键登录需在仓库 Settings → Secrets 中添加 FOLIO_GOOGLE_CLIENT_ID 与 FOLIO_GOOGLE_CLIENT_SECRET。',
+  'Signed in as': '已登录',
+  'Reading mode': '阅读模式',
+  'Connect Google Drive to keep the same Folio/folio-backup.zip on the website and the desktop app.':
+    '连接 Google Drive 后，网页版与桌面版共用云端硬盘中的 Folio/folio-backup.zip。',
+  'Optional override. For website and desktop to share Drive backups, create the Web and Desktop OAuth clients in the same Google Cloud project.':
+    '可选覆盖。网页版与桌面版要共用云备份时，请在同一个 Google Cloud 项目中分别创建 Web 与 Desktop OAuth 客户端。',
 };
 
 const PATTERNS = [

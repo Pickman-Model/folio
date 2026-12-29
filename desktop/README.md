@@ -5,7 +5,10 @@ above; nothing there is changed for the desktop.
 
 | File | What it does |
 | --- | --- |
-| `main.cjs` | Serves the app under `app://folio`, opens files from the file manager, saves before closing, menus |
+| `main.cjs` | Serves the app under `app://folio`, opens files from the file manager, saves before closing, menus, hidden title bar |
+| `preload.cjs` | The isolated `folioDesktop` bridge the page uses for Google Drive and the title bar |
+| `oauth.cjs` | System-browser Google OAuth (loopback + PKCE) and token storage |
+| `inject-oauth.cjs` | Writes `google-oauth.json` from `FOLIO_GOOGLE_CLIENT_ID` / `FOLIO_GOOGLE_CLIENT_SECRET` at build time |
 | `updates.cjs` | Looks for new versions among the releases on GitHub |
 | `electron-builder.yml` | What goes into the installers |
 | `build/installer.nsh` | "Open with" on Windows, without becoming the default for PDFs |
@@ -21,9 +24,30 @@ Needs Node 22.12 or later.
 npm ci
 npm start        # the app, straight from the folders above
 npm test
+npm run test:oauth
 npm run test:update
 npm run dist     # installers for this system, in dist/
 ```
+
+## Google Drive on the desktop
+
+The website still uses a Web OAuth Client ID and Google Identity Services. The desktop app opens the **system browser**,
+listens on `http://127.0.0.1:<port>/oauth/google/callback`, and stores tokens with Electron `safeStorage` when it is available.
+
+Create the **Desktop** OAuth client in the **same Google Cloud project** as the website’s **Web** client. `drive.file`
+only shares files across OAuth clients that belong to one project, so a mismatched project cannot see
+`Folio/folio-backup.zip` uploaded from the other app. Both apps use that same folder, latest ZIP, and `folio-backup-*`
+history names.
+
+Add these once under **Settings ▸ Secrets and variables ▸ Actions**:
+
+- `FOLIO_GOOGLE_CLIENT_ID` (secret)
+- `FOLIO_GOOGLE_CLIENT_SECRET` (secret; Google Desktop clients issue a secret; PKCE is still used)
+- `FOLIO_GOOGLE_WEB_CLIENT_ID` (secret or variable; used by the Pages workflow for the website)
+
+The Desktop workflow writes the desktop credentials into the installer at build time. They are never committed. A local
+`npm start` without those variables still runs: Settings ▸ Google Drive ▸ **高级设置（自定义 OAuth 凭据）** accepts a
+Desktop Client ID.
 
 ## Making a release
 

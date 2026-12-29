@@ -64,6 +64,11 @@ jobs:
           cache: npm
           cache-dependency-path: desktop/package-lock.json
       - run: npm ci
+      - name: Bundle desktop Google OAuth client
+        run: node inject-oauth.cjs
+        env:
+          FOLIO_GOOGLE_CLIENT_ID: ${{ secrets.FOLIO_GOOGLE_CLIENT_ID }}
+          FOLIO_GOOGLE_CLIENT_SECRET: ${{ secrets.FOLIO_GOOGLE_CLIENT_SECRET }}
       - name: Build
         run: |
           npx electron-builder --publish never "-c.extraMetadata.version=$VERSION"
