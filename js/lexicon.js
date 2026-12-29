@@ -495,7 +495,10 @@ export class Lexicon {
     }
     finders.delete(dict.id);
     finders.set(dict.id, f);
-    if (finders.size > (this.room || 2)) finders.delete(finders.keys().next().value);
+    if (finders.size > (this.room || 2)) {
+      const drop = [...finders.keys()].find((id) => !this.at || id !== this.at.dict.id);
+      if (drop) finders.delete(drop);
+    }
     return f;
   }
 
