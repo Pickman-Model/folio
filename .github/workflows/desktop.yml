@@ -47,7 +47,6 @@ jobs:
           - { name: windows, os: windows-latest, app: dist/win-unpacked/Folio.exe }
           # (an Intel Mac: those with Apple silicon are often all taken. It builds the app for both; see mac-try)
           - { name: mac, os: macos-15-intel, app: dist/mac/Folio.app/Contents/MacOS/Folio }
-          - { name: linux, os: ubuntu-latest, app: dist/linux-unpacked/folio }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -80,16 +79,14 @@ jobs:
       - name: Try the app
         if: matrix.name != 'mac'
         timeout-minutes: 10
-        run: |
-          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s '-screen 0 1400x1000x24' npm test; else npm test; fi
+        run: npm test
         env:
           FOLIO_APP: ${{ matrix.app }}
           FOLIO_SHOT: dist/${{ matrix.name }}.png
       - name: Try an update
         if: matrix.name != 'mac'
         timeout-minutes: 12
-        run: |
-          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s '-screen 0 1400x1000x24' npm run test:update; else npm run test:update; fi
+        run: npm run test:update
       - name: Try the installer
         if: runner.os == 'Windows'
         shell: pwsh
@@ -182,7 +179,7 @@ jobs:
         run: |
           python3 desktop/releases/release.py notes > notes.md
           cd files
-          sha256sum Folio-*.{exe,dmg,AppImage,deb} > SHA256SUMS.txt
+          sha256sum Folio-*.exe Folio-*.dmg > SHA256SUMS.txt
           how=()
           case "$VERSION" in *-*) how+=(--prerelease) ;; esac
           if [ "$PUBLISH" != true ]; then how+=(--draft); fi

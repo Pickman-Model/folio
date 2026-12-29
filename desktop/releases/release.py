@@ -63,8 +63,6 @@ def notes(version, repo):
 | Windows | {link('windows-x64.exe')} |
 | Mac with Apple silicon (M1 or later) | {link('mac-arm64.dmg')} |
 | Mac with an Intel processor | {link('mac-x64.dmg')} |
-| Linux | {link('linux-x86_64.AppImage')} |
-| Debian and Ubuntu | {link('linux-amd64.deb')} |
 
 **The first start:** the apps are not signed yet, so your system will warn you.
 - **Windows:** choose *More info*, then *Run anyway*.
