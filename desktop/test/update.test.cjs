@@ -13,7 +13,6 @@ const { dir, start, until } = require('./drive.cjs');
 
 const WINDOWS = process.platform === 'win32';
 const MAC = process.platform === 'darwin';
-const ARM = MAC && process.arch === 'arm64';
 const TELLS = MAC || !!process.env.FOLIO_DEB;
 const PORT = 9334;
 const TARGET = WINDOWS ? ['--win', 'nsis'] : MAC ? ['--mac', 'dmg'] : ['--linux', process.env.FOLIO_DEB ? 'deb' : 'AppImage'];
@@ -34,7 +33,7 @@ function build(version) {
   fs.mkdirSync(out(version), { recursive: true });
   const file = path.join(out(version), 'config.json');
   fs.writeFileSync(file, JSON.stringify(config));
-  execFileSync(process.execPath, [cli, ...TARGET, ARM ? '--arm64' : '--x64', '--publish', 'never', '--config', file], { cwd: root, stdio: 'inherit' });
+  execFileSync(process.execPath, [cli, ...TARGET, MAC ? '--arm64' : '--x64', '--publish', 'never', '--config', file], { cwd: root, stdio: 'inherit' });
   return path.join(out(version), fs.readdirSync(out(version)).find((f) => /^Folio-.*\.(exe|dmg|AppImage|deb)$/.test(f)));
 }
 
@@ -61,7 +60,7 @@ test('a new version takes the place of the old one', { timeout: 540000 }, async 
 
   if (TELLS) {
     if (!MAC) execFileSync('dpkg-deb', ['-x', old, path.join(dir, 'deb')]);
-    const app = await start({ exe: MAC ? path.join(out('0.0.1'), ARM ? 'mac-arm64' : 'mac', 'Folio.app/Contents/MacOS/Folio') : path.join(dir, 'deb/opt/Folio/folio') });
+    const app = await start({ exe: MAC ? path.join(out('0.0.1'), 'mac-arm64', 'Folio.app/Contents/MacOS/Folio') : path.join(dir, 'deb/opt/Folio/folio') });
     assert.equal(await versionOf(app.page), '0.0.1');
     // (its question is a window of the system's: the test ends it with the app)
     await until('the app to tell of the update', async () => JSON.parse(fs.readFileSync(path.join(dir, 'data', 'updates.json'), 'utf8')).told === '0.0.2');

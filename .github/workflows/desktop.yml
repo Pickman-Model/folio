@@ -45,8 +45,7 @@ jobs:
       matrix:
         include:
           - { name: windows, os: windows-latest, app: dist/win-unpacked/Folio.exe }
-          # (an Intel Mac: those with Apple silicon are often all taken. It builds the app for both; see mac-try)
-          - { name: mac, os: macos-15-intel, app: dist/mac/Folio.app/Contents/MacOS/Folio }
+          - { name: mac, os: macos-latest, app: dist/mac-arm64/Folio.app/Contents/MacOS/Folio }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -70,21 +69,13 @@ jobs:
         env:
           VERSION: ${{ needs.version.outputs.version || '0.0.0' }}
           GH_TOKEN: ${{ github.token }} # (Electron is fetched from GitHub)
-      - name: See that the app starts
-        if: matrix.name == 'mac'
-        timeout-minutes: 5
-        run: npm run test:start
-        env:
-          FOLIO_APP: ${{ matrix.app }}
       - name: Try the app
-        if: matrix.name != 'mac'
         timeout-minutes: 10
         run: npm test
         env:
           FOLIO_APP: ${{ matrix.app }}
           FOLIO_SHOT: dist/${{ matrix.name }}.png
       - name: Try an update
-        if: matrix.name != 'mac'
         timeout-minutes: 12
         run: npm run test:update
       - name: Try the installer
@@ -105,6 +96,12 @@ jobs:
           for ($i = 0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep 1 }
           Must 'the app is gone' (-not (Test-Path $exe))
           Must 'nothing is offered any more' (-not (Test-Path "$classes\Folio.Book"))
+      - name: Try the disk image
+        if: matrix.name == 'mac'
+        run: |
+          hdiutil attach dist/Folio-*-mac-arm64.dmg -nobrowse -mountpoint "$RUNNER_TEMP/dmg"
+          test -x "$RUNNER_TEMP/dmg/Folio.app/Contents/MacOS/Folio"
+          hdiutil detach "$RUNNER_TEMP/dmg"
       - uses: actions/upload-artifact@v7
         with:
           name: folio-${{ matrix.name }}
@@ -113,56 +110,13 @@ jobs:
             desktop/dist/latest*.yml
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
-        if: matrix.name != 'mac'
         with:
           name: screenshot-${{ matrix.name }}
           path: desktop/dist/${{ matrix.name }}.png
 
-  # The Mac app from its .dmg, on a Mac that can draw the shelf.
-  mac-try:
-    needs: build
-    name: mac, tried out
-    runs-on: macos-latest
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: desktop
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: desktop/package-lock.json
-      - run: npm ci
-      - uses: actions/download-artifact@v8
-        with:
-          name: folio-mac
-          path: desktop/dist
-      - name: Try the app
-        timeout-minutes: 10
-        run: |
-          hdiutil attach dist/Folio-*-mac-arm64.dmg -nobrowse -mountpoint "$RUNNER_TEMP/dmg"
-          cp -R "$RUNNER_TEMP/dmg/Folio.app" "$RUNNER_TEMP/"
-          FOLIO_APP="$RUNNER_TEMP/Folio.app/Contents/MacOS/Folio" npm test
-        env:
-          FOLIO_SHOT: dist/mac.png
-      - name: Try an update
-        timeout-minutes: 12
-        run: npm run test:update
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@v7
-        with:
-          name: screenshot-mac
-          path: desktop/dist/mac.png
-
   release:
-    needs: [version, build, mac-try]
-    # (GitHub may have no Mac free for mac-try, and gives up on it: that holds nothing back. A test that failed does)
-    if: ${{ !cancelled() && needs.version.outputs.version != '' && needs.build.result == 'success' && needs.mac-try.result != 'failure' }}
+    needs: [version, build]
+    if: ${{ !cancelled() && needs.version.outputs.version != '' && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

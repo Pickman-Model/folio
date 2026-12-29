@@ -44,7 +44,7 @@ nsis:
 mac:
   icon: build/icon-mac.png
   category: public.app-category.books
-  target: [{ target: dmg, arch: [arm64, x64] }]
+  target: [{ target: dmg, arch: [arm64] }]
   identity: '-' # ad hoc: Apple silicon runs nothing unsigned. A Developer ID goes here one day, with the hardened runtime on
   hardenedRuntime: false
   fileAssociations: &books
