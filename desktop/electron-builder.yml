@@ -18,7 +18,7 @@ extraResources: # (outside the archive, where they can be read)
   - { from: ../LICENSE, to: LICENSE.txt }
   - { from: ../COPYRIGHT, to: COPYRIGHT.txt }
 # where the app looks for new versions; the release workflow uploads the files
-publish: { provider: github, owner: proclus381, repo: folio }
+publish: { provider: github, owner: Pickman-Model, repo: folio }
 npmRebuild: false
 electronLanguages: [en, en-US] # (the app's own texts are English)
 electronFuses:

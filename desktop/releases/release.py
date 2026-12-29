@@ -56,16 +56,15 @@ def notes(version, repo):
     own = HERE / f'{version}.md'
     text = own.read_text('utf-8').strip() if own.exists() else '<!-- download -->'
     link = lambda end: f'[Folio-{version}-{end}](https://github.com/{repo}/releases/download/v{version}/Folio-{version}-{end})'
+    # macOS builds are off for now; restore the Mac row and first-start line with the workflow matrix
     download = f"""## Download
 
 | Your computer | File |
 | --- | --- |
 | Windows | {link('windows-x64.exe')} |
-| Mac with Apple silicon (M1 or later) | {link('mac-arm64.dmg')} |
 
 **The first start:** the apps are not signed yet, so your system will warn you.
-- **Windows:** choose *More info*, then *Run anyway*.
-- **Mac:** try to open Folio once, then go to *System Settings ▸ Privacy & Security* and choose *Open Anyway*."""
+- **Windows:** choose *More info*, then *Run anyway*."""
     here = '<!-- download -->'
     return (text.replace(here, download, 1) if here in text else f'{text}\n\n{download}') + '\n'
 

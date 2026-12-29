@@ -6,7 +6,7 @@ const { app, dialog, shell } = require('electron');
 const { readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 
-const RELEASES = 'https://github.com/proclus381/folio/releases';
+const RELEASES = 'https://github.com/Pickman-Model/folio/releases';
 const BY_ITSELF = process.platform === 'win32' || !!process.env.APPIMAGE;
 const DAY = 24 * 60 * 60 * 1000;
 

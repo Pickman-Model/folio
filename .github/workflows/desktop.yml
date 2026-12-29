@@ -45,7 +45,8 @@ jobs:
       matrix:
         include:
           - { name: windows, os: windows-latest, app: dist/win-unpacked/Folio.exe }
-          - { name: mac, os: macos-latest, app: dist/mac-arm64/Folio.app/Contents/MacOS/Folio }
+          # macOS is off for now; restore this line, the Mac download row in release.py, and the .dmg checksum glob to re-enable it
+          # - { name: mac, os: macos-latest, app: dist/mac-arm64/Folio.app/Contents/MacOS/Folio }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -133,7 +134,10 @@ jobs:
         run: |
           python3 desktop/releases/release.py notes > notes.md
           cd files
-          sha256sum Folio-*.exe Folio-*.dmg > SHA256SUMS.txt
+          shopt -s nullglob
+          sums=(Folio-*.exe Folio-*.dmg)
+          if [ ${#sums[@]} -eq 0 ]; then echo "No installers to checksum" >&2; exit 1; fi
+          sha256sum "${sums[@]}" > SHA256SUMS.txt
           how=()
           case "$VERSION" in *-*) how+=(--prerelease) ;; esac
           if [ "$PUBLISH" != true ]; then how+=(--draft); fi

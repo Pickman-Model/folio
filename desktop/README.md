@@ -28,12 +28,11 @@ npm run dist     # installers for this system, in dist/
 ## Making a release
 
 Add the version's notes, `releases/1.2.0.md`, in a pull request. **Merging it releases that version:** GitHub builds and tries
-the apps on Windows and macOS and, if all is well, publishes them with these notes and sets the tag. Nothing else holds
+the Windows app and, if all is well, publishes it with these notes and sets the tag. Nothing else holds
 a version number. The downloads are written in where the notes say `<!-- download -->`, else at the end. A version like
-`1.2.0-beta.1` becomes a pre-release.
+`1.2.0-beta.1` becomes a pre-release. macOS builds are off for now; `electron-builder.yml` still has the Mac and dmg settings.
 
-If a test fails, nothing is published: once the repair is merged, it is tried again. The Mac app is built and tried on a
-Mac with Apple silicon.
+If a test fails, nothing is published: once the repair is merged, it is tried again.
 
 To try the installers before anyone sees them: **Actions ▸ Desktop ▸ Run workflow** with a version makes a draft.
 
