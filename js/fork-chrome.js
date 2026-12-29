@@ -17,14 +17,86 @@ function markDesktop() {
   root.classList.add('folio-' + plat);
 }
 
-function themePayload() {
-  const dark = document.body.dataset.theme === 'dark' || document.body.dataset.theme === 'color' || document.body.hasAttribute('data-night');
-  return dark ? { color: '#2a2722', symbolColor: '#f3efe6' } : { color: '#e6e3db', symbolColor: '#1a1917' };
+function hexColor(value, fallback) {
+  const raw = String(value || '').trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(raw)) return raw;
+  const m = raw.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if (!m) return fallback;
+  return '#' + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, '0')).join('');
 }
 
+function themePayload() {
+  const dark = document.body.dataset.theme === 'dark' || document.body.dataset.theme === 'color' || document.body.hasAttribute('data-night');
+  const fallback = dark ? { color: '#000000', symbolColor: '#f4f4f0' } : { color: '#e6e3db', symbolColor: '#1a1917' };
+  const style = getComputedStyle(document.body);
+  return {
+    dark,
+    color: hexColor(style.getPropertyValue('--bg') || document.body.style.getPropertyValue('--bg'), fallback.color),
+    symbolColor: hexColor(style.getPropertyValue('--fg') || document.body.style.getPropertyValue('--fg'), fallback.symbolColor),
+  };
+}
+
+let titleBarTimer = 0;
 function syncTitleBar() {
   const desk = desktop();
   if (desk && desk.setTitleBarTheme) desk.setTitleBarTheme(themePayload()).catch(() => {});
+}
+function queueTitleBar() {
+  clearTimeout(titleBarTimer);
+  titleBarTimer = setTimeout(syncTitleBar, 40);
+}
+
+function ensureTitlebarProbe() {
+  let probe = document.getElementById('fork-titlebar-probe');
+  if (probe) return probe;
+  probe = document.createElement('div');
+  probe.id = 'fork-titlebar-probe';
+  probe.setAttribute('aria-hidden', 'true');
+  document.documentElement.append(probe);
+  return probe;
+}
+
+function titlebarHeight() {
+  const root = document.documentElement;
+  if (!root.classList.contains('folio-desktop')) return 0;
+  if (root.classList.contains('folio-mac')) return 28;
+  const probe = ensureTitlebarProbe();
+  return Math.max(40, probe.offsetHeight || 0);
+}
+
+function syncChromeInsets() {
+  const root = document.documentElement;
+  if (!root.classList.contains('folio-desktop')) return;
+  const height = titlebarHeight();
+  root.style.setProperty('--folio-titlebar-h', `${height}px`);
+  root.style.setProperty('--folio-chrome-top', `${height + 8}px`);
+}
+
+function chromeTop() {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--folio-chrome-top');
+  const n = parseFloat(raw);
+  return Number.isFinite(n) ? n : 0;
+}
+
+let clampQueued = false;
+function clampFloating() {
+  if (!document.documentElement.classList.contains('folio-desktop')) return;
+  const minTop = chromeTop();
+  if (!(minTop > 0)) return;
+  const nodes = document.querySelectorAll('.pop:not([hidden]), .v4-read-mode-menu:not([hidden]), #fork-tip:not([hidden]), #note-edit, #finder:not([hidden])');
+  for (const el of nodes) {
+    if (!(el instanceof HTMLElement) || el.hidden) continue;
+    const top = parseFloat(el.style.top);
+    if (Number.isFinite(top) && top < minTop) el.style.top = `${Math.round(minTop)}px`;
+  }
+}
+function scheduleClamp() {
+  if (clampQueued) return;
+  clampQueued = true;
+  requestAnimationFrame(() => {
+    clampQueued = false;
+    clampFloating();
+  });
 }
 
 function ensureTip() {
@@ -103,16 +175,27 @@ function scan() {
 
 export function bootForkChrome() {
   markDesktop();
+  syncChromeInsets();
   syncTitleBar();
-  const themeWatch = new MutationObserver(syncTitleBar);
-  themeWatch.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'data-night'] });
+  const themeWatch = new MutationObserver(queueTitleBar);
+  themeWatch.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'data-night', 'style'] });
   whenApp(() => {
     scan();
-    watchDom(scan);
+    watchDom(() => {
+      scan();
+      scheduleClamp();
+    });
     window.addEventListener('scroll', hideTip, true);
-    window.addEventListener('resize', hideTip);
+    window.addEventListener('resize', () => {
+      hideTip();
+      syncChromeInsets();
+      scheduleClamp();
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') hideTip();
     });
+    const floatWatch = new MutationObserver(scheduleClamp);
+    floatWatch.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+    scheduleClamp();
   });
 }

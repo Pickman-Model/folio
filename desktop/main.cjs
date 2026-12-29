@@ -44,7 +44,7 @@ let google = null;
 
 const TITLEBAR = {
   light: { color: '#e6e3db', symbolColor: '#1a1917' },
-  dark: { color: '#2a2722', symbolColor: '#f3efe6' },
+  dark: { color: '#000000', symbolColor: '#f4f4f0' },
 };
 
 function chromeOptions() {
@@ -57,15 +57,21 @@ function chromeOptions() {
   };
 }
 
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const hexOr = (value, fallback) => (HEX.test(value) ? value : fallback);
+
 function applyTitleBar(theme) {
   if (!win || win.isDestroyed() || MAC) return;
-  const look = theme && theme.color ? theme : TITLEBAR.light;
+  const dark = theme && theme.dark;
+  const base = dark ? TITLEBAR.dark : TITLEBAR.light;
+  const color = hexOr(theme && theme.color, base.color);
+  const symbolColor = hexOr(theme && theme.symbolColor, base.symbolColor);
   try {
-    win.setTitleBarOverlay({ color: look.color, symbolColor: look.symbolColor || TITLEBAR.light.symbolColor, height: 40 });
+    win.setTitleBarOverlay({ color, symbolColor, height: 40 });
   } catch {
     /* overlay is Windows/Linux only */
   }
-  if (look.color) win.setBackgroundColor(look.color);
+  win.setBackgroundColor(color);
 }
 
 // ------------------------------------------------------------------ the app's files
@@ -333,6 +339,7 @@ if (!app.requestSingleInstanceLock()) {
     ipcMain.handle('folio:titlebar-theme', (e, theme) => {
       if (fromPage(e)) applyTitleBar(theme);
     });
+    ipcMain.handle('folio:app-version', (e) => (fromPage(e) ? app.getVersion() : ''));
     ipcMain.handle('folio:google-status', (e) => (fromPage(e) ? google.status() : null));
     ipcMain.handle('folio:google-connect', (e) => (fromPage(e) ? google.connect() : null));
     ipcMain.handle('folio:google-disconnect', (e) => (fromPage(e) ? google.disconnect() : null));

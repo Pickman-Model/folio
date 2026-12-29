@@ -453,7 +453,33 @@ body.note-placing #stage {
   .v4-read-mode-item:hover { background: color-mix(in srgb, var(--fg) 11%, transparent); }
 }
 
+/* Settings footer: keep the last storage line off the panel edge. */
+.panel-body {
+  padding-bottom: 40px;
+}
+#v4-about {
+  padding-bottom: 10px;
+}
+
+#fork-titlebar-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: env(titlebar-area-height, 0px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
 /* Desktop window chrome: drag the empty bar, keep controls clickable, leave room for OS buttons. */
+html.folio-desktop {
+  --folio-titlebar-h: 40px;
+  --folio-chrome-top: 48px;
+}
+html.folio-mac {
+  --folio-titlebar-h: 28px;
+  --folio-chrome-top: 36px;
+}
 html.folio-desktop #bar {
   -webkit-app-region: drag;
   app-region: drag;
@@ -479,6 +505,45 @@ html.folio-linux #bar {
     calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 140px)) + 12px)
   );
   padding-top: max(calc(var(--t) + 10px), env(titlebar-area-height, 40px) - 28px);
+}
+html.folio-desktop #panel,
+html.folio-desktop .pop,
+html.folio-desktop .v4-dialog,
+html.folio-desktop .v4-scroll-reader,
+html.folio-desktop .v4-read-mode-menu,
+html.folio-desktop .fork-menu,
+html.folio-desktop #note-edit,
+html.folio-desktop #fork-tip {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+html.folio-desktop #panel {
+  top: max(calc(var(--t) + 9px), var(--folio-chrome-top));
+  max-height: calc(100dvh - var(--folio-chrome-top) - var(--b) - 10px);
+}
+html.folio-desktop #finder {
+  top: max(calc(var(--t) + 9px), var(--folio-chrome-top));
+}
+html.folio-desktop .pop {
+  max-height: calc(100dvh - var(--folio-chrome-top) - 16px);
+}
+html.folio-desktop .v4-dialog {
+  max-height: calc(100dvh - var(--folio-chrome-top) - 16px);
+}
+html.folio-win .v4-scroll-reader,
+html.folio-linux .v4-scroll-reader {
+  padding-top: var(--folio-titlebar-h);
+}
+html.folio-win .v4-scroll-head,
+html.folio-linux .v4-scroll-head {
+  padding-right: max(
+    12px,
+    calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 140px)) + 8px)
+  );
+}
+html.folio-mac .v4-scroll-head {
+  padding-left: max(12px, 78px);
+  padding-top: 10px;
 }
 .gd-advanced { margin-top: 10px; }
 .gd-advanced summary { cursor: pointer; font-weight: 600; }

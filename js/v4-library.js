@@ -122,9 +122,17 @@ export function bootV4Library(){
   const notes=button(tr('笔记','Notes'),()=>openNotes(app),'ib v4-nav');notes.id='v4-notes';notes.setAttribute('aria-label',tr('笔记','Notes'));notes.dataset.tip=tr('阅读笔记','Reading notes');bar.append(library,notes);
   watchDom(()=>{
     const pane=document.querySelector('#panel-body [data-pane="app"]');if(!pane||pane.querySelector('#v4-about'))return;
+    const desk=window.folioDesktop||null;
+    const heading=el('h3','',desk?tr('Folio 桌面版','Folio desktop'):tr('Folio 网页版','Folio web'));
     const section=el('section');section.id='v4-about';
-    section.append(el('h3','', 'Folio V4.1'),el('p','v4-muted',tr('阅读与知识沉淀 · 书籍与笔记保存在此浏览器 / WebView 的本地 IndexedDB。桌面和浏览器数据不会自动互通。','Reading & knowledge · books and notes are stored in this browser/WebView profile. Desktop and browser libraries are independent.')));
+    section.append(heading,el('p','v4-muted',desk?tr('书籍与笔记保存在本机，可通过上方 WebDAV 或 Google Drive 与网页版同步。','Books and notes stay on this computer. Use WebDAV or Google Drive above to sync with the web app.'):tr('书籍与笔记保存在当前浏览器本地，可通过上方 WebDAV 或 Google Drive 与桌面端同步。','Books and notes stay in this browser. Use WebDAV or Google Drive above to sync with the desktop app.')));
     const storage=el('p','v4-muted',tr('正在读取存储状态…','Checking storage…'));section.append(storage);pane.append(section);
+    if(desk&&typeof desk.getVersion==='function'){
+      Promise.resolve(desk.getVersion()).then((version)=>{
+        const v=String(version||'').trim();
+        if(v&&v!=='0.0.0')heading.textContent='Folio v'+v;
+      }).catch(()=>{});
+    }
     Promise.all([navigator.storage?.estimate?.(),navigator.storage?.persisted?.()]).then(([est,persisted])=>{if(!est)return;storage.textContent=tr('本地已用约 ','Local storage ~')+Math.round((est.usage||0)/1048576)+' MB · '+(persisted?tr('已获得持久存储','Persistent storage granted'):tr('建议定期导出备份','Regular backup recommended'))}).catch(()=>{});
    });
  });

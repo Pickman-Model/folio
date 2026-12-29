@@ -4,6 +4,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('folioDesktop', {
   platform: process.platform,
+  getVersion: () => ipcRenderer.invoke('folio:app-version'),
   setTitleBarTheme: (theme) => ipcRenderer.invoke('folio:titlebar-theme', theme),
   google: {
     status: () => ipcRenderer.invoke('folio:google-status'),
