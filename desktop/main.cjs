@@ -43,8 +43,8 @@ const lent = new Map(); // the files on disk the page may read, once each: token
 let google = null;
 
 const TITLEBAR = {
-  light: { color: '#e6e3db', symbolColor: '#1a1917' },
-  dark: { color: '#000000', symbolColor: '#f4f4f0' },
+  light: { color: '#00000000', symbolColor: '#1a1917', background: '#e6e3db' },
+  dark: { color: '#00000000', symbolColor: '#f4f4f0', background: '#000000' },
 };
 
 function chromeOptions() {
@@ -53,25 +53,30 @@ function chromeOptions() {
   }
   return {
     titleBarStyle: 'hidden',
-    titleBarOverlay: { ...TITLEBAR.light, height: 40 },
+    titleBarOverlay: { color: TITLEBAR.light.color, symbolColor: TITLEBAR.light.symbolColor, height: 40 },
   };
 }
 
-const HEX = /^#[0-9a-fA-F]{6}$/;
-const hexOr = (value, fallback) => (HEX.test(value) ? value : fallback);
+const HEX = /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/;
+const HEX6 = /^#[0-9a-fA-F]{6}$/;
+const hex6 = (value, fallback) => (HEX6.test(value) ? value : HEX.test(value) ? value.slice(0, 7) : fallback);
 
 function applyTitleBar(theme) {
   if (!win || win.isDestroyed() || MAC) return;
   const dark = theme && theme.dark;
   const base = dark ? TITLEBAR.dark : TITLEBAR.light;
-  const color = hexOr(theme && theme.color, base.color);
-  const symbolColor = hexOr(theme && theme.symbolColor, base.symbolColor);
+  const symbolColor = hex6(theme && theme.symbolColor, base.symbolColor);
+  const background = hex6(
+    (theme && theme.background) || (theme && HEX6.test(theme.color) ? theme.color : ''),
+    base.background,
+  );
   try {
-    win.setTitleBarOverlay({ color, symbolColor, height: 40 });
+    // Transparent overlay lets the 3D scene and top bar show through; symbols stay theme-aware.
+    win.setTitleBarOverlay({ color: '#00000000', symbolColor, height: 40 });
   } catch {
     /* overlay is Windows/Linux only */
   }
-  win.setBackgroundColor(color);
+  win.setBackgroundColor(background);
 }
 
 // ------------------------------------------------------------------ the app's files

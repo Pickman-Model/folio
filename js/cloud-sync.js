@@ -108,16 +108,26 @@ function setStatus(id, text) {
   if (el) el.textContent = text;
 }
 
+function setBadge(id, state, label) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.dataset.state = state;
+  el.textContent = label;
+}
+
 async function refreshDavStatus() {
   const conf = davConf();
   if (!conf.url || !conf.user || !conf.pass) {
+    setBadge('dav-badge', 'idle', t('Not connected'));
     setStatus('dav-status', t('Fill in the WebDAV server, user name and password.'));
     return;
   }
   try {
     const st = await davStat(conf);
+    setBadge('dav-badge', 'on', t('Connected'));
     setStatus('dav-status', st ? `${t('Cloud backup')}: ${timeLabel(st.time)} · ${bytesLabel(st.size)}` : t('No cloud backup yet'));
   } catch (err) {
+    setBadge('dav-badge', 'warn', t('Not connected'));
     setStatus('dav-status', corsHint(err));
   }
 }
@@ -290,15 +300,18 @@ async function refreshDriveStatus() {
       if (connect) connect.hidden = !!(st && st.signedIn);
       if (disconnect) disconnect.hidden = !(st && st.signedIn);
       if (!st || !st.configured) {
+        setBadge('gd-badge', 'idle', t('Not connected'));
         setStatus('gd-status', t('Google Drive sign-in is not configured on this desktop build'));
         return;
       }
       if (!st.signedIn) {
+        setBadge('gd-badge', 'idle', t('Not connected'));
         setStatus('gd-status', t('Connect Google Drive to see the latest backup.'));
         return;
       }
       driveToken = await native.accessToken();
       const who = st.account ? `${t('Signed in as')} ${st.account}. ` : `${t('Google Drive connected')}. `;
+      setBadge('gd-badge', 'on', t('Connected'));
       try {
         const { file } = await driveFile();
         setStatus('gd-status', who + (file ? `${t('Cloud backup')}: ${timeLabel(file.modifiedTime)} · ${bytesLabel(Number(file.size || 0))}` : t('No cloud backup yet')));
@@ -306,22 +319,27 @@ async function refreshDriveStatus() {
         setStatus('gd-status', who + String(err.message || err));
       }
     } catch (err) {
+      setBadge('gd-badge', 'warn', t('Not connected'));
       setStatus('gd-status', String(err.message || err));
     }
     return;
   }
   if (!webClientId()) {
+    setBadge('gd-badge', 'idle', t('Not connected'));
     setStatus('gd-status', t('Enter a Google OAuth Client ID first'));
     return;
   }
   if (!driveToken) {
+    setBadge('gd-badge', 'idle', t('Not connected'));
     setStatus('gd-status', t('Connect Google Drive to see the latest backup.'));
     return;
   }
   try {
     const { file } = await driveFile();
+    setBadge('gd-badge', 'on', t('Connected'));
     setStatus('gd-status', file ? `${t('Cloud backup')}: ${timeLabel(file.modifiedTime)} · ${bytesLabel(Number(file.size || 0))}` : t('No cloud backup yet'));
   } catch (err) {
+    setBadge('gd-badge', 'warn', t('Not connected'));
     setStatus('gd-status', String(err.message || err));
   }
 }
@@ -433,26 +451,117 @@ function field(id, label, type, value, placeholder = '') {
   return wrap;
 }
 
-function btn(id, label) {
+function btn(id, label, kind = '') {
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'btn';
+  b.className = kind ? `btn ${kind}` : 'btn';
   b.id = id;
   b.textContent = label;
   return b;
 }
 
+function cloudHead(title, badgeId) {
+  const head = document.createElement('div');
+  head.className = 'cloud-head';
+  const h = document.createElement('h4');
+  h.textContent = title;
+  const badge = document.createElement('span');
+  badge.className = 'cloud-badge';
+  badge.id = badgeId;
+  badge.dataset.state = 'idle';
+  badge.textContent = t('Not connected');
+  head.append(h, badge);
+  return head;
+}
+
+function chosenProvider() {
+  const saved = pref('folio.cloud.provider', '');
+  if (saved === 'webdav' || saved === 'drive') return saved;
+  const conf = davConf();
+  return conf.user ? 'webdav' : 'drive';
+}
+
+function showProvider(which) {
+  const box = document.getElementById('cloud-sync');
+  if (!box) return;
+  box.dataset.provider = which;
+  for (const tab of box.querySelectorAll('[data-cloud]')) {
+    const on = tab.dataset.cloud === which;
+    tab.setAttribute('aria-selected', String(on));
+    tab.setAttribute('aria-checked', String(on));
+  }
+  for (const pane of box.querySelectorAll('[data-cloud-pane]')) pane.hidden = pane.dataset.cloudPane !== which;
+}
+
+function polishLowerSettings(pane) {
+  const cloud = document.getElementById('cloud-sync');
+  if (!pane || !cloud) return;
+  const storage = pane.querySelector('#st-storage')?.closest('section');
+  const desktop = pane.querySelector('#st-desktop')?.closest('section');
+  const about = pane.querySelector('#v4-about');
+  if (storage && !storage.id) storage.id = 'st-local-data';
+  if (storage && storage.previousElementSibling !== cloud) cloud.after(storage);
+  if (desktop && storage && desktop.previousElementSibling !== storage) storage.after(desktop);
+  else if (desktop && !storage && desktop.previousElementSibling !== cloud) cloud.after(desktop);
+  const last = desktop || storage || cloud;
+  if (about && about.previousElementSibling !== last) last.after(about);
+  if (storage && !storage.querySelector('.local-backup-actions')) {
+    const save = storage.querySelector('#st-save');
+    const back = storage.querySelector('#st-back');
+    const row = save && save.closest('.line');
+    if (row && save && back) {
+      row.classList.add('local-backup-row');
+      const label = row.querySelector('span');
+      if (label) label.textContent = t('Local backup');
+      const actions = document.createElement('div');
+      actions.className = 'local-backup-actions';
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'btn';
+      saveBtn.id = 'st-save-label';
+      saveBtn.textContent = t('Save backup file');
+      saveBtn.disabled = save.disabled;
+      saveBtn.addEventListener('click', () => save.click());
+      const backBtn = document.createElement('button');
+      backBtn.type = 'button';
+      backBtn.className = 'btn';
+      backBtn.id = 'st-back-label';
+      backBtn.textContent = t('Restore backup file');
+      backBtn.addEventListener('click', () => back.click());
+      actions.append(saveBtn, backBtn);
+      save.hidden = true;
+      back.hidden = true;
+      const wrap = save.parentElement;
+      if (wrap) wrap.hidden = true;
+      row.append(actions);
+    }
+  }
+}
+
 function inject() {
   const pane = document.querySelector('#panel-body [data-pane="app"]');
-  if (!pane || document.getElementById('cloud-sync')) return;
+  if (!pane) return;
+  if (document.getElementById('cloud-sync')) {
+    polishLowerSettings(pane);
+    return;
+  }
   const box = document.createElement('section');
   box.id = 'cloud-sync';
   const conf = davConf();
   box.innerHTML = `<h3>${t('Cloud backup')}</h3>
     <p class="quiet">${t('Each upload keeps a dated snapshot as well as the latest ZIP. Credentials are excluded. WebDAV may be blocked by browser CORS rules.')}</p>`;
+  const tabs = document.createElement('div');
+  tabs.className = 'seg cloud-providers';
+  tabs.id = 'cloud-provider';
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', t('Cloud backup'));
+  tabs.innerHTML = `<button type="button" role="tab" data-cloud="drive">Google Drive</button><button type="button" role="tab" data-cloud="webdav">WebDAV</button>`;
+  box.append(tabs);
+
   const dav = document.createElement('div');
-  dav.className = 'cloud-block';
-  dav.innerHTML = `<h4>WebDAV</h4>`;
+  dav.className = 'cloud-block cloud-card';
+  dav.dataset.cloudPane = 'webdav';
+  dav.append(cloudHead('WebDAV', 'dav-badge'));
   dav.append(
     field('dav-url', t('Server address'), 'url', conf.url, 'https://dav.jianguoyun.com/dav/'),
     field('dav-user', t('User name'), 'text', conf.user),
@@ -471,28 +580,35 @@ function inject() {
   remember.append(sw);
   dav.append(remember);
   const davBtns = document.createElement('div');
-  davBtns.className = 'cloud-btns';
-  davBtns.append(btn('dav-test', t('Test connection')), btn('dav-up', t('Upload backup to the cloud')), btn('dav-down', t('Restore from the cloud')),btn('dav-history',t('Backup history')));
+  davBtns.className = 'cloud-btns cloud-actions';
+  const davUp = btn('dav-up', t('Upload backup to the cloud'), 'main');
+  const davHistory = btn('dav-history', t('Backup history'));
+  davHistory.classList.add('cloud-span');
+  davBtns.append(davUp, btn('dav-test', t('Test connection')), btn('dav-down', t('Restore from the cloud')), davHistory);
   const davStatus = document.createElement('p');
-  davStatus.className = 'quiet';
+  davStatus.className = 'quiet cloud-status';
   davStatus.id = 'dav-status';
   dav.append(davBtns, davStatus);
 
   const gd = document.createElement('div');
-  gd.className = 'cloud-block';
+  gd.className = 'cloud-block cloud-card';
+  gd.dataset.cloudPane = 'drive';
   const native = desktopGoogle();
   if (native) {
-    gd.innerHTML = `<h4>Google Drive</h4>
-    <p class="quiet" id="gd-desk-lead">${t('Connect Google Drive in your system browser. Folio only asks for drive.file.')}</p>`;
+    gd.append(cloudHead('Google Drive', 'gd-badge'));
+    gd.insertAdjacentHTML('beforeend', `<p class="quiet" id="gd-desk-lead">${t('Connect Google Drive in your system browser. Folio only asks for drive.file.')}</p>`);
     const gdBtns = document.createElement('div');
-    gdBtns.className = 'cloud-btns';
-    gdBtns.append(
-      btn('gd-connect', t('Connect Google account')),
-      btn('gd-disconnect', t('Disconnect Google account')),
-      btn('gd-up', t('Upload backup to Google Drive')),
-      btn('gd-down', t('Restore from Google Drive')),
-      btn('gd-history', t('Backup history')),
-    );
+    gdBtns.className = 'cloud-btns cloud-actions';
+    const connect = btn('gd-connect', t('Connect Google account'), 'main');
+    connect.classList.add('cloud-span');
+    const disconnect = btn('gd-disconnect', t('Disconnect Google account'));
+    disconnect.classList.add('cloud-span');
+    const upload = btn('gd-up', t('Upload backup to Google Drive'), 'main');
+    const restore = btn('gd-down', t('Restore from Google Drive'));
+    restore.classList.add('cloud-span');
+    const history = btn('gd-history', t('Backup history'));
+    history.classList.add('cloud-span');
+    gdBtns.append(connect, disconnect, upload, restore, history);
     const advanced = document.createElement('details');
     advanced.id = 'gd-advanced';
     advanced.className = 'gd-advanced';
@@ -509,12 +625,11 @@ function inject() {
       field('gd-desk-secret', t('Desktop OAuth Client Secret (optional)'), 'password', '', ''),
     );
     const gdStatus = document.createElement('p');
-    gdStatus.className = 'quiet';
+    gdStatus.className = 'quiet cloud-status';
     gdStatus.id = 'gd-status';
     gd.append(gdBtns, advanced, gdStatus);
     native.status().then((st) => {
-      if (st && st.bundled) advanced.open = false;
-      else advanced.open = true;
+      advanced.open = !(st && st.bundled);
       const disc = document.getElementById('gd-disconnect');
       if (disc) disc.hidden = !(st && st.signedIn);
       const conn = document.getElementById('gd-connect');
@@ -526,30 +641,53 @@ function inject() {
     }).catch(() => {});
   } else {
     const bundled = bundledWebClient();
-    gd.innerHTML = `<h4>Google Drive</h4>
-    <p class="quiet">${bundled ? t('Connect Google Drive to keep the same Folio/folio-backup.zip on the website and the desktop app.') : t('Create an OAuth client (Web) in Google Cloud, add this site as an authorised JavaScript origin, and paste the Client ID. Folio only asks for drive.file.')}</p>`;
-    if (!bundled) gd.insertAdjacentHTML('beforeend', `<p class="quiet">${t('Authorised origin example')}: https://pickman-model.github.io</p>`);
+    gd.append(cloudHead('Google Drive', 'gd-badge'));
+    gd.insertAdjacentHTML(
+      'beforeend',
+      `<p class="quiet">${bundled ? t('Connect Google Drive to keep the same Folio/folio-backup.zip on the website and the desktop app.') : t('Connect Google Drive to keep one Folio backup in the cloud. Custom OAuth credentials stay in Advanced settings.')}</p>`,
+    );
     const gdBtns = document.createElement('div');
-    gdBtns.className = 'cloud-btns';
-    gdBtns.append(btn('gd-connect', t('Connect Google account')), btn('gd-up', t('Upload backup to Google Drive')), btn('gd-down', t('Restore from Google Drive')),btn('gd-history',t('Backup history')));
+    gdBtns.className = 'cloud-btns cloud-actions';
+    const connect = btn('gd-connect', t('Connect Google account'), 'main');
+    connect.classList.add('cloud-span');
+    const upload = btn('gd-up', t('Upload backup to Google Drive'), 'main');
+    const restore = btn('gd-down', t('Restore from Google Drive'));
+    restore.classList.add('cloud-span');
+    const history = btn('gd-history', t('Backup history'));
+    history.classList.add('cloud-span');
+    gdBtns.append(connect, upload, restore, history);
     const advanced = document.createElement('details');
     advanced.id = 'gd-advanced';
     advanced.className = 'gd-advanced';
-    advanced.open = !bundled;
+    advanced.open = false;
     const summary = document.createElement('summary');
     summary.textContent = t('Advanced settings (custom OAuth credentials)');
     advanced.append(summary);
     const hint = document.createElement('p');
     hint.className = 'quiet';
-    hint.textContent = t('Optional override. For website and desktop to share Drive backups, create the Web and Desktop OAuth clients in the same Google Cloud project.');
-    advanced.append(hint, field('gd-client', t('Google OAuth Client ID'), 'text', pref(GD.client, ''), bundled || 'xxxxx.apps.googleusercontent.com'));
+    hint.textContent = bundled
+      ? t('Optional override. For website and desktop to share Drive backups, create the Web and Desktop OAuth clients in the same Google Cloud project.')
+      : t('Create an OAuth client (Web) in Google Cloud, add this site as an authorised JavaScript origin, and paste the Client ID. Folio only asks for drive.file.');
+    advanced.append(hint);
+    if (!bundled) advanced.insertAdjacentHTML('beforeend', `<p class="quiet">${t('Authorised origin example')}: https://pickman-model.github.io</p>`);
+    advanced.append(field('gd-client', t('Google OAuth Client ID'), 'text', pref(GD.client, ''), bundled || 'xxxxx.apps.googleusercontent.com'));
     const gdStatus = document.createElement('p');
-    gdStatus.className = 'quiet';
+    gdStatus.className = 'quiet cloud-status';
     gdStatus.id = 'gd-status';
     gd.append(gdBtns, advanced, gdStatus);
   }
   box.append(dav, gd);
   pane.append(box);
+  tabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-cloud]');
+    if (!tab) return;
+    setPref('folio.cloud.provider', tab.dataset.cloud);
+    showProvider(tab.dataset.cloud);
+    if (tab.dataset.cloud === 'webdav') refreshDavStatus();
+    else refreshDriveStatus();
+  });
+  showProvider(chosenProvider());
+  polishLowerSettings(pane);
 
   const saveDav = () => {
     setPref(DAV.url, document.getElementById('dav-url').value.trim());

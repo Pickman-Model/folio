@@ -19,20 +19,44 @@ function markDesktop() {
 
 function hexColor(value, fallback) {
   const raw = String(value || '').trim();
-  if (/^#[0-9a-fA-F]{6}$/.test(raw)) return raw;
+  if (/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(raw)) return raw.length === 9 ? raw.slice(0, 7) : raw;
   const m = raw.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
   if (!m) return fallback;
   return '#' + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, '0')).join('');
+}
+
+function channel(hex, shift) {
+  return ((parseInt(hex.slice(1), 16) >> shift) & 255) / 255;
+}
+function linear(c) {
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+function luminance(hex) {
+  return 0.2126 * linear(channel(hex, 16)) + 0.7152 * linear(channel(hex, 8)) + 0.0722 * linear(channel(hex, 0));
+}
+function contrastRatio(a, b) {
+  const L1 = luminance(a);
+  const L2 = luminance(b);
+  const [hi, lo] = L1 > L2 ? [L1, L2] : [L2, L1];
+  return (hi + 0.05) / (lo + 0.05);
+}
+function symbolFor(bg, fg) {
+  if (/^#[0-9a-fA-F]{6}$/.test(fg) && contrastRatio(bg, fg) >= 3) return fg;
+  return luminance(bg) < 0.42 ? '#f4f4f0' : '#1a1917';
 }
 
 function themePayload() {
   const dark = document.body.dataset.theme === 'dark' || document.body.dataset.theme === 'color' || document.body.hasAttribute('data-night');
   const fallback = dark ? { color: '#000000', symbolColor: '#f4f4f0' } : { color: '#e6e3db', symbolColor: '#1a1917' };
   const style = getComputedStyle(document.body);
+  const color = hexColor(style.getPropertyValue('--bg') || document.body.style.getPropertyValue('--bg'), fallback.color);
+  const fg = hexColor(style.getPropertyValue('--fg') || document.body.style.getPropertyValue('--fg'), fallback.symbolColor);
   return {
     dark,
-    color: hexColor(style.getPropertyValue('--bg') || document.body.style.getPropertyValue('--bg'), fallback.color),
-    symbolColor: hexColor(style.getPropertyValue('--fg') || document.body.style.getPropertyValue('--fg'), fallback.symbolColor),
+    color,
+    background: color,
+    overlay: '#00000000',
+    symbolColor: symbolFor(color, fg),
   };
 }
 
