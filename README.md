@@ -83,7 +83,7 @@ Google Cloud 简明步骤（网页与桌面必须在**同一个项目**里，否
 
 `js/folio-fork.js`、`js/i18n-zh.js`、`js/flat-view.js`、`js/fork-kit.js`、`js/zh-reading.js`、`js/page-layout.js`、`js/pdf-enhance.js`、`js/fork-keys.js`、`js/sticky-notes.js`、`js/md-export.js`、`js/cloud-sync.js`、`js/fork-fonts.js`、`js/fork-papers.js`、`js/fork-shelves.js`、`css/folio-fork.css`。
 
-合并上游时请留意：`index.html`、`js/reader-common.js`、`js/reader-fit.js`、`js/shelfdeco.js`、`js/titles.js`、`js/stamping.js`、`js/paper.js`、`js/textures.js`、`css/app.css`。`sw.js` 不要手工改，合并后运行 `node tools/ensure-fork-sw.mjs`。
+合并上游时请留意：`index.html`、`js/reader-common.js`、`js/reader-fit.js`、`js/titles.js`、`js/stamping.js`、`js/paper.js`、`js/textures.js`、`js/marks.js`、`js/table.js`、`js/main.js`、`css/app.css`。`sw.js` 不要手工改，合并后运行 `node tools/ensure-fork-sw.mjs`。
 
 ## 开启 GitHub Pages
 

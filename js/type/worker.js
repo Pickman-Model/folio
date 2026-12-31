@@ -135,7 +135,7 @@ async function set({ key, file, choice, only = 0, cover = false, plain = false }
     sheet: look.sheet || (look.paper ? { type: look.paper } : null),
     ...(map && { map }),
     ...(only ? {} : { about: about(story) }),
-    ...(cover && story.cover && story.cover.bytes ? { cover: { type: story.cover.type, bytes: story.cover.bytes.slice() } } : {}),
+    ...(cover && story.cover && story.cover.bytes ? { cover: { type: story.cover.type, bytes: story.cover.bytes.slice(), plain: !!story.cover.plain } } : {}),
   };
 }
 

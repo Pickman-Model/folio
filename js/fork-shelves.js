@@ -47,7 +47,7 @@ function applyLook(app, id) {
   } else if (app.theme) {
     app.setTheme(app.reader.isOpen ? app.reader.entry && app.reader.entry.look : app.shelf.entries[app.shelf.selected] && app.shelf.entries[app.shelf.selected].look);
   }
-  if (look && look.plank) app.setArrangement({ plank: look.plank });
+  if (look && look.plank) app.setArrangement({ table: look.plank });
 }
 
 async function showShelf(app, id) {
