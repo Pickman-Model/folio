@@ -339,26 +339,122 @@ body.note-placing #stage {
   cursor: copy;
 }
 
-#cloud-sync h4 {
-  margin: 12px 0 6px;
+#cloud-sync {
+  margin-top: 28px;
+}
+#cloud-sync h3 {
+  margin-bottom: 8px;
+}
+#cloud-sync > .quiet {
+  margin: 0 0 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.cloud-providers {
+  margin: 0 0 12px;
+}
+.cloud-card {
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.cloud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+#cloud-sync h4,
+.cloud-head h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cloud-badge {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--fill2);
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cloud-badge[data-state='on'] {
+  background: color-mix(in srgb, #34a853 22%, transparent);
+  color: #1e7a38;
+}
+body[data-theme='dark'] .cloud-badge[data-state='on'],
+body[data-theme='color'] .cloud-badge[data-state='on'],
+body[data-night] .cloud-badge[data-state='on'] {
+  color: #b7e4c2;
+}
+.cloud-badge[data-state='warn'] {
+  background: color-mix(in srgb, var(--flag, #d3252e) 16%, transparent);
+  color: var(--flag, #d3252e);
+}
+.cloud-card > .quiet,
+.gd-advanced .quiet {
+  margin: 0 0 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.cloud-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cloud-actions .btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  height: auto;
+  padding: 8px 10px;
   font-size: 13px;
+  line-height: 1.25;
+  white-space: normal;
+}
+.cloud-actions .cloud-span,
+.cloud-actions .btn.main {
+  grid-column: 1 / -1;
+}
+.cloud-status {
+  margin: 10px 0 0;
+  line-height: 1.45;
 }
 
 .fork-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 8px 0;
+  gap: 6px;
+  margin: 10px 0;
   font-size: 13px;
 }
-
+.fork-field > span {
+  color: var(--text2);
+  font-weight: 500;
+}
 .fork-field input {
   font: inherit;
-  padding: 8px 10px;
-  border: 1px solid rgb(0 0 0 / 0.12);
-  border-radius: 8px;
-  background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+  border-radius: 12px;
+  background: var(--raised, #fff);
   color: inherit;
+  outline: none;
+}
+.fork-field input:focus {
+  border-color: color-mix(in srgb, var(--fg) 42%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+.cloud-card .line {
+  min-height: 40px;
+  margin-top: 4px;
 }
 
 #rb-note {
@@ -457,9 +553,6 @@ body.note-placing #stage {
 .panel-body {
   padding-bottom: 40px;
 }
-#v4-about {
-  padding-bottom: 10px;
-}
 
 #fork-titlebar-probe {
   position: fixed;
@@ -545,9 +638,69 @@ html.folio-mac .v4-scroll-head {
   padding-left: max(12px, 78px);
   padding-top: 10px;
 }
-.gd-advanced { margin-top: 10px; }
-.gd-advanced summary { cursor: pointer; font-weight: 600; }
-.gd-advanced[open] summary { margin-bottom: 8px; }
+.gd-advanced {
+  margin-top: 12px;
+  padding-top: 4px;
+}
+.gd-advanced summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text2);
+  list-style: none;
+}
+.gd-advanced summary::-webkit-details-marker { display: none; }
+.gd-advanced summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 1em;
+  color: var(--text2);
+}
+.gd-advanced[open] summary { margin-bottom: 8px; color: var(--fg); }
+.gd-advanced[open] summary::before { content: '▾'; }
+
+#st-local-data {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+#st-local-data .meter {
+  margin: 8px 0 4px;
+}
+.local-backup-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 8px;
+}
+.local-backup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.local-backup-actions .btn {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+#v4-about {
+  margin-top: 22px;
+  padding: 14px 14px 16px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+#v4-about h3 {
+  margin-bottom: 8px;
+}
+#v4-about .v4-muted {
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+#v4-about .v4-muted:last-child {
+  margin-bottom: 0;
+}
 
 /* Folio V4: retain the real book and add compact functional views. */
 .v4-dialog { border:1px solid color-mix(in srgb,var(--ink,#262521) 16%, transparent); border-radius:18px; background:var(--panel,#f7f4ee);color:var(--ink,#282624);box-shadow:0 18px 66px #0003;padding:20px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); }

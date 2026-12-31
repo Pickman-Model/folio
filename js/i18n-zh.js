@@ -500,6 +500,13 @@ const ZH = {
     '连接 Google Drive 后，网页版与桌面版共用云端硬盘中的 Folio/folio-backup.zip。',
   'Optional override. For website and desktop to share Drive backups, create the Web and Desktop OAuth clients in the same Google Cloud project.':
     '可选覆盖。网页版与桌面版要共用云备份时，请在同一个 Google Cloud 项目中分别创建 Web 与 Desktop OAuth 客户端。',
+  'Not connected': '未连接',
+  Connected: '已连接',
+  'Local backup': '本地备份',
+  'Save backup file': '导出备份文件',
+  'Restore backup file': '从备份文件恢复',
+  'Connect Google Drive to keep one Folio backup in the cloud. Custom OAuth credentials stay in Advanced settings.':
+    '连接 Google Drive，在云端保存一份 Folio 备份。自定义 OAuth 凭据放在高级设置中。',
 };
 
 const PATTERNS = [

@@ -126,7 +126,12 @@ export function bootV4Library(){
     const heading=el('h3','',desk?tr('Folio 桌面版','Folio desktop'):tr('Folio 网页版','Folio web'));
     const section=el('section');section.id='v4-about';
     section.append(heading,el('p','v4-muted',desk?tr('书籍与笔记保存在本机，可通过上方 WebDAV 或 Google Drive 与网页版同步。','Books and notes stay on this computer. Use WebDAV or Google Drive above to sync with the web app.'):tr('书籍与笔记保存在当前浏览器本地，可通过上方 WebDAV 或 Google Drive 与桌面端同步。','Books and notes stay in this browser. Use WebDAV or Google Drive above to sync with the desktop app.')));
-    const storage=el('p','v4-muted',tr('正在读取存储状态…','Checking storage…'));section.append(storage);pane.append(section);
+    const storage=el('p','v4-muted',tr('正在读取存储状态…','Checking storage…'));section.append(storage);
+    const cloud=pane.querySelector('#cloud-sync');
+    const local=pane.querySelector('#st-local-data')||pane.querySelector('#st-storage')?.closest('section');
+    const deskRow=pane.querySelector('#st-desktop')?.closest('section');
+    const anchor=deskRow||local||cloud;
+    if(anchor)anchor.after(section);else pane.append(section);
     if(desk&&typeof desk.getVersion==='function'){
       Promise.resolve(desk.getVersion()).then((version)=>{
         const v=String(version||'').trim();
