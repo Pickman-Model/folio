@@ -234,6 +234,11 @@ class LexiconReader extends Reader {
   liftPose(out) {
     return this.shelfPose(out);
   }
+  /** As close as it goes: four times what it opens at, as your book does. (It opens at a column, and that alone may be four times its page.) */
+  get closest() {
+    const { opens } = this.lexicon;
+    return opens ? Math.max(super.closest, 4 * opens) : 100;
+  }
   /** It comes gliding and slows down, and its cover goes over meanwhile. (The way it goes is a book's off the shelf: Reader.update.) */
   update(dt, time) {
     if (this.phase === 'opening') {
@@ -426,6 +431,7 @@ export class Lexicon {
     this.search = null; // what is looked for in all of it (dict/search.js), lying there alone
     this.searcher = null;
     this.own = null; // the mark over the word that was looked up: { n, boxes }
+    this.opens = 0; // the zoom it opens at
   }
 
   /** May a word be looked up at all? */
@@ -865,6 +871,7 @@ export class Lexicon {
   bringAlone() {
     const { app, desk } = this;
     app.clearPeek();
+    this.app.bookcase.drop1();
     this.on = this.alone = true;
     this.entry = this.at.entry;
     this.from = 'below';
@@ -994,7 +1001,10 @@ export class Lexicon {
     // (a word at the foot of its page stands lower: there is nothing to see below)
     const tall = part.h / per / head.H;
     const v = Math.max(0.5 * tall - 0.02, Math.min(line + (0.5 - DOWN) * tall, 1.02 - 0.5 * tall));
+    const { opens } = this;
+    this.opens = 0; // (as large as it has to be)
     r.toSpot({ side, u, v, cm: (per * mm) / r.d.Wp }, true);
+    this.opens = (this.near && opens) || r.zoomTarget;
     this.spotAt = { side, a, b: a + col };
     this.keepLying();
     this.centre();

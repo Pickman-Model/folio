@@ -2,6 +2,7 @@
 // real thing and as this very book's covers and spines.
 import { ICON, nameIt } from './icons.js';
 import { sectionsOf } from './arrange.js';
+import { bare, folders, partsOf, way, within } from './places.js';
 import { fromOf, pageOf, readTo } from './leaves.js';
 import { BINDINGS, bindingKind, defaultBinding, setDefaultBinding } from './binding.js';
 import { GSM_RANGE, PAPER_ORDER, PAPER_TYPES, fullSettings } from './paper.js';
@@ -97,7 +98,8 @@ export class PanelUI {
       'index',
       books(metas.length),
       `<div class="confirm" id="bulk-confirm" style="margin:4px 0 12px" hidden><button type="button" class="btn red" data-act="yes" aria-label="Delete them">${ICON.trash}<b class="count"></b>${ICON.check}</button><button type="button" class="btn" data-act="no" aria-label="Keep them">${ICON.close}</button></div>
-       <ul class="rows books">${metas
+       <ul class="rows books" id="found-folders" hidden></ul>
+       <ul class="rows books" id="all-books">${metas
          .map((m) => {
            const s = spineSize(app, m);
            const p = read(m);
@@ -110,7 +112,7 @@ export class PanelUI {
        <button type="button" class="ib" data-act="all" aria-label="Tick all" title="Tick all" hidden>${ICON.all}</button>
        <button type="button" class="ib" data-act="select" aria-label="Tick several" title="Tick several" aria-pressed="false">${ICON.select}</button>`,
     );
-    const list = body.querySelector('.rows');
+    const list = body.querySelector('#all-books');
     const here = list.querySelector('.here');
     if (here) here.scrollIntoView({ block: 'center' });
     store.goneBooks().then((gone) => {
@@ -123,15 +125,45 @@ export class PanelUI {
     const find = $('f-books');
     if (find) {
       clearing(find);
+      const shelfOf = new Map(app.shelves.map((s) => [s.id, s.name]));
+      const its = new Map(
+        metas.map((m) => {
+          const at = shelfOf.has(m.shelf) ? [shelfOf.get(m.shelf), ...partsOf(m.section).map(bare)] : [];
+          return [m.id, { own: fold(`${m.title} ${m.author || ''}`).f, place: fold(at.join(' ')).f, said: way(at) }];
+        }),
+      );
+      const all = app.shelves.flatMap((s) => [
+        { s, path: [], name: s.name, above: '', count: metas.filter((m) => m.shelf === s.id).length },
+        ...folders(metas, s.id).map((x) => ({ s, path: x.path, name: bare(x.name), above: way([s.name, ...x.path.slice(0, -1).map(bare)]), count: x.count })),
+      ]).map((x) => ({ ...x, f: fold(x.name).f }));
+      body.querySelector('#found-folders').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-folder]');
+        if (!b) return;
+        const { s, path } = all[+b.dataset.folder];
+        this.closePanel();
+        if (app.reader.isOpen) return void app.openBookById(metas.find((m) => m.shelf === s.id && within(partsOf(m.section), path)).id);
+        app.goToFolder(s.id, path);
+      });
       find.addEventListener('input', () => {
         const words = fold(find.value).f.split(' ').filter(Boolean);
-        const its = new Map(metas.map((m) => [m.id, fold(`${m.title} ${m.author || ''}`).f]));
         let n = 0;
         for (const b of list.querySelectorAll('[data-id]')) {
-          const hit = words.every((w) => its.get(b.dataset.id).includes(w));
+          const { own, place, said } = its.get(b.dataset.id);
+          const hit = words.every((w) => own.includes(w) || place.includes(w));
           b.parentElement.hidden = !hit;
           n += hit;
+          // (found by where it stands: that is said)
+          const tell = hit && words.length > 0 && !words.every((w) => own.includes(w));
+          let p = b.querySelector('.place');
+          if (tell && !p) b.querySelector('.w').append(Object.assign(document.createElement('small'), { className: 'place', textContent: said }));
+          else if (!tell && p) p.remove();
+          for (const x of b.querySelectorAll('small:not(.place)')) x.hidden = tell;
         }
+        // … and the folders that are called so: a tap goes there
+        const found = words.length ? all.filter((x) => words.every((w) => x.f.includes(w))).slice(0, 6) : [];
+        const box = body.querySelector('#found-folders');
+        box.hidden = !found.length;
+        box.innerHTML = found.map((x) => `<li><button type="button" data-folder="${all.indexOf(x)}"><span class="sp" aria-hidden="true">${ICON.shelf}</span><span class="w"><b>${esc(x.name)}</b>${x.above ? `<small>${esc(x.above)}</small>` : ''}</span><span class="n">${x.count}</span></button></li>`).join('');
         this.panel.querySelector('.find .n').textContent = words.length ? n : '';
       });
       typing(find, () => {
@@ -249,26 +281,34 @@ export class PanelUI {
       typing(f, make);
       return;
     }
-    const secs = sectionsOf(app.metas, s.id);
+    const tree = folders(app.metas, s.id);
     const nameOf = (id) => (app.shelves.find((x) => x.id === id) || {}).name || '';
     const body = this.openPanel(
       'shelf',
       s.name,
       `<section><div class="card"><input id="f-shelf-name" value="${esc(s.name)}" aria-label="The shelf's name" autocomplete="off" enterkeyhint="done"></div></section>
-       ${secs.length ? `<section><h3>Sections</h3><div class="card">${secs.map((x) => `<input data-sec="${esc(x)}" value="${esc(x)}" placeholder="No section" aria-label="A section's name" autocomplete="off" enterkeyhint="done">`).join('')}</div></section>` : ''}
+       ${tree.length ? `<section><h3>Folders</h3><div class="card tree">${tree.map((x, k) => `<div class="branch" style="--d:${x.depth}"><input data-k="${k}" value="${esc(x.name)}" placeholder="–" aria-label="${esc(x.path.join(', '))}: its name" autocomplete="off" enterkeyhint="done"><button type="button" class="n" data-go="${k}" aria-label="Go to ${esc(x.name)}">${x.count}${ICON.right}</button></div>`).join('')}</div></section>` : ''}
        <section><ul class="rows checks">${[...app.metas]
          .sort(byTitle)
          .map((m) => `<li><label><input type="checkbox" data-id="${esc(m.id)}"${m.shelf === s.id ? ' checked' : ''}><span class="tick" aria-hidden="true">${ICON.check}</span><span class="w">${esc(m.title)}</span>${m.shelf && m.shelf !== s.id ? `<span class="n">${esc(nameOf(m.shelf))}</span>` : ''}</label></li>`)
          .join('')}</ul></section>
        <section>${binRow('shelf', 'Remove the shelf; its books stay', 'Remove the shelf')}</section>`,
     );
-    body.querySelectorAll('[data-sec]').forEach((f) => {
+    body.querySelectorAll('[data-k]').forEach((f) => {
       typing(f);
       f.addEventListener('change', async () => {
-        await app.renameSection(s.id, f.dataset.sec, f.value);
-        f.dataset.sec = f.value.trim();
+        const at = body.scrollTop;
+        await app.renameFolder(s.id, tree[+f.dataset.k].path, f.value);
+        this.openShelfPanel(row);
+        this.panelBody.scrollTop = at;
       });
     });
+    body.querySelectorAll('[data-go]').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.closePanel();
+        app.goToFolder(s.id, tree[+b.dataset.go].path);
+      }),
+    );
     const name = body.querySelector('#f-shelf-name');
     typing(name);
     name.addEventListener('change', () => {
@@ -499,7 +539,7 @@ export class PanelUI {
       if (fresh) return q('#f-new-shelf').focus();
       await app.setBookShelf(meta, sel.value || null);
       sec.hidden = !meta.shelf;
-      sec.value = '';
+      sec.value = meta.section || '';
       q('#f-sections').innerHTML = sectionsOf(app.metas, meta.shelf).map((x) => `<option value="${esc(x)}">`).join('');
     });
     typing(q('#f-new-shelf'), async () => {
@@ -509,7 +549,10 @@ export class PanelUI {
       this.openDetails(meta);
     });
     typing(sec);
-    sec.addEventListener('change', () => app.setBookSection(meta, sec.value));
+    sec.addEventListener('change', async () => {
+      await app.setBookSection(meta, sec.value);
+      sec.value = meta.section || ''; // (what is kept is what is seen)
+    });
     if (meta.text) q('[data-act="type"]').addEventListener('click', () => this.openType(meta));
     q('[data-act="export"]').addEventListener('click', () => app.exportBook(meta));
     const rtl = q('#d-rtl');

@@ -184,6 +184,7 @@ body[data-mode='reading'] .cap,
 .ib[aria-expanded='true'],
 #settings-btn[aria-pressed='true'],
 #dict-btn[aria-pressed='true'],
+#case-btn[aria-pressed='true'],
 #details-btn[aria-pressed='true'],
 #now-btn[aria-pressed='true'],
 #rb-mag[aria-pressed='true'],
@@ -835,6 +836,38 @@ input[type='range']::-moz-range-thumb {
   display: none;
 }
 /* … and in the catalogue: one that is here can be thrown away */
+/* the folders of a shelf */
+.card.tree .branch {
+  display: flex;
+  align-items: center;
+  padding-left: calc(var(--d) * 16px);
+}
+.card.tree input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  text-overflow: ellipsis;
+}
+.card.tree .n {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 0 8px 0 10px;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+}
+.card.tree .n svg {
+  width: 16px;
+  height: 16px;
+}
+#found-folders {
+  margin-bottom: 14px;
+}
+.rows .place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 /* yours, and those there are */
 .cat li.has + li:not(.has) {
   margin-top: 22px;
@@ -1986,10 +2019,11 @@ summary svg {
   outline: none;
 }
 #toast span {
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 #toast i {
@@ -2067,6 +2101,13 @@ body[data-mode='reading'] #empty {
 
 /* ------------------------------------------------------------------ narrow, and still */
 @media (max-width: 640px) {
+  /* (no room between the buttons: under them) */
+  body[data-mode='shelf'] #bar-name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    max-width: 92vw;
+  }
   #tray {
     left: 8px;
     right: 8px;
@@ -2105,6 +2146,10 @@ body[data-mode='reading'] #empty {
   }
   .ib {
     min-width: 42px;
+  }
+  /* (nine of them on the shelf) */
+  body[data-mode='shelf'] #bar .ib {
+    min-width: min(42px, calc((100vw - 40px) / 9.2));
   }
   .cols {
     flex-direction: column;

@@ -57,8 +57,11 @@ export class UI {
     on('bar-name', () => {
       if (this.app.reader.isOpen) this.openBook();
       else if (this.app.lexicon.alone) this.openDictionaries();
-      else this.openShelfPanel(this.app.shelf.rows[this.app.shelf.r]);
+      // (from the table a step back, and from a bookcase up into the folder it lies in)
+      else if (this.app.bookcase.open) this.app.bookcase.into(null);
+      else this.app.bookcase.stepBack();
     });
+    on('case-btn', () => this.app.bookcase.toggle());
     on('flag-tip', () => this.flagTipGo && this.flagTipGo());
 
     // to a page: slide, or type its number
@@ -189,18 +192,31 @@ export class UI {
   }
 
   // ------------------------------------------------------------------ the bar
-  /** In a bookcase, the name of the shelf you are at stands in the bar. */
-  setShelfName(name) {
-    this.shelfName = name || '';
+  /** In a bookcase, the name of the shelf you are at stands in the bar, and the folders on it down to the book in front: [shelf, folder …]. */
+  setShelfName(names) {
+    this.shelfName = names || [];
     this.syncName();
+  }
+
+  /** You stand before the bookcase, or at the table. */
+  setCase(on) {
+    $('case-btn').setAttribute('aria-pressed', String(on));
   }
 
   syncName() {
     const { lexicon } = this.app;
     const m = this.reading && !this.consulting && this.app.reader.meta;
     const name = m ? m.title : this.consulting ? lexicon.at?.dict.label : this.reading ? '' : this.shelfName;
-    $('bar-name').textContent = name || '';
-    $('bar-name').hidden = !name;
+    const el = $('bar-name');
+    // (too long: what lies between goes first, then where it begins; the folder itself is always said)
+    const path = Array.isArray(name) ? name.filter(Boolean) : name ? [name] : [];
+    const ways = path.length > 2 ? [path, [path[0], '…', ...path.slice(-2)], [path[0], '…', path[path.length - 1]], ['…', path[path.length - 1]]] : [path];
+    el.hidden = !path.length;
+    for (const w of ways) {
+      el.textContent = w.join(' › ');
+      if (el.scrollWidth <= el.clientWidth + 1) break;
+    }
+    el.setAttribute('aria-label', path.join(', '));
     this.syncFinder();
     $('type-btn').hidden = !(m && m.text);
     nameIt($('now-btn'), this.reading ? 'Contents and notes' : 'All books');
