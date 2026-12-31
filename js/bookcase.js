@@ -183,7 +183,8 @@ export class Bookcase {
     this.titles = sibs.map((n) => ({ id: `~${n.key}`, title: this.nameOf(n) }));
   }
   nameOf(n) {
-    return n.up ? bare(n.name) || 'Shelf' : 'Library';
+    const raw = n.up ? bare(n.name) || 'Shelf' : 'Library';
+    return (typeof window !== 'undefined' && window.folioT ? window.folioT(raw) : raw) || raw;
   }
 
   /** One of them: its frame, and what goes on which board. */
