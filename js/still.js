@@ -97,6 +97,8 @@ export class Still {
     renderer.setRenderTarget(null);
     Promise.all(jobs).then(
       () => {
+        // (the graphics chip was taken away meanwhile: there is nobody to ask, and restore() begins anew)
+        if (renderer.getContext().isContextLost()) return;
         // (asked for the first time a program tells how it went, and that waits for all that was asked of the chip before)
         for (const m of [...bake, ...lay]) renderer.properties.get(m).currentProgram?.getUniforms();
         if (this.asked === fitted) this.ready = fitted;
