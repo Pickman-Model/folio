@@ -21,6 +21,8 @@ export async function makeBackup(metas, step = () => {}) {
   for (const m of metas) {
     const kept = await store.getMade(m.id);
     const pdf = kept && kept.blob;
+    // (one that hasn't come yet: where it is to come from is all there is of it)
+    if (!pdf && m.wrap) books.push({ ...m });
     if (!pdf) continue;
     const base = [m.author, m.title].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 110) || m.id;
     let name = base;
@@ -78,16 +80,16 @@ export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
   const res = { added: [], joined: 0, lost: [], settings: false, marked: [] };
   const shelves = loadShelves();
   const shelfOf = new Map(); // the backup's shelf → the one here
-  const shelfFor = (id, name) => {
+  const shelfFor = (id, name, all = {}) => {
     if (!id) return null;
     if (!shelfOf.has(id)) {
       let s = shelves.find((x) => x.id === id) || shelves.find((x) => name && x.name === name);
-      if (!s) shelves.push((s = { id, name: name || 'Shelf' }));
+      if (!s) shelves.push((s = { ...all, id, name: name || 'Shelf' })); // (with the names it had, and its empty folders)
       shelfOf.set(id, s);
     }
     return shelfOf.get(id);
   };
-  if (fresh) for (const s of lib.shelves || []) if (s && s.id) shelfFor(s.id, s.name);
+  if (fresh) for (const s of lib.shelves || []) if (s && s.id) shelfFor(s.id, s.name, s);
   const here = new Map(metas.filter((m) => m.fingerprint).map((m) => [m.fingerprint, m]));
   const ids = new Set(metas.map((m) => m.id));
   let i = 0;
@@ -101,14 +103,20 @@ export async function restoreBackup({ parts, lib }, metas, step = () => {}) {
       continue;
     }
     const pdf = parts.get(file);
-    if (!pdf) {
+    if (!pdf && !was.wrap) {
       res.lost.push(was.title);
       continue;
     }
+    if (was.wrap && metas.some((m) => m.source === was.source)) continue;
     const s = shelfFor(was.shelf, was.shelfName);
     const meta = { ...was, shelf: s ? s.id : null, shelfName: s ? s.name : null };
     if (ids.has(meta.id)) meta.id = `b${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     ids.add(meta.id);
+    if (was.wrap) {
+      await store.putBook(meta);
+      res.added.push(meta);
+      continue;
+    }
     const cover = parts.get(`covers/${was.id}.jpg`);
     // (copies: slices of the chosen file would be gone with it)
     await store.addBook(meta, new Blob([await pdf.arrayBuffer()], { type: 'application/pdf' }), cover && new Blob([await cover.arrayBuffer()], { type: 'image/jpeg' }), await madeOf(made, parts));

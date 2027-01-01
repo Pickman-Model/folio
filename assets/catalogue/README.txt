@@ -7,4 +7,6 @@ Titles, authors and addresses only, made by tools/catalogue/build.py from what t
   greeklibrary.txt  The Greek Library
   eulogikon.txt     Eulogikon (github.com/eulogikon)
   idealism.txt      Edition Deutscher Idealismus, by Giuliano Infantino (idealismedition.com; the texts are in the public domain, the data CC BY 4.0)
+How these libraries order their books themselves stands in assets/about/folders.txt, made by tools/catalogue/folders.py (Eulogikon's manifest; the series and collections in
+Standard Ebooks' files, CC0; the sizes of the others' files).
 The texts themselves are fetched from there when a reader asks for one, and stand under the terms their files name.
