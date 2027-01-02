@@ -659,6 +659,7 @@ const PATTERNS = [
   [/^(.+) on the way$/, (_, works) => `${translate(works)}正在获取`],
   [/^([\d,]+) here already$/, (_, n) => `${n} 本已在书架上`],
   [/^([\d,]+) of (.+)$/, (_, n, rest) => `${translate(rest)}中的 ${n}`],
+  [/^([\d.]+ [KMGT]?B) of ([\d.]+ [KMGT]?B)$/, (_, a, b) => `${a} / ${b}`],
   [/^([\d,]+) on the way$/, (_, n) => `${n} 本正在获取`],
   [/^Not to be had: (.+)$/, (_, t) => `无法获取：${t}`],
   [/^(.+) did not come$/, (_, t) => `${t} 未能获取`],

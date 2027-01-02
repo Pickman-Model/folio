@@ -490,6 +490,7 @@ body[data-night] .cloud-badge[data-state='on'] {
   font-size: 13px;
   font-weight: 600;
   border-radius: 20px;
+  white-space: nowrap;
 }
 #fork-tip {
   position: fixed;
@@ -729,5 +730,19 @@ html.folio-mac .v4-scroll-head {
 
 body[data-mode='reading'] .v4-nav{font-size:12px;min-width:46px;padding:0 10px}
 @media(max-width:600px){body[data-mode='reading'] #v4-library{display:none}.v4-scroll-title{min-width:100px}}
+/* Eleven shelf controls, including the fork's library and notes tabs, must stay on screen. */
+@media (max-width: 640px) {
+  body[data-mode='shelf'] #bar {
+    padding-left: calc(var(--l) + 6px);
+    padding-right: calc(var(--r) + 6px);
+  }
+  body[data-mode='shelf'] #bar .ib,
+  body[data-mode='shelf'] #bar .v4-nav {
+    min-width: min(32px, calc((100vw - 16px) / 11.4));
+    width: min(32px, calc((100vw - 16px) / 11.4));
+    padding: 0;
+    font-size: 11px;
+  }
+}
 
 .v4-scroll-reader.v4-immersive>.v4-controls{display:none}.v4-scroll-pages{align-items:safe center}
