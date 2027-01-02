@@ -1,0 +1,17403 @@
+# eulogikon
+History	20
+Drama	8
+Fiction	507
+Science	155
+History	22
+History	35
+History	5
+History	2
+Poetry	7
+Poetry	2
+Comedy	2
+Comedy	123
+Poetry	27
+Drama	12
+Drama	70
+Drama	171
+Epic	2
+Oratory	168
+Oratory	26
+Oratory	1240
+Science	124
+Oratory	479
+Theology	5
+Theology	38
+Theology	2
+Grammar	187
+History	3
+Grammar	77
+Oratory	220
+Philosophy	36
+Science	177
+Philosophy	182
+Poetry	1
+Oratory	235
+Oratory	171
+Philosophy	10
+Philosophy	45
+Oratory	54
+Oratory	159
+Poetry	2
+Poetry	2
+Drama	126
+Drama	1
+Drama	80
+Drama	477
+Drama	111
+Drama	83
+Drama	80
+Drama	88
+Drama	81
+Drama	78
+Drama	1
+Fiction	5
+Fiction	1
+Fiction	2
+Fiction	560
+Fiction	5
+Fiction	117
+Fiction	35
+Fiction	15
+Fiction	6
+Fiction	60
+Fiction	4
+Fiction	2
+Fiction	6
+Fiction	4
+Fiction	2
+Fiction	40
+Fiction	12
+Epic	1
+History	3
+Medicine	409
+Medicine	359
+Medicine	337
+Medicine	180
+Medicine	435
+Medicine	397
+Medicine	422
+Medicine	470
+Medicine	503
+Medicine	234
+Medicine	313
+Medicine	62
+Medicine	321
+Medicine	490
+Philosophy	143
+Philosophy	31
+History	182
+History	17
+History	6
+History	3
+Poetry	1
+Geography	151
+Geography	7
+Geography	77
+History	4
+Geography	8
+Geography	25
+History	8
+History	1
+Science	11
+Drama	5
+History	5
+History	1
+History	2
+Poetry	3
+Poetry	3
+History	4
+History	2
+History	7
+Philosophy	18
+Philosophy	155
+Comedy	3
+Comedy	3
+Poetry	90
+Poetry	9
+Comedy	1
+Oratory	49
+History	12
+Oratory	239
+Philosophy	3
+Philosophy	16
+Epic	2
+Philosophy	574
+Medicine	3
+Poetry	2
+Philosophy	199
+Oratory	4
+Philosophy	2
+Philosophy	16
+Grammar	147
+Philosophy	2
+Poetry	8
+History	6
+Medicine	23
+Philosophy	3703
+Philosophy	951
+Philosophy	1825
+Philosophy	2108
+Philosophy	190
+Philosophy	95
+Medicine	245
+Philosophy	116
+Medicine	72
+Philosophy	16
+Philosophy	341
+Philosophy	394
+Philosophy	282
+Philosophy	173
+Philosophy	475
+Medicine	1152
+Theology	87
+Oratory	84
+Oratory	16
+Theology	21
+Grammar	32
+Grammar	72
+Grammar	62
+History	2
+Comedy	2
+History	3
+Comedy	103
+Comedy	98
+Comedy	4
+Comedy	5
+History	3
+Philosophy	1143
+Philosophy	322
+Philosophy	169
+Grammar	23
+Philosophy	232
+Philosophy	389
+Grammar	208
+History	2
+Poetry	3
+Other	18
+Poetry	7
+Poetry	23
+Poetry	3
+Poetry	2
+Poetry	55
+Poetry	3
+Mathematics	31
+Philosophy	23
+Philosophy	118
+History	7
+Philosophy	2
+Philosophy	20
+Comedy	10
+Comedy	10
+Philosophy	2
+Philosophy	35
+Philosophy	4
+History	57
+History	232
+History	17
+Philosophy	18
+Comedy	7
+Comedy	7
+Oratory	37
+Oratory	2
+Oratory	24
+Oratory	36
+Oratory	124
+History	2
+History	8
+History	2
+Poetry	16
+History	3
+History	12
+Geography	3
+History	5
+Philosophy	13
+Philosophy	29
+Poetry	6
+Oratory	4
+Other	17
+Philosophy	12
+Poetry	106
+Science	44
+Science	71
+Poetry	4
+Biography	392
+Theology	34
+Science	188
+Comedy	3
+Comedy	76
+Comedy	16
+Comedy	1
+Comedy	2
+Comedy	4
+Comedy	5
+Comedy	20
+Comedy	18
+Comedy	27
+Comedy	3
+Poetry	10
+Science	437
+History	142
+Poetry	3
+Epic	1
+Epic	1
+Epic	3
+Epic	3
+Epic	2
+Epic	7
+Epic	8
+Epic	4
+Epic	1
+Epic	3
+Epic	4
+Epic	4
+Epic	7
+Epic	5
+Epic	3
+Epic	7
+Epic	2
+Epic	2
+Epic	3
+Epic	8
+Epic	3
+Epic	1
+Philosophy	45
+Philosophy	12
+Fiction	4
+Fiction	2
+Fiction	2
+Fiction	3
+Fiction	3
+Fiction	6
+Fiction	1
+Fiction	2
+Fiction	3
+Fiction	2
+Fiction	3
+Fiction	4
+Fiction	3
+Fiction	2
+Fiction	1
+Fiction	6
+Fiction	2
+Fiction	2
+Fiction	2
+Fiction	3
+Fiction	3
+Fiction	2
+Fiction	16
+Fiction	2
+Fiction	2
+History	16
+Poetry	295
+Geography	9
+Geography	3
+Grammar	2
+Grammar	3
+Grammar	2
+Grammar	5
+Grammar	13
+Grammar	5
+Grammar	3
+Grammar	3
+Grammar	5
+Grammar	2
+Grammar	3
+Grammar	5
+Grammar	3
+Grammar	2
+Grammar	5
+Grammar	3
+Grammar	3
+Grammar	2
+Grammar	2
+Grammar	7
+Grammar	2
+Grammar	36
+Poetry	13
+History	15
+History	5
+History	66
+History	74
+History	11
+Epic	7
+Poetry	13
+Poetry	18
+Poetry	38
+Poetry	9
+Medicine	25
+Medicine	1017
+Medicine	319
+Medicine	14
+Medicine	18
+Medicine	23
+Medicine	7
+Medicine	51
+Medicine	135
+Medicine	203
+Medicine	2
+History	8
+History	4
+History	2
+History	9
+History	2
+History	4
+History	2
+History	6
+History	1
+History	2
+History	2
+History	13
+History	6
+History	15
+History	1
+History	2
+History	9
+History	6
+History	5
+History	1
+History	5
+History	13
+History	5
+History	1
+History	1
+History	2
+History	25
+History	10
+History	12
+History	19
+History	2
+History	4
+History	11
+History	3
+History	3
+History	2
+History	4
+History	12
+History	8
+History	37
+History	46
+History	975
+Poetry	3
+Poetry	1
+Poetry	1
+Poetry	1
+Poetry	1
+Poetry	2
+Poetry	1
+Poetry	1
+Poetry	2
+Poetry	5
+Poetry	47
+Poetry	2
+Poetry	1
+Poetry	1
+Poetry	1
+Poetry	1
+Poetry	2
+Poetry	2
+Poetry	3
+Poetry	2
+Poetry	2
+Poetry	52
+Poetry	3
+Poetry	3
+Poetry	3
+Poetry	3
+Poetry	55
+Poetry	28
+Poetry	3
+Poetry	6
+Poetry	2
+Poetry	2
+Poetry	1
+Poetry	6
+Poetry	5
+Poetry	3
+Philosophy	22
+Philosophy	111
+Lexicography	8
+Lexicography	14
+Medicine	3
+Medicine	154
+Drama	2
+Poetry	39
+Poetry	29
+Poetry	8
+Science	774
+Science	36
+Science	5
+Science	3
+Biography	128
+Medicine	3
+Medicine	32
+Medicine	129
+Medicine	9
+Medicine	18
+Medicine	3
+Medicine	16
+Medicine	75
+Medicine	49
+Medicine	10
+Medicine	4
+Medicine	2
+Medicine	6
+Medicine	3
+Medicine	54
+Medicine	7
+Medicine	5
+Medicine	24
+Medicine	38
+Medicine	5
+Medicine	6
+Medicine	17
+Medicine	8
+Medicine	16
+Science	53
+Fiction	3
+Fiction	17
+Fiction	16
+Epic	1
+Scholia	58
+Poetry	3
+Poetry	1
+Poetry	2
+Poetry	2
+Poetry	1
+History	2
+History	2
+History	19
+History	4
+History	4
+History	14
+History	2
+Poetry	27
+Poetry	5
+Poetry	2
+Poetry	2214
+Lexicography	43
+Oratory	21
+Oratory	5
+Oratory	63
+Oratory	7
+Oratory	49
+Oratory	25
+Oratory	6
+Oratory	8
+Oratory	9
+Oratory	5
+Oratory	6
+Oratory	18
+Oratory	4
+Oratory	32
+Oratory	61
+Oratory	127
+Oratory	36
+Oratory	52
+Oratory	151
+Oratory	29
+Oratory	8
+Oratory	135
+Oratory	109
+Philosophy	335
+Philosophy	14
+Philosophy	12
+Philosophy	82
+Philosophy	50
+Philosophy	169
+Philosophy	1
+Poetry	2
+Philosophy	8
+Epic	2
+Epic	2
+History	2
+Mathematics	12
+Mathematics	23
+Poetry	2024
+Comedy	2
+Comedy	2
+History	1
+Biography	81
+Biography	1
+Biography	2
+Biography	2
+History	1
+Poetry	1
+Poetry	13
+Poetry	2
+Poetry	7
+Philosophy	14
+History	17
+Philosophy	47
+Comedy	95
+Comedy	100
+Drama	1
+Oratory	5
+Oratory	14
+Oratory	22
+Oratory	33
+Oratory	22
+Oratory	43
+Oratory	77
+Oratory	8
+Oratory	56
+Oratory	16
+Oratory	33
+Oratory	28
+Oratory	25
+Philosophy	20
+Philosophy	75
+Philosophy	2
+Fiction	127
+Fiction	3
+Fiction	1
+Fiction	7
+Medicine	5
+Oratory	100
+Oratory	18
+Oratory	38
+Comedy	2
+Comedy	2
+Comedy	6
+Comedy	6
+Comedy	7
+Comedy	5
+Philosophy	10
+History	7
+History	6
+Comedy	2
+History	148
+Science	73
+Philosophy	1
+Drama	1
+Epic	592
+Medicine	151
+Mathematics	576
+Biography	30
+Epic	5
+History	7
+Grammar	514
+Biography	64
+Philosophy	8
+History	30
+Biography	20
+Scholia	750
+Comedy	1
+Comedy	2
+Philosophy	3
+Philosophy	54
+History	1446
+History	9
+History	30
+History	16
+History	48
+History	6
+History	18
+History	45
+History	14
+History	124
+History	207
+History	62
+History	5
+History	320
+History	311
+History	30
+History	176
+History	1
+History	5
+Comedy	3
+Comedy	2
+Science	5
+Science	2
+Science	3
+History	9
+Science	4
+Science	116
+Philosophy	2
+Grammar	409
+Philosophy	2
+Philosophy	2
+Philosophy	10
+Comedy	3
+Comedy	3
+Poetry	27
+History	1
+Philosophy	3
+History	2
+Philosophy	13
+History	5
+Poetry	34
+Poetry	35
+Medicine	65
+Medicine	23
+Poetry	1
+Poetry	4
+Poetry	47
+Mathematics	38
+Mathematics	9
+Mathematics	4
+Mathematics	11
+Mathematics	105
+Mathematics	33
+Mathematics	237
+Mathematics	85
+Mathematics	148
+Mathematics	91
+Mathematics	261
+Mathematics	57
+Mathematics	59
+Mathematics	5
+Poetry	1
+Poetry	3
+History	1
+Comedy	6
+Comedy	5
+Comedy	1
+Epic	1
+Philosophy	14
+Philosophy	37
+Philosophy	7
+History	3
+Medicine	116
+Medicine	205
+Medicine	192
+Medicine	97
+Grammar	6
+Philosophy	2
+Poetry	2
+Other	190
+Philosophy	4
+History	5
+Comedy	1
+Comedy	2
+Drama	2
+Science	67
+Epic	2
+Drama	2
+Oratory	14
+Oratory	26
+Oratory	49
+Oratory	49
+Oratory	51
+Oratory	19
+Oratory	27
+Oratory	25
+Oratory	9
+Oratory	124
+Oratory	13
+Oratory	40
+Oratory	103
+Oratory	39
+Oratory	5
+Oratory	34
+Oratory	16
+Oratory	18
+Oratory	25
+Oratory	30
+Oratory	39
+History	27
+Oratory	15
+Oratory	71
+Oratory	75
+Oratory	33
+Oratory	31
+Oratory	41
+Oratory	10
+Oratory	78
+Science	365
+Oratory	274
+Oratory	47
+Oratory	131
+Oratory	21
+Oratory	344
+Oratory	2
+Oratory	23
+Oratory	63
+Oratory	53
+Oratory	61
+Oratory	93
+Oratory	67
+Oratory	2
+Oratory	41
+Oratory	15
+Oratory	51
+Oratory	107
+Oratory	132
+Oratory	626
+Oratory	354
+Oratory	32
+Oratory	14
+Oratory	36
+Oratory	54
+Oratory	53
+Oratory	15
+Oratory	28
+Oratory	24
+History	2
+Philosophy	2
+Philosophy	28
+History	3
+Philosophy	101
+History	2
+History	10
+History	4
+History	2
+History	9
+History	3
+History	41
+History	16
+Philosophy	2
+Comedy	2
+Comedy	2
+Philosophy	42
+Philosophy	39
+History	2
+Grammar	1136
+Grammar	409
+Grammar	2
+Grammar	2
+Poetry	2
+Poetry	3
+Comedy	1
+Comedy	106
+Grammar	12
+Comedy	16
+Comedy	102
+Comedy	155
+History	4
+Comedy	141
+Grammar	5
+Comedy	61
+Grammar	457
+Comedy	2
+History	2
+Comedy	77
+Comedy	6
+Comedy	3
+Comedy	135
+Comedy	124
+Comedy	115
+Comedy	80
+Grammar	17
+Grammar	5
+Grammar	2
+Grammar	66
+Grammar	3
+Grammar	8
+Comedy	115
+Grammar	6
+Grammar	2
+Comedy	140
+Comedy	114
+Comedy	102
+Comedy	7
+Comedy	7
+Philosophy	107
+Philosophy	11
+Philosophy	833
+Philosophy	115
+Philosophy	931
+Philosophy	79
+Philosophy	295
+Philosophy	73
+Philosophy	206
+Philosophy	42
+Philosophy	267
+Philosophy	1068
+Philosophy	2
+Philosophy	90
+Philosophy	849
+Philosophy	379
+Philosophy	642
+Philosophy	59
+Philosophy	15
+Philosophy	29
+Philosophy	181
+Philosophy	33
+Philosophy	68
+Philosophy	113
+Philosophy	29
+Philosophy	435
+Philosophy	277
+Philosophy	118
+Philosophy	71
+Philosophy	88
+Philosophy	35
+Philosophy	161
+Philosophy	72
+Philosophy	569
+Philosophy	1
+Philosophy	328
+Philosophy	12
+Philosophy	21
+Philosophy	46
+Philosophy	230
+Philosophy	27
+Philosophy	16
+Philosophy	38
+Philosophy	77
+Philosophy	19
+Philosophy	52
+Philosophy	21
+Philosophy	594
+Philosophy	26
+Philosophy	71
+Philosophy	777
+Philosophy	6
+Philosophy	628
+Philosophy	502
+Philosophy	8
+Philosophy	501
+Other	198
+Philosophy	1133
+Philosophy	273
+Philosophy	574
+Other	61
+Philosophy	360
+Science	5
+Science	29
+Science	6
+Science	114
+Science	170
+Science	6
+Philosophy	246
+Philosophy	95
+History	3
+Philosophy	957
+Philosophy	112
+Philosophy	17
+Philosophy	2
+Philosophy	52
+Philosophy	41
+Philosophy	3
+Philosophy	3
+Philosophy	21
+Philosophy	6
+Philosophy	57
+Philosophy	73
+Philosophy	172
+Philosophy	3
+Philosophy	55
+Philosophy	164
+Philosophy	10
+Philosophy	7
+Grammar	294
+Science	779
+History	2
+History	7
+Grammar	8
+Grammar	10
+Poetry	22
+Grammar	1
+Fiction	25
+Philosophy	355
+Philosophy	2011
+Poetry	1
+Poetry	2
+Philosophy	809
+Poetry	1
+Science	85
+Science	61
+Drama	6
+Philosophy	2
+Theology	119
+History	5
+Oratory	3370
+Oratory	1601
+Poetry	1
+Poetry	2
+Science	46
+Oratory	4
+Theology	139
+Theology	109
+Biography	259
+Oratory	2
+History	24
+Comedy	1
+Comedy	46
+Comedy	33
+Comedy	10
+Comedy	41
+Comedy	5
+Comedy	5
+Philosophy	8
+Science	64
+Philosophy	69
+History	2
+Philosophy	31
+History	1
+Comedy	1
+Comedy	1
+Science	108
+Science	45
+Comedy	5
+Comedy	5
+Fiction	131
+Poetry	20
+Poetry	7
+Poetry	10
+Poetry	1
+Poetry	2
+Poetry	3
+Poetry	7
+Poetry	1
+Poetry	1
+Poetry	1
+Poetry	4
+Poetry	2
+Poetry	69
+History	1
+Grammar	18
+Grammar	5
+Medicine	330
+Philosophy	1
+History	2
+Comedy	6
+Comedy	6
+History	9
+Science	56
+Poetry	10
+Philosophy	41
+Philosophy	1
+History	2
+History	3
+Poetry	4
+Poetry	12
+Mathematics	2
+Epic	1
+Poetry	1
+Philosophy	9
+Epic	2
+Philosophy	1
+Medicine	4
+Medicine	12
+Medicine	34
+Medicine	4
+Medicine	1
+Medicine	9
+Philosophy	2
+Philosophy	3
+Philosophy	3
+Philosophy	3
+Science	20
+Comedy	2
+Comedy	3
+Philosophy	16
+Philosophy	60
+Philosophy	25
+Philosophy	29
+Philosophy	32
+Philosophy	2
+Philosophy	5
+Philosophy	13
+Philosophy	20
+Philosophy	19
+Philosophy	33
+Philosophy	7
+Philosophy	8
+Philosophy	10
+Philosophy	23
+Philosophy	28
+Philosophy	13
+Philosophy	12
+Philosophy	9
+Oratory	3
+Oratory	4
+Oratory	3
+Poetry	3
+Medicine	10
+History	3
+History	72
+History	35
+History	3
+Oratory	49
+History	10
+History	58
+History	55
+Comedy	1
+Comedy	1
+History	4
+Drama	4
+Philosophy	129
+Philosophy	18
+Philosophy	11
+History	13
+Medicine	86
+Philosophy	9
+Philosophy	18
+Philosophy	67
+Poetry	1
+Philosophy	57
+Philosophy	284
+History	34
+Comedy	2
+Comedy	2
+Poetry	18
+Philosophy	2
+Drama	9
+Philosophy	21
+Grammar	67
+Grammar	23
+Philosophy	48
+Philosophy	2
+History	30
+Philosophy	3
+Philosophy	3
+Fiction	448
+History	15
+Philosophy	12
+Comedy	2
+Comedy	2
+Epic	10
+Epic	2
+Epic	3
+Epic	1
+Drama	1
+Epic	1
+Oratory	1240
+Epic	45
+Epic	1
+Epic	2
+History	6
+Philosophy	1214
+Philosophy	4
+Philosophy	2
+Philosophy	23
+Philosophy	2
+Philosophy	590
+Philosophy	2
+Oratory	4
+Grammar	6
+History	5
+Philosophy	7
+Philosophy	99
+Philosophy	122
+Comedy	2
+Comedy	2
+History	19
+Philosophy	4
+Philosophy	15
+Theology	88
+Theology	293
+Theology	3
+Theology	716
+Theology	2021
+Poetry	2
+Poetry	2
+Philosophy	1
+Science	287
+Poetry	3
+Science	45
+Science	8
+Philosophy	2
+Philosophy	2
+Philosophy	4
+Philosophy	3
+History	3
+History	5
+Science	3
+Epic	37
+Science	28
+Comedy	12
+Comedy	12
+Comedy	23
+Comedy	22
+Comedy	2
+Comedy	2
+Comedy	2
+Comedy	2
+Comedy	1
+Comedy	1
+Comedy	1
+Comedy	1
+Comedy	5
+Comedy	5
+Comedy	5
+Comedy	7
+Comedy	6
+Scholia	4
+Scholia	2
+Scholia	40
+Scholia	16
+Scholia	406
+Scholia	443
+Scholia	1589
+Scholia	6092
+Scholia	1980
+Scholia	278
+Lexicography	15
+Lexicography	865
+Lexicography	92
+Lexicography	11
+Lexicography	2122
+Lexicography	351
+Lexicography	120
+Philosophy	768
+Philosophy	133
+Scholia	1266
+Scholia	59
+Geography	51
+Lexicography	4161
+History	3
+Poetry	18
+Philosophy	146
+Philosophy	20
+Philosophy	1
+History	13
+Comedy	7
+Other	6
+Philosophy	38
+Other	2
+Other	6
+Comedy	6
+Comedy	1
+Comedy	1
+History	6
+Medicine	7
+Comedy	31
+Comedy	4
+Comedy	4
+Comedy	39
+Comedy	3
+Comedy	13
+Comedy	1
+History	6
+Philosophy	5
+History	2
+History	39
+History	7
+Philosophy	4
+Philosophy	44
+Philosophy	13
+Philosophy	5
+Philosophy	5
+Philosophy	24
+Geography	35
+Comedy	2
+Philosophy	2
+History	3
+Comedy	2
+History	4
+Philosophy	18
+Comedy	3
+Comedy	3
+Medicine	367
+Medicine	1
+Medicine	16
+Epic	6
+Biography	15
+Biography	48
+Biography	267
+Biography	28
+Biography	69
+Biography	371
+Biography	20
+Biography	9
+Oratory	29
+Philosophy	136
+Philosophy	226
+Philosophy	1216
+Philosophy	373
+Philosophy	127
+Philosophy	197
+Philosophy	1194
+History	6
+Mathematics	24
+Science	13
+Philosophy	7
+Science	7
+Philosophy	2
+Science	5
+Philosophy	3
+Comedy	8
+Comedy	8
+Philosophy	528
+Philosophy	343
+History	3
+History	7
+History	5
+History	1
+History	41
+Oratory	77
+Oratory	1
+Oratory	1
+History	6
+Comedy	2
+Comedy	2
+Comedy	2
+Other	55
+History	7
+Grammar	60
+Philosophy	3
+Oratory	187
+Comedy	2
+History	5
+History	6
+History	2
+History	3
+Philosophy	159
+Philosophy	210
+Poetry	2
+Poetry	2
+History	19
+Philosophy	26
+Comedy	1
+Comedy	1
+Oratory	70
+Oratory	58
+Oratory	20
+Oratory	191
+Oratory	83
+Oratory	22
+Oratory	41
+Oratory	42
+Oratory	68
+Oratory	195
+Oratory	117
+Oratory	45
+Oratory	42
+Oratory	26
+Oratory	54
+Oratory	56
+Oratory	73
+Oratory	24
+Oratory	182
+Oratory	58
+Oratory	50
+Oratory	24
+Oratory	48
+Oratory	118
+Oratory	33
+Oratory	47
+Oratory	24
+Oratory	25
+Oratory	28
+Epic	7
+Epic	2
+Oratory	280
+Oratory	29
+Oratory	60
+Oratory	19
+Oratory	76
+Oratory	26
+Oratory	30
+Oratory	32
+Oratory	140
+Oratory	19
+Oratory	30
+Oratory	53
+Oratory	18
+Oratory	290
+Oratory	33
+Oratory	24
+Oratory	33
+Oratory	50
+Oratory	49
+Oratory	34
+Oratory	27
+Oratory	27
+Oratory	47
+Oratory	55
+Oratory	79
+Oratory	26
+Oratory	31
+Oratory	12
+Oratory	29
+Oratory	42
+Oratory	58
+Oratory	26
+Oratory	17
+Oratory	54
+Oratory	24
+History	6
+Philosophy	257
+History	92
+Poetry	1
+Philosophy	41
+Drama	2
+Grammar	16
+History	10
+Oratory	23
+Oratory	97
+Oratory	18
+Oratory	11
+Oratory	93
+History	8
+History	2
+History	23
+History	6
+History	19
+History	60
+History	47
+History	4
+History	3
+History	21
+History	670
+History	2
+History	47
+History	23
+History	5
+History	10
+History	2
+History	1306
+History	4455
+History	2
+Oratory	6
+Oratory	5
+Oratory	2186
+Oratory	3
+History	7
+Oratory	10
+History	5314
+History	828
+Geography	13
+Comedy	5
+Comedy	5
+Philosophy	1
+Other	109
+Philosophy	3
+Drama	2
+History	2
+Philosophy	147
+Philosophy	15
+Philosophy	30
+Philosophy	120
+Philosophy	31
+Grammar	64
+Grammar	146
+History	2
+History	23
+History	9
+Geography	100
+History	8
+Drama	3
+Comedy	8
+Comedy	8
+Grammar	34
+Philosophy	10
+Epic	21
+Grammar	39
+History	67
+History	81
+Geography	100
+History	45
+History	56
+Oratory	54
+Biography	11
+History	98
+Epic	8
+History	54
+History	27
+Geography	1
+History	2
+History	12
+History	251
+History	117
+Grammar	1
+History	34
+Geography	53
+History	271
+History	213
+History	4
+History	278
+History	3621
+Poetry	3
+History	1
+Grammar	1
+Grammar	145
+Grammar	1
+Grammar	3
+Geography	13
+History	31
+Mathematics	2
+History	37
+History	2
+History	35
+History	443
+Poetry	2
+Medicine	1207
+Medicine	128
+Medicine	10
+Medicine	414
+Poetry	58
+History	19
+History	1
+Epic	5
+Philosophy	2
+Philosophy	20
+Comedy	2
+Comedy	2
+Comedy	31
+Comedy	33
+Science	30
+Philosophy	4
+History	3
+Poetry	1
+Science	16
+Science	2
+Science	323
+Science	6
+Poetry	2
+Poetry	2
+History	6
+Grammar	142
+History	8
+History	6
+History	60
+Philosophy	2
+History	2
+Philosophy	18
+Philosophy	3
+Philosophy	648
+Philosophy	26
+Philosophy	403
+Philosophy	1
+Philosophy	133
+Philosophy	140
+History	3
+Comedy	12
+Comedy	12
+History	1
+History	249
+History	23
+History	710
+Comedy	4
+Comedy	27
+Comedy	25
+Comedy	8
+Comedy	6
+Comedy	25
+Comedy	9
+Comedy	7
+Comedy	8
+Philosophy	838
+Philosophy	4
+Philosophy	24
+Philosophy	24
+Philosophy	61
+Philosophy	3
+Philosophy	17
+Philosophy	47
+Philosophy	3
+Philosophy	55
+Philosophy	178
+Philosophy	39
+Philosophy	17
+Philosophy	15
+Comedy	3
+Comedy	3
+Epic	1
+Comedy	1
+Philosophy	1
+Philosophy	15
+Philosophy	25
+Philosophy	18
+Philosophy	16
+Comedy	3
+Comedy	3
+Theology	3
+Poetry	3
+Medicine	235
+Philosophy	89
+Philosophy	6
+Philosophy	2
+Philosophy	3
+History	5
+Poetry	3
+Poetry	4
+Poetry	7
+Comedy	3
+Comedy	3
+Grammar	153
+Grammar	30
+History	2
+Comedy	2
+Comedy	2
+Comedy	36
+Comedy	38
+Mathematics	52
+Mathematics	184
+Mathematics	39
+Mathematics	38
+Mathematics	37
+Mathematics	9
+Mathematics	16
+Mathematics	1444
+Mathematics	99
+Mathematics	1
+Mathematics	97
+Mathematics	111
+Mathematics	82
+Mathematics	23
+Mathematics	51
+Mathematics	103
+Mathematics	25
+Philosophy	2
+Philosophy	222
+Oratory	32
+Science	35
+Science	202
+History	2
+Philosophy	2
+Poetry	3
+History	13
+Science	1
+History	2
+Epic	11
+Epic	3
+Epic	3
+Epic	1
+History	187
+History	10
+Philosophy	2
+Epic	2
+Epic	22
+Epic	18
+Comedy	9
+Comedy	9
+Drama	93
+Drama	10
+Drama	104
+Drama	12
+Drama	110
+Drama	13
+Drama	59
+Drama	110
+Drama	1
+Drama	6
+Drama	254
+Drama	67
+Drama	103
+Drama	141
+Drama	88
+Drama	114
+Drama	115
+Drama	27
+Drama	133
+Drama	134
+Drama	121
+Other	22
+Drama	113
+Drama	2
+Drama	143
+Drama	65
+Drama	15
+Drama	144
+Drama	3
+Drama	79
+Drama	102
+Drama	104
+Drama	1
+Philosophy	9
+Philosophy	3
+Philosophy	4
+Theology	128
+Theology	219
+Theology	1912
+Theology	12
+Philosophy	41
+Theology	486
+Theology	103
+Theology	2934
+Grammar	12503
+Grammar	6378
+Oratory	2
+Oratory	173
+Oratory	91
+Oratory	89
+Oratory	148
+Medicine	2
+Mathematics	283
+Mathematics	194
+Mathematics	69
+Mathematics	34
+History	320
+History	3
+Drama	24
+History	49
+Poetry	5
+Philosophy	176
+Poetry	3
+Poetry	3
+Oratory	1
+Oratory	28
+Oratory	2
+Oratory	11
+Oratory	5
+Philosophy	6
+History	10
+Medicine	39
+Medicine	90
+Medicine	71
+Medicine	97
+Grammar	236
+Grammar	16
+Medicine	518
+Medicine	944
+Medicine	576
+Medicine	62
+Medicine	34
+Medicine	80
+Medicine	64
+Medicine	126
+Medicine	78
+Medicine	12
+Medicine	105
+Medicine	193
+Medicine	858
+Medicine	942
+Medicine	347
+Medicine	28
+Medicine	77
+Medicine	83
+Medicine	406
+Medicine	329
+Medicine	50
+Medicine	104
+Medicine	376
+Medicine	7
+Medicine	389
+Medicine	440
+Medicine	71
+Medicine	135
+Medicine	11
+Medicine	23
+Medicine	1185
+Medicine	489
+Medicine	514
+Medicine	509
+Medicine	632
+Medicine	818
+Medicine	504
+Medicine	292
+Medicine	78
+Medicine	10
+Medicine	13
+Medicine	14
+Medicine	385
+Medicine	13
+Medicine	816
+Medicine	140
+Medicine	73
+Medicine	76
+Medicine	250
+Medicine	17
+Medicine	10
+Medicine	30
+Medicine	126
+Medicine	325
+Medicine	22
+Medicine	24
+Medicine	74
+Medicine	388
+Medicine	9
+Medicine	355
+Medicine	1770
+Medicine	1266
+Medicine	145
+Medicine	83
+Medicine	80
+Medicine	256
+Medicine	517
+Medicine	80
+Medicine	175
+Medicine	44
+Medicine	39
+Medicine	91
+Medicine	1145
+Medicine	158
+Medicine	22
+Medicine	94
+Medicine	57
+Medicine	1910
+Medicine	125
+Medicine	177
+Medicine	26
+Medicine	38
+Medicine	539
+Medicine	122
+Medicine	18
+Medicine	1619
+Medicine	65
+Medicine	43
+Medicine	2332
+Medicine	55
+Medicine	77
+Medicine	160
+Medicine	110
+Medicine	52
+Medicine	21
+Medicine	39
+Medicine	114
+Medicine	74
+Medicine	191
+Medicine	39
+Medicine	18
+Medicine	104
+Medicine	166
+Medicine	277
+Medicine	61
+Medicine	26
+Science	21
+Science	246
+Science	9
+History	3
+History	6
+History	3
+Oratory	79
+Oratory	1
+Oratory	29
+History	2
+Medicine	2
+Grammar	298
+Grammar	144
+Grammar	319
+Grammar	724
+Grammar	30
+Theology	138
+Theology	508
+Theology	473
+Theology	372
+Theology	149
+Theology	55
+Poetry	2
+Oratory	4
+History	6
+Grammar	495
+Medicine	8
+History	2
+History	140
+History	304
+History	21
+History	28
+History	7
+History	3
+Poetry	1
+Poetry	3
+Poetry	1
+Epic	1
+Epic	2
+Poetry	3
+Science	1
+Science	1
+Science	9
+Epic	1
+Comedy	4
+Comedy	4
+History	8
+Fiction	2
+Fiction	953
+Drama	3
+Poetry	22
+Drama	2
+Geography	4
+History	2
+History	212
+History	17
+Comedy	4
+Comedy	4
+Science	886
+Science	1002
+Science	5
+Science	6
+Science	3
+Grammar	93
+Grammar	4
+Grammar	8
+Grammar	20
+Grammar	8
+Philosophy	123
+Philosophy	5
+Philosophy	135
+Philosophy	13
+Philosophy	70
+History	37
+History	13
+Philosophy	184
+Comedy	25
+History	24
+Philosophy	39
+Philosophy	41
+History	4
+Philosophy	6
+History	2
+Philosophy	46
+Science	2
+Poetry	2
+Poetry	10
+History	3
+Poetry	2
+Philosophy	2
+Philosophy	2
+Philosophy	2
+Philosophy	13
+Philosophy	11
+Philosophy	4
+Philosophy	28
+Philosophy	16
+Philosophy	10
+Philosophy	22
+Philosophy	23
+Philosophy	12
+Philosophy	17
+Philosophy	5
+Philosophy	24
+Philosophy	6
+Philosophy	17
+Philosophy	9
+Philosophy	26
+Philosophy	192
+Philosophy	16
+Poetry	1
+History	4
+Poetry	973
+Comedy	13
+Comedy	15
+Grammar	85
+Comedy	2
+Poetry	3
+Philosophy	11
+Philosophy	8
+Oratory	253
+Oratory	470
+Oratory	81
+Oratory	127
+Oratory	48
+Oratory	1
+Poetry	1
+Epic	2
+Science	63
+Science	74
+Science	6
+Science	13
+Science	176
+Science	142
+Science	38
+Science	5
+Science	57
+Science	366
+Science	36
+Science	211
+Science	111
+Science	57
+Science	255
+Science	191
+Drama	62
+Oratory	25
+Lexicography	174
+Lexicography	21
+Lexicography	19
+Lexicography	28
+History	600
+Lexicography	30
+Lexicography	2
+Lexicography	19
+Lexicography	2
+Lexicography	3
+Lexicography	2
+Lexicography	601
+Lexicography	46
+Lexicography	9
+Lexicography	50
+Lexicography	31
+Lexicography	441
+Lexicography	33
+Lexicography	2
+Lexicography	4
+Lexicography	90
+Lexicography	21
+Lexicography	5
+Lexicography	604
+Lexicography	182
+Lexicography	3
+Lexicography	436
+Lexicography	163
+Lexicography	6
+Lexicography	11
+Lexicography	131
+Lexicography	33
+Lexicography	1
+Lexicography	47
+Lexicography	5
+Lexicography	4
+Lexicography	2
+Lexicography	2
+Lexicography	115
+Lexicography	65
+Lexicography	108
+Lexicography	1700
+Lexicography	22
+Lexicography	179
+Lexicography	4
+Lexicography	393
+Lexicography	63
+Lexicography	2
+Lexicography	2
+Lexicography	7
+Lexicography	2
+Grammar	3
+History	38
+History	2278
+Philosophy	26
+Philosophy	28
+Epic	8
+Epic	9
+Epic	117
+Epic	46
+Epic	2
+Epic	97
+Epic	79
+History	126
+History	29
+History	5
+History	4
+Grammar	8
+Grammar	3155
+Grammar	1030
+Philosophy	1
+Philosophy	47
+Philosophy	64
+Philosophy	2
+Philosophy	319
+History	14
+Philosophy	33
+Poetry	17
+Oratory	494
+Oratory	5
+Oratory	2
+Comedy	2
+Comedy	2
+Science	1
+Science	66
+Science	329
+Poetry	9
+Philosophy	15
+Oratory	10
+Oratory	6
+History	6
+Oratory	3
+Oratory	18
+Medicine	93
+Medicine	60
+Medicine	166
+Medicine	75
+Medicine	66
+Medicine	69
+Medicine	56
+Medicine	70
+Medicine	68
+Medicine	134
+Medicine	19
+Medicine	5
+Medicine	148
+Medicine	2
+Medicine	4
+Medicine	87
+Medicine	89
+Medicine	4
+Medicine	66
+Medicine	32
+Medicine	23
+Medicine	26
+Medicine	16
+Medicine	20
+Medicine	6
+Medicine	241
+Medicine	74
+Medicine	300
+Medicine	6
+Medicine	20
+Medicine	133
+Medicine	21
+Medicine	57
+Medicine	19
+Medicine	12
+Medicine	28
+Medicine	191
+Medicine	252
+Medicine	39
+Medicine	16
+Medicine	100
+Medicine	6
+Medicine	212
+Medicine	6
+Medicine	42
+Medicine	67
+Medicine	26
+Medicine	10
+Medicine	6
+Medicine	13
+Medicine	39
+Medicine	45
+Medicine	82
+Medicine	147
+Medicine	19
+Medicine	56
+Medicine	19
+Medicine	41
+Medicine	10
+Medicine	23
+Medicine	34
+Medicine	580
+Medicine	63
+Medicine	127
+Mathematics	10
+Philosophy	31
+Philosophy	8
+Theology	53
+Theology	116
+Theology	2
+Theology	416
+Theology	7
+Theology	1
+Theology	2
+Theology	124
+Theology	15
+Theology	5
+Theology	2
+Theology	921
+Theology	4
+Philosophy	5
+Philosophy	12
+Poetry	30
+History	5
+Drama	2
+History	7
+History	2
+History	4
+History	3
+History	3
+History	1
+Fiction	3
+Fiction	31
+Epic	1
+Epic	1590
+Epic	2
+Epic	1239
+Lexicography	11
+Grammar	114
+Grammar	3
+Poetry	4
+Poetry	2
+Poetry	1
+Oratory	31
+Oratory	31
+Oratory	15
+Oratory	34
+Oratory	20
+Oratory	28
+Oratory	72
+History	1
+History	2
+Science	21
+Science	39
+Science	1
+Science	1
+Science	3
+Science	2
+Science	1
+Science	2
+Science	2
+Science	2
+Science	21
+Science	46
+Science	82
+Science	2
+Science	3
+Science	2
+Science	7
+Science	3
+Science	3
+Science	7
+Science	4
+Science	44
+Science	3
+Science	2
+Science	2
+Science	2
+Science	6
+Science	3
+Science	4
+Science	5
+Science	2
+Science	2
+Science	2
+Science	2
+Science	10
+Science	4
+Science	3
+Science	2
+Science	1
+Science	12
+Science	3
+Science	7
+Science	3
+Science	6
+Science	16
+Science	3
+Science	2
+Science	2
+Science	2
+Science	3
+Science	49
+Science	7
+Science	2
+Science	3
+Science	2
+Science	3
+Science	3
+Science	2
+Science	2
+Science	1
+Science	3
+Science	4
+Science	2
+Science	8
+Science	10
+Science	2
+Science	3
+Science	2
+Science	2
+Science	2
+Science	1
+Comedy	29
+Comedy	5
+Comedy	1
+Comedy	3
+Poetry	9
+Epic	26
+Philosophy	13
+Fiction	48
+Philosophy	384
+Philosophy	311
+Philosophy	242
+Philosophy	316
+Philosophy	499
+Philosophy	201
+Poetry	10
+Poetry	24
+Philosophy	3
+Philosophy	5
+History	15
+Epic	6
+Geography	1060
+Poetry	1
+Philosophy	22
+Philosophy	4
+Philosophy	2
+Philosophy	9
+Poetry	1
+Philosophy	4
+Philosophy	6
+Philosophy	6
+Drama	1
+Oratory	13
+Oratory	11
+Oratory	44
+Oratory	34
+Oratory	29
+Oratory	38
+Oratory	34
+Oratory	39
+Oratory	33
+Oratory	23
+Oratory	46
+Oratory	55
+Oratory	22
+Drama	1
+History	8
+Oratory	15
+Oratory	18
+Oratory	80
+Oratory	60
+Oratory	44
+Oratory	36
+Oratory	47
+Oratory	59
+Oratory	16
+Oratory	48
+Oratory	48
+Oratory	231
+Oratory	38
+Oratory	104
+Oratory	38
+Oratory	140
+Oratory	205
+Oratory	112
+Oratory	43
+Oratory	4
+Oratory	11
+Oratory	15
+Oratory	38
+Oratory	8
+Oratory	15
+Oratory	39
+Oratory	17
+Oratory	6
+Oratory	9
+Oratory	12
+Oratory	11
+History	33
+History	1
+Poetry	9
+Grammar	32
+Grammar	33
+Grammar	55
+Grammar	13
+Grammar	31
+Medicine	98
+Grammar	68
+Grammar	36
+History	20
+History	265
+Grammar	3
+History	385
+History	389
+Grammar	18
+Grammar	6
+History	40
+History	1096
+History	42
+Philosophy	1069
+Philosophy	754
+Philosophy	1869
+Philosophy	1211
+Philosophy	2673
+Philosophy	618
+Philosophy	3345
+Philosophy	1666
+Philosophy	738
+Philosophy	1628
+Philosophy	93
+Philosophy	4028
+History	4000
+History	1628
+History	209
+History	284
+History	59
+Poetry	5
+Philosophy	139
+Philosophy	102
+Philosophy	37
+Philosophy	20
+Philosophy	146
+Philosophy	85
+Philosophy	2
+Philosophy	1
+Law	2
+Philosophy	241
+Philosophy	107
+Philosophy	161
+Philosophy	5
+Philosophy	5
+Philosophy	83
+Philosophy	3
+Philosophy	89
+Philosophy	59
+Philosophy	69
+Philosophy	70
+Philosophy	41
+Epic	1
+Theology	182
+Theology	42
+History	3854
+Poetry	2
+Poetry	40
+Oratory	26
+Biography	16
+Biography	145
+Biography	167
+Biography	118
+Biography	77
+Biography	134
+Biography	109
+Biography	119
+Biography	232
+Biography	102
+Biography	176
+History	2
+Poetry	1
+Philosophy	75
+Philosophy	1
+Comedy	1
+Comedy	1
+History	5
+Philosophy	83
+Philosophy	123
+History	3
+Science	27
+Oratory	17
+Oratory	11
+Grammar	39
+Oratory	5
+Philosophy	2
+Oratory	3
+Philosophy	4
+Oratory	3
+Oratory	2
+History	4
+Theology	167
+History	9
+Theology	83
+History	50
+Oratory	1
+Fiction	59
+Oratory	4
+Theology	7
+Oratory	5
+History	3
+Oratory	1
+History	6
+Philosophy	38
+Philosophy	73
+History	6
+Philosophy	15
+Philosophy	2
+Philosophy	2
+Philosophy	42
+Lexicography	31
+Lexicography	79
+Lexicography	85
+Lexicography	51
+Lexicography	785
+Lexicography	23
+Lexicography	162
+Lexicography	304
+Oratory	152
+Oratory	39
+Oratory	2
+Oratory	2570
+Oratory	31
+Oratory	10
+Oratory	17
+Oratory	2546
+Oratory	3001
+Oratory	809
+Oratory	15
+Poetry	1
+Biography	6
+Biography	12
+Fiction	3
+Fiction	210
+Fiction	5
+Fiction	139
+Fiction	165
+Biography	5
+Biography	3
+Biography	2
+Biography	53
+Biography	12
+Biography	8
+Biography	21
+Biography	4
+Biography	15
+Biography	255
+Biography	2
+Biography	7
+Poetry	5
+Poetry	1
+Biography	15
+Biography	3
+Biography	4
+Biography	32
+Biography	18
+Biography	7
+Biography	3
+Biography	6
+Biography	12
+Biography	6
+Biography	4
+Biography	7
+Biography	14
+Biography	40
+Biography	14
+Biography	13
+Biography	20
+Biography	4
+Biography	5
+Biography	4
+Biography	4
+Poetry	5
+Poetry	6
+Fiction	20
+Fiction	11
+Fiction	2
+Fiction	244
+Oratory	89
+Oratory	79
+Oratory	26
+Oratory	23
+Oratory	51
+Oratory	99
+Oratory	39
+Oratory	50
+Oratory	12
+Oratory	142
+Oratory	92
+Oratory	15
+Oratory	8
+Oratory	13
+Oratory	15
+Oratory	17
+Oratory	44
+Oratory	70
+Oratory	24
+Oratory	12
+Oratory	10
+Oratory	169
+Oratory	12
+Oratory	13
+Oratory	93
+Oratory	65
+Oratory	40
+Oratory	20
+Oratory	24
+Oratory	35
+Oratory	28
+Oratory	50
+Oratory	42
+Oratory	25
+Oratory	87
+Oratory	22
+Oratory	41
+Oratory	22
+Oratory	53
+Oratory	23
+Oratory	38
+Oratory	79
+Oratory	73
+Oratory	12
+Oratory	87
+Oratory	36
+Oratory	76
+Oratory	51
+Oratory	14
+Oratory	29
+Oratory	47
+Oratory	22
+Oratory	59
+Oratory	80
+Oratory	40
+Oratory	45
+Oratory	22
+Oratory	66
+Oratory	59
+Oratory	43
+Oratory	75
+Oratory	63
+Oratory	13
+Oratory	46
+Oratory	120
+Oratory	140
+Oratory	71
+Oratory	36
+Oratory	28
+Oratory	81
+Oratory	20
+History	2
+History	2
+Philosophy	3
+Philosophy	12
+Drama	117
+Drama	2
+Oratory	138
+Oratory	41
+History	2
+History	13
+Comedy	3
+Comedy	3
+Poetry	2
+History	3
+Oratory	14
+Oratory	63
+Oratory	32
+Oratory	9
+Oratory	34
+Oratory	23
+Oratory	11
+Oratory	64
+Oratory	13
+Oratory	25
+Oratory	11
+Oratory	10
+Oratory	23
+Oratory	16
+Oratory	19
+Oratory	19
+Oratory	7
+Oratory	26
+Oratory	4
+Oratory	16
+Oratory	31
+Oratory	27
+Oratory	54
+Oratory	24
+Oratory	12
+Oratory	64
+Oratory	33
+Oratory	40
+Oratory	6
+Oratory	8
+Oratory	19
+Oratory	19
+Oratory	8
+Oratory	13
+Oratory	29
+Oratory	18
+History	23
+History	2
+Comedy	2
+Comedy	3
+Philosophy	8
+Philosophy	3
+Poetry	3
+Drama	1
+Comedy	43
+Comedy	2
+Comedy	2
+History	12
+History	10
+Epic	7
+History	110
+Biography	40
+Medicine	63
+History	3
+Poetry	10
+Geography	7
+Geography	30
+Geography	142
+Philosophy	354
+History	3
+Philosophy	31
+Poetry	12
+Poetry	3
+Poetry	15
+Oratory	808
+Philosophy	37
+Science	52
+Science	29
+Oratory	37
+Science	29
+Medicine	14
+History	153
+Philosophy	2
+Science	37
+Science	9
+Science	6
+Science	14
+Poetry	2
+History	3
+Poetry	2
+Philosophy	4
+History	1
+Philosophy	12
+Philosophy	39
+History	143
+Comedy	8
+Comedy	61
+Comedy	3
+History	13
+Comedy	6
+Comedy	3
+Comedy	9
+Comedy	3
+Philosophy	59
+Comedy	2
+Oratory	109
+Comedy	6
+Comedy	2
+Comedy	2
+Comedy	91
+Comedy	2
+Comedy	2
+Comedy	3
+Comedy	2
+Comedy	1
+Comedy	1
+Comedy	3
+Comedy	5
+Comedy	153
+Comedy	142
+Comedy	173
+Comedy	10
+Comedy	43
+Comedy	7
+Comedy	33
+Comedy	54
+Comedy	21
+Comedy	2
+Comedy	18
+Oratory	238
+Comedy	3
+Comedy	2
+Comedy	73
+Comedy	65
+Comedy	56
+Comedy	20
+Philosophy	5
+Comedy	45
+Comedy	30
+Comedy	2
+Comedy	3
+Comedy	2
+Comedy	5
+History	9
+History	4
+History	5
+Medicine	2
+History	4
+History	3
+History	3
+History	1
+Philosophy	6
+History	2
+Comedy	2
+Geography	3
+History	13
+Poetry	2
+Poetry	2
+Poetry	13
+Comedy	4
+Comedy	4
+Philosophy	16
+History	5
+Philosophy	4
+Philosophy	4
+Philosophy	11
+Philosophy	5
+Grammar	679
+Philosophy	2
+Poetry	6
+Poetry	1
+Poetry	10
+Oratory	27
+Epic	4
+Geography	29
+Geography	5
+Comedy	7
+Comedy	7
+History	3
+Philosophy	5
+Epic	2
+Epic	3
+History	3
+Philosophy	1
+Drama	7
+Poetry	5
+Poetry	13
+Poetry	4
+Poetry	16
+Poetry	4
+Poetry	13
+Science	1
+Science	47
+Philosophy	14
+Epic	33
+Philosophy	7
+Philosophy	15
+Philosophy	185
+Philosophy	17
+Philosophy	4
+History	3
+History	4
+History	20
+Science	124
+Epic	8
+Epic	2
+Comedy	2
+Comedy	2
+Philosophy	11
+Philosophy	7
+History	5
+History	32
+Theology	427
+Drama	3
+Grammar	1
+Philosophy	1
+Philosophy	1
+Epic	3
+Epic	4
+Poetry	59
+Poetry	2
+History	2
+Poetry	21
+Poetry	3
+Grammar	1
+Poetry	90
+Grammar	5
+Other	10
+Poetry	3
+History	2
+Comedy	1
+Comedy	2
+Comedy	2
+History	3
+History	3
+Comedy	5
+Comedy	5
+History	435
+Oratory	158
+Oratory	18
+Oratory	5
+Mathematics	269
+Mathematics	2
+Comedy	5
+Comedy	5
+Mathematics	28
+Mathematics	63
+Mathematics	69
+Comedy	3
+Comedy	4
+Comedy	8
+Comedy	9
+Philosophy	25
+History	4263
+History	16
+Epic	2159
+Epic	306
+Poetry	6
+Philosophy	117
+History	15
+History	20
+Philosophy	4
+Philosophy	3
+Philosophy	45
+Philosophy	4
+Philosophy	100
+Philosophy	9
+Philosophy	1311
+Philosophy	598
+Philosophy	731
+Philosophy	222
+Philosophy	121
+Science	8
+Philosophy	571
+Philosophy	31
+Science	87
+Science	156
+Philosophy	6
+Epic	358
+Epic	218
+Medicine	725
+Medicine	3699
+Medicine	462
+Medicine	540
+Medicine	973
+Medicine	2
+Theology	2009
+Theology	85
+Theology	68
+Theology	137
+Theology	21
+Theology	162
+Theology	720
+Theology	1793
+Theology	269
+Theology	1089
+Theology	68
+Theology	7
+Theology	28
+Theology	7
+Theology	63
+Theology	11
+Theology	349
+Theology	167
+Theology	4
+Theology	3
+Theology	174
+Theology	3
+Theology	782
+Theology	84
+Theology	35
+Grammar	33
+Grammar	31
+Grammar	24
+Grammar	388
+Grammar	23
+Grammar	28
+Grammar	36
+Grammar	33
+Grammar	14
+Science	4
+History	3
+Fiction	3
+Fiction	92
+History	6
+Epic	27
+Poetry	2
+Poetry	2
+Epic	6
+Poetry	2
+Epic	2
+Epic	2
+Epic	7
+Epic	7
+Mathematics	640
+Science	3
+Mathematics	1301
+History	8
+History	21
+Philosophy	34
+Philosophy	46
+Philosophy	3
+Poetry	1
+Poetry	1
+Philosophy	2
+Poetry	2
+History	2
+Fiction	7
+Fiction	88
+Fiction	4
+History	7
+Drama	1
+Poetry	96
+Poetry	29
+Science	183
+Science	12
+History	21
+History	3
+Epic	1
+Epic	1
+Epic	2
+Science	22
+Philosophy	2
+Philosophy	14
+Geography	262
+Geography	2652
+Geography	79
+Philosophy	24
+Poetry	3
+Philosophy	43
+Other	223
+Poetry	4
+History	14
+History	4
+Comedy	38
+Comedy	33
+Comedy	2
+Philosophy	10
+Other	2
+History	122
+Philosophy	15
+Epic	1
+Comedy	2
+Comedy	2
+Comedy	5
+Comedy	5
+Poetry	5
+Poetry	1
+Poetry	11
+Poetry	5
+Poetry	6
+History	12
+Other	30
+Comedy	7
+Comedy	7
+History	3
+Comedy	1
+Oratory	2
+Comedy	1
+Comedy	2
+History	24
+History	3
+Philosophy	119
+Philosophy	384
+Science	128
+Philosophy	231
+Philosophy	2
+Epic	3
+Philosophy	7
+Philosophy	32
+Philosophy	170
+Philosophy	117
+Philosophy	333
+Philosophy	149
+Philosophy	8
+Philosophy	139
+Philosophy	3
+Philosophy	170
+Philosophy	114
+Philosophy	114
+Philosophy	56
+Philosophy	119
+Philosophy	46
+Philosophy	740
+Philosophy	123
+Philosophy	167
+Philosophy	97
+Philosophy	134
+Philosophy	62
+Philosophy	166
+Philosophy	110
+Philosophy	42
+Philosophy	117
+Philosophy	409
+Philosophy	159
+Philosophy	141
+Philosophy	114
+Philosophy	160
+Medicine	3
+Science	113
+Philosophy	45
+Philosophy	114
+Philosophy	101
+Philosophy	114
+Philosophy	142
+Philosophy	200
+History	196
+History	2
+History	5
+Poetry	7
+Philosophy	191
+Philosophy	94
+Philosophy	181
+Philosophy	82
+Philosophy	11
+Philosophy	24
+Philosophy	1
+Philosophy	123
+Philosophy	25
+Philosophy	24
+Philosophy	4
+Philosophy	35
+Grammar	4
+Grammar	30
+Grammar	8
+Grammar	2
+Grammar	102
+Grammar	72
+Grammar	59
+Grammar	3
+Comedy	2
+Comedy	1
+Medicine	12
+Philosophy	164
+History	1
+History	20
+Oratory	1000
+Oratory	2
+Oratory	94
+Oratory	257
+Oratory	84
+Oratory	89
+Oratory	356
+Oratory	13
+Poetry	10
+Poetry	2
+Grammar	392
+Medicine	120
+Comedy	4
+Comedy	4
+Philosophy	10
+History	64
+History	131
+History	4
+Philosophy	1
+Philosophy	5
+Oratory	38
+Comedy	4
+Comedy	4
+Poetry	7
+Epic	2
+Grammar	11
+Grammar	816
+Grammar	1121
+Comedy	2
+Drama	4
+Comedy	9
+Comedy	8
+Grammar	108
+Grammar	47
+Grammar	20
+Grammar	186
+Grammar	85
+History	98
+History	5
+Poetry	117
+Poetry	48
+Poetry	78
+Poetry	96
+Poetry	121
+Philosophy	139
+Philosophy	54
+Philosophy	104
+Philosophy	95
+Philosophy	19
+Philosophy	226
+Philosophy	59
+Philosophy	50
+Philosophy	24
+Comedy	2
+Philosophy	10
+Philosophy	11
+Philosophy	74
+Philosophy	143
+Philosophy	64
+Comedy	3
+Comedy	31
+Comedy	2
+Comedy	26
+Philosophy	328
+Philosophy	104
+Philosophy	31
+Philosophy	48
+Philosophy	94
+Philosophy	1255
+Philosophy	54
+Philosophy	29
+Philosophy	77
+Philosophy	60
+Philosophy	124
+Philosophy	38
+Philosophy	160
+Philosophy	251
+Philosophy	203
+Philosophy	233
+Philosophy	205
+Philosophy	205
+Philosophy	1031
+Philosophy	216
+Philosophy	167
+Philosophy	230
+Philosophy	200
+Philosophy	286
+Philosophy	44
+Philosophy	280
+Philosophy	139
+Philosophy	2319
+Philosophy	132
+Philosophy	141
+Philosophy	180
+Philosophy	132
+Philosophy	267
+Philosophy	223
+Philosophy	24
+Philosophy	248
+Philosophy	215
+Philosophy	156
+Philosophy	109
+Philosophy	97
+Philosophy	803
+Philosophy	158
+Philosophy	214
+Philosophy	170
+Philosophy	146
+Philosophy	219
+Philosophy	157
+Philosophy	78
+Philosophy	66
+Philosophy	15
+Philosophy	14
+Philosophy	15
+Philosophy	20
+Philosophy	14
+Philosophy	12
+Philosophy	14
+Philosophy	13
+Philosophy	21
+Philosophy	17
+Philosophy	17
+Philosophy	12
+Philosophy	10
+Philosophy	8
+Philosophy	6
+Philosophy	13
+Philosophy	16
+Philosophy	7
+Philosophy	114
+Philosophy	25
+Philosophy	133
+Philosophy	165
+Philosophy	89
+Philosophy	158
+Philosophy	10
+Philosophy	75
+Philosophy	101
+Philosophy	271
+Philosophy	123
+Philosophy	83
+Philosophy	124
+Philosophy	40
+Philosophy	152
+Philosophy	65
+Philosophy	90
+Philosophy	214
+Philosophy	123
+Philosophy	180
+Philosophy	123
+Philosophy	108
+Philosophy	114
+Philosophy	106
+Philosophy	48
+Philosophy	51
+Philosophy	117
+Philosophy	98
+Philosophy	29
+Philosophy	87
+Philosophy	172
+Philosophy	14
+Philosophy	41
+Philosophy	22
+Philosophy	17
+Philosophy	53
+Philosophy	17
+Philosophy	67
+Philosophy	77
+Philosophy	70
+Philosophy	202
+Philosophy	30
+Philosophy	21
+Philosophy	25
+Philosophy	49
+Philosophy	8
+Philosophy	73
+Philosophy	27
+Philosophy	53
+Philosophy	49
+Philosophy	152
+Philosophy	44
+Philosophy	21
+Philosophy	115
+Philosophy	7
+Philosophy	193
+Philosophy	172
+Philosophy	61
+Philosophy	79
+Philosophy	158
+Philosophy	63
+Philosophy	110
+Philosophy	120
+Philosophy	62
+Philosophy	31
+Philosophy	91
+Philosophy	120
+Philosophy	77
+Philosophy	44
+Philosophy	9
+Philosophy	21
+Philosophy	56
+Philosophy	126
+Philosophy	133
+Philosophy	77
+Philosophy	109
+Philosophy	78
+Philosophy	162
+Philosophy	265
+Philosophy	78
+Philosophy	37
+Philosophy	144
+Philosophy	250
+Philosophy	121
+Philosophy	3
+Philosophy	91
+Philosophy	111
+Philosophy	152
+Philosophy	8
+Philosophy	15
+Philosophy	111
+Philosophy	116
+Philosophy	106
+Philosophy	98
+Philosophy	122
+Philosophy	120
+Philosophy	77
+Philosophy	21
+Philosophy	126
+Philosophy	125
+Philosophy	88
+Philosophy	37
+Philosophy	191
+Philosophy	17
+Philosophy	13
+Philosophy	12
+Philosophy	13
+Philosophy	9
+Philosophy	118
+Philosophy	9
+Philosophy	2
+Philosophy	27
+Philosophy	100
+Philosophy	66
+Philosophy	66
+Philosophy	33
+Philosophy	57
+Philosophy	15
+Comedy	17
+Comedy	2
+Comedy	2
+Comedy	16
+Geography	76
+Geography	4
+Comedy	2
+Comedy	2
+Grammar	1563
+Oratory	216
+Oratory	3
+Oratory	830
+History	56
+Oratory	10
+History	4200
+Oratory	12
+History	3
+History	6
+History	4
+Philosophy	4
+Philosophy	4
+Philosophy	24
+Philosophy	32
+Comedy	2
+Comedy	2
+History	3
+Comedy	1
+Comedy	1
+Philosophy	124
+Philosophy	2
+Philosophy	3
+Philosophy	144
+Philosophy	139
+Philosophy	72
+Philosophy	65
+Philosophy	38
+Philosophy	4
+Philosophy	122
+Philosophy	22
+Philosophy	47
+Philosophy	48
+Philosophy	96
+Philosophy	75
+Philosophy	424
+Philosophy	354
+Philosophy	50
+Philosophy	37
+Philosophy	60
+Philosophy	655
+Philosophy	137
+Philosophy	768
+Philosophy	287
+Philosophy	89
+Philosophy	2
+Philosophy	56
+Poetry	12
+Poetry	4
+Comedy	2
+Comedy	10
+Comedy	9
+Philosophy	425
+Philosophy	1277
+History	4
+Philosophy	11
+History	2
+History	1
+Drama	3
+Drama	3
+History	8
+Poetry	2
+Philosophy	16
+Poetry	1
+Philosophy	155
+History	229
+History	4
+Philosophy	29
+Philosophy	514
+Philosophy	326
+Philosophy	3640
+Philosophy	944
+Philosophy	1
+Philosophy	2
+Philosophy	40
+Philosophy	17
+Philosophy	810
+Philosophy	1966
+Philosophy	65
+Philosophy	13
+Philosophy	155
+Philosophy	102
+Philosophy	288
+Philosophy	76
+Philosophy	1419
+Philosophy	1931
+Philosophy	18
+Philosophy	317
+History	471
+History	417
+History	2866
+Oratory	22
+Oratory	17
+History	5
+History	4
+Science	12
+Science	6
+Oratory	12
+Oratory	42
+History	3
+History	5
+History	141
+History	193
+History	24
+History	4
+Philosophy	4
+Fiction	356
+Philosophy	144
+Theology	82
+Theology	282
+Theology	207
+Theology	17
+Theology	147
+Medicine	80
+Medicine	65
+Medicine	15
+Medicine	12
+Medicine	12
+Medicine	232
+Medicine	188
+Medicine	102
+Medicine	70
+Medicine	21
+Medicine	448
+Medicine	26
+Medicine	143
+Medicine	25
+Medicine	24
+Medicine	31
+Medicine	217
+Medicine	40
+Medicine	98
+Medicine	28
+Medicine	36
+Medicine	45
+Medicine	17
+Medicine	42
+Medicine	78
+Medicine	115
+Medicine	45
+Medicine	19
+Other	16
+Medicine	21
+Medicine	11
+Medicine	18
+Medicine	9
+Medicine	21
+Medicine	34
+History	3
+Other	7
+Theology	42
+Oratory	160
+Oratory	12
+Oratory	43
+Oratory	30
+Oratory	64
+Oratory	1
+Oratory	15
+Oratory	97
+Oratory	115
+Oratory	42
+Oratory	14
+Science	595
+Philosophy	21
+Philosophy	98
+Philosophy	211
+Philosophy	89
+Philosophy	12
+Philosophy	96
+Geography	72
+Geography	23
+History	41
+History	1063
+Grammar	2910
+Philosophy	6
+Mathematics	116
+Mathematics	64
+Mathematics	394
+Mathematics	584
+Mathematics	334
+History	3
+Mathematics	52
+Mathematics	8
+Theology	25
+Mathematics	2032
+Mathematics	14
+Mathematics	17
+Mathematics	26
+Grammar	63
+Grammar	50
+Mathematics	50
+Mathematics	475
+Poetry	1
+History	2
+History	2
+History	3
+History	3
+Philosophy	1
+Philosophy	28
+Philosophy	21
+Philosophy	7
+Philosophy	45
+Geography	43
+History	2
+History	3
+Drama	2
+Epic	911
+Epic	6
+Epic	28
+Epic	5
+Epic	11
+Epic	2
+Comedy	2
+History	6
+Poetry	25
+Poetry	426
+Poetry	120
+Poetry	1023
+Biography	256
+Medicine	41
+Medicine	14
+Medicine	84
+Medicine	30
+Medicine	29
+Medicine	58
+Oratory	19
+Medicine	23
+History	4
+Epic	2
+Philosophy	62
+Science	13
+Comedy	2
+Comedy	2
+Poetry	2
+Poetry	2
+Poetry	9
+Poetry	3
+Poetry	57
+Biography	27
+History	9
+Biography	38
+Philosophy	42
+Philosophy	24
+History	9
+Scholia	128
+Scholia	3
+Scholia	30
+Scholia	12
+Scholia	1431
+Scholia	298
+Scholia	1091
+Scholia	57
+Scholia	37
+Scholia	53
+Scholia	172
+Scholia	306
+Scholia	52
+Scholia	381
+Scholia	321
+Grammar	409
+Grammar	39
+Scholia	740
+Scholia	2
+Scholia	4
+Scholia	9
+Scholia	2
+Scholia	2
+Scholia	5
+Scholia	91
+Scholia	567
+Scholia	326
+Scholia	153
+Scholia	171
+Scholia	335
+Scholia	80
+Scholia	381
+Scholia	6
+Scholia	345
+Scholia	498
+Scholia	71
+Scholia	393
+Scholia	803
+Scholia	55
+Scholia	376
+Scholia	664
+Scholia	120
+Scholia	451
+Scholia	65
+Scholia	452
+Scholia	587
+Scholia	1
+Scholia	5
+Scholia	2
+Scholia	4
+Scholia	12
+Scholia	2
+Scholia	3
+Scholia	11
+Scholia	2
+Scholia	10
+Scholia	5
+Scholia	3
+Scholia	2
+Scholia	1
+Scholia	3
+Scholia	63
+Scholia	3
+Scholia	5
+Scholia	2
+Scholia	3
+Scholia	3
+Scholia	6
+Scholia	2251
+Scholia	30
+Scholia	117
+Scholia	7
+Scholia	1628
+Scholia	37
+Scholia	47
+Scholia	63
+Scholia	8
+Scholia	3
+Scholia	12
+Scholia	47
+Scholia	1908
+Scholia	117
+Scholia	2058
+Scholia	797
+Scholia	6
+Scholia	6
+Scholia	140
+Scholia	176
+Drama	1
+Geography	11
+Geography	106
+Geography	9
+Poetry	2
+Philosophy	2
+Poetry	3
+Poetry	1
+Science	262
+Philosophy	15
+Philosophy	10
+Poetry	16
+Poetry	2
+Grammar	14
+Mathematics	182
+Mathematics	127
+Philosophy	6
+Philosophy	11
+Philosophy	52
+Philosophy	8
+Philosophy	7
+Oratory	26
+Medicine	112
+Philosophy	5
+Philosophy	61
+Philosophy	1855
+Philosophy	628
+History	5
+Grammar	8
+Grammar	9
+Philosophy	3
+Philosophy	7
+Poetry	26
+Poetry	36
+Poetry	3
+Poetry	5
+Poetry	1
+Philosophy	5889
+Philosophy	1552
+Philosophy	710
+Philosophy	1927
+Philosophy	3010
+Philosophy	6
+Philosophy	2
+Poetry	3
+Poetry	3
+Poetry	2
+History	10
+History	1316
+Philosophy	1
+History	6
+Poetry	27
+Poetry	1
+Poetry	1
+Poetry	2
+Oratory	1098
+Oratory	63
+Comedy	6
+Oratory	646
+Grammar	2228
+History	2
+Comedy	2
+Comedy	2
+Drama	113
+Drama	106
+Drama	122
+Drama	1
+Drama	145
+Drama	127
+Drama	121
+Drama	1
+Drama	202
+Drama	104
+Philosophy	784
+Drama	1
+Drama	10
+Medicine	524
+Medicine	10
+Medicine	36
+Medicine	15
+Grammar	16
+Grammar	1
+Comedy	2
+History	13
+Comedy	2
+Philosophy	2
+Comedy	6
+Comedy	6
+Drama	2
+Drama	3
+History	3
+Grammar	10
+Poetry	8
+Poetry	2
+Comedy	4
+Comedy	4
+Comedy	1
+History	16
+Philosophy	118
+Philosophy	16
+Philosophy	7
+Philosophy	9
+Geography	70
+History	6
+Philosophy	310
+Comedy	1
+Comedy	1
+Grammar	3
+Grammar	1267
+Poetry	11
+Poetry	26
+History	2
+History	19
+Philosophy	3
+Geography	900
+Geography	21
+Geography	3454
+Geography	1
+Philosophy	87
+Comedy	9
+Comedy	10
+Comedy	8
+Comedy	2
+Oratory	24
+Oratory	3
+Lexicography	1474
+Lexicography	178
+Lexicography	151
+Lexicography	474
+Lexicography	976
+Lexicography	56
+Lexicography	154
+Lexicography	190
+Lexicography	257
+Lexicography	656
+Lexicography	235
+Lexicography	395
+Lexicography	182
+Lexicography	41
+Lexicography	339
+Lexicography	833
+Lexicography	80
+Lexicography	549
+Lexicography	356
+Lexicography	164
+Lexicography	266
+Lexicography	177
+Lexicography	49
+Lexicography	88
+Grammar	41
+Grammar	29
+Comedy	1
+Comedy	1
+Comedy	1
+Lexicography	614
+Philosophy	24
+Philosophy	99
+Philosophy	145
+Philosophy	9
+Philosophy	52
+Philosophy	476
+Philosophy	91
+Philosophy	113
+Philosophy	89
+Science	34
+Philosophy	23
+Theology	2
+Comedy	3
+Comedy	2
+Comedy	60
+Comedy	2
+Comedy	57
+Philosophy	883
+Philosophy	197
+Philosophy	478
+Philosophy	39
+Science	79
+Theology	132
+Grammar	3
+Philosophy	3
+Philosophy	15
+Philosophy	12
+Philosophy	4
+Philosophy	5
+Philosophy	18
+Philosophy	6
+Philosophy	6
+Poetry	3
+History	3
+Science	11
+Science	63
+Philosophy	3
+Philosophy	50
+Philosophy	4
+History	6
+History	7
+Philosophy	5
+Philosophy	13
+Philosophy	23
+Philosophy	1
+Epic	3
+History	1
+Philosophy	28
+Philosophy	44
+Philosophy	9
+Philosophy	13
+Philosophy	29
+Philosophy	28
+Philosophy	67
+Philosophy	30
+Philosophy	29
+Philosophy	30
+Philosophy	920
+Philosophy	61
+Philosophy	33
+Philosophy	58
+Philosophy	4
+Philosophy	69
+Philosophy	31
+Philosophy	13
+Philosophy	12
+Philosophy	44
+Philosophy	28
+Philosophy	13
+Philosophy	4
+Philosophy	57
+Philosophy	56
+Philosophy	175
+Philosophy	608
+Philosophy	271
+Philosophy	68
+Philosophy	45
+Philosophy	2
+Philosophy	58
+Philosophy	48
+Philosophy	855
+Philosophy	13
+Philosophy	47
+Philosophy	5
+Philosophy	52
+Philosophy	53
+Philosophy	16
+Philosophy	76
+Oratory	1
+Poetry	13
+Poetry	12
+Oratory	1
+Poetry	1
+Poetry	251
+Poetry	2
+Scholia	633
+Drama	7
+Theology	498
+Theology	26
+Theology	526
+Theology	99
+Theology	428
+Theology	20
+Theology	835
+Poetry	9
+Poetry	1
+Other	79
+Mathematics	3
+Grammar	80
+Grammar	135
+Science	188
+Grammar	31
+Science	45
+Grammar	561
+Grammar	12
+Grammar	32
+Grammar	10
+Science	266
+Grammar	11
+Comedy	2
+Comedy	2
+History	3
+History	124
+History	1
+History	2
+Poetry	3
+Mathematics	1616
+Mathematics	408
+Mathematics	4
+Mathematics	2
+Mathematics	200
+Grammar	428
+Mathematics	2
+Mathematics	4
+Mathematics	12
+Comedy	5
+Comedy	5
+History	8
+Theology	258
+Philosophy	87
+Philosophy	822
+Philosophy	166
+Philosophy	38
+Philosophy	140
+Philosophy	11
+Philosophy	11
+Philosophy	4
+Philosophy	72
+Philosophy	2
+Philosophy	53
+Philosophy	104
+Philosophy	91
+Philosophy	127
+Philosophy	51
+Philosophy	28
+Philosophy	663
+Philosophy	33
+Philosophy	128
+Philosophy	58
+Poetry	20
+Comedy	10
+Comedy	11
+Comedy	1
+Epic	2
+Epic	279
+Epic	36
+History	4
+History	4
+Drama	2
+Science	32
+Science	24
+Science	28
+Science	7
+Science	6
+Philosophy	2
+Other	2
+History	11
+Oratory	11
+Oratory	7
+Scholia	100
+Scholia	204
+Scholia	159
+Scholia	38
+Scholia	516
+Scholia	681
+Scholia	743
+History	1
+History	1866
+Oratory	61
+Philosophy	52
+Science	10
+History	3
+History	282
+Grammar	180
+Philosophy	2
+History	43
+History	9
+History	2
+Poetry	3
+Oratory	1
+History	2
+Philosophy	14
+History	3
+History	3
+Comedy	1
+History	15
+Grammar	64
+Comedy	1
+Comedy	1
+Grammar	23
+Oratory	5
+Science	8
+Grammar	2
+Oratory	40
+Oratory	35
+Epic	64
+Grammar	96
+Grammar	35
+Grammar	37
+Grammar	58
+Grammar	4
+Poetry	18
+Poetry	11
+Grammar	52
+Poetry	3
+History	11
+Theology	1
+Oratory	24
+Oratory	229
+Science	1323
+Geography	9
+Geography	67
+Lexicography	837
+Lexicography	3228
+History	25
+History	1
+Geography	6
+Comedy	7
+Comedy	7
+Oratory	1
+History	5
+Drama	1
+Philosophy	205
+History	2
+Philosophy	1
+Philosophy	6
+Philosophy	7
+Philosophy	17
+Philosophy	50
+Science	2
+History	93
+History	711
+History	25
+History	39
+History	63
+History	949
+History	212
+History	842
+History	74
+History	431
+History	110
+History	83
+History	72
+Fiction	203
+History	112
+History	48
+Philosophy	1
+Philosophy	10
+Philosophy	3
+Philosophy	5
+History	40
+Philosophy	210
+Grammar	265
+Grammar	14
+Science	4
+Science	6
+Science	4
+Science	9
+Science	6
+Science	1
+Science	1
+Science	5
+Science	2
+Science	2
+Science	22
+Science	4
+Science	3
+Science	2
+History	781
+Science	2
+Science	4
+Science	2
+Science	9
+Science	7
+Science	9
+Science	2
+Science	20
+Science	1
+Science	7
+Science	5
+Science	3
+Science	18
+Science	6
+Science	2
+Science	3
+Science	4
+Science	9
+Science	2
+Science	2
+Science	2
+Science	10
+Science	8
+Science	7
+Science	24
+Science	16
+Science	4
+Science	8
+Science	15
+Science	9
+Science	4
+Science	8
+Science	8
+Science	5
+Science	4
+Science	2
+Science	2
+Science	3
+Science	3
+Science	5
+Science	2
+Science	6
+Science	8
+Science	6
+Science	5
+Science	5
+Science	48
+Science	15
+Science	15
+Science	11
+Science	12
+Science	7
+Science	23
+Science	5
+# greeklibrary
+4
+3
+10
+155
+83
+85r
+104
+18
+46
+25
+4
+43
+9r
+20r
+91r
+30
+4
+57r
+383r
+7147
+12379
+199
+3393
+1694
+8
+435
+20
+22
+211
+690
+106
+6
+358
+10
+1456
+1178
+3010
+113
+72
+20
+6
+29
+1196
+7
+4
+4
+5
+6
+9
+6
+5
+2
+4
+3
+4
+4
+5
+39
+36
+4
+9
+2
+5
+5
+5
+97
+5
+5
+320
+28
+1121
+8
+125r
+108r
+139r
+7
+11
+11
+842
+206r
+178r
+824
+1374
+35
+241
+3
+563
+109
+251
+596
+4
+5
+1466
+226
+77
+328
+241
+49
+6
+7
+1059
+5
+226
+76
+6541
+1660
+4211
+154
+236
+1771
+396
+684
+1573
+1072
+125
+263
+314
+271
+63
+280
+245
+278
+308
+273
+209
+215
+180
+173
+185
+178
+183
+199
+185
+5
+261
+201
+171
+169
+170
+179
+184
+171
+175
+178
+194
+174
+2236
+778
+4
+4
+187
+208
+174
+169
+181
+179
+261
+205
+262
+217
+188
+188
+194
+192
+193
+238
+185
+206
+171
+170
+184
+167
+184
+190
+303
+212
+150
+171
+166
+181
+179
+179
+187
+4
+4
+8
+12
+605
+280
+476
+4
+13
+6
+803
+153
+1420
+1204
+1092
+573
+1413
+1253
+1317
+1474
+1567
+679
+967
+191
+1090
+1680
+223r
+621
+78
+9
+13
+5
+335r
+239r
+283r
+4
+398
+232
+24
+15
+6
+23
+39
+40
+40
+39
+41
+44
+13
+4
+4
+17
+23
+20
+8
+52
+99r
+66r
+85r
+4
+5
+3
+9
+7
+24
+7
+18
+7
+1079
+23
+27
+10
+86r
+4
+4
+4
+94
+23
+29
+12
+5
+4
+5
+4
+4
+4
+6
+5
+4
+6
+79
+197
+340
+7
+8
+6
+11
+20
+5
+5
+6
+4
+6
+4
+148
+7
+7
+5
+6
+7
+5
+6
+9
+7
+5
+16
+19
+5
+5
+6
+6
+7
+14
+150
+6
+11
+6
+5
+5
+7
+8
+22
+6
+6
+8
+11
+5
+5
+5
+8
+5
+5
+4
+5
+6
+28
+6
+3
+60
+39
+35
+3
+3
+47
+14
+173
+23
+543
+7
+56
+5
+34r
+355
+7
+104r
+33r
+737
+814
+389
+132
+802
+322
+214
+227
+8
+6
+67
+39
+4
+8
+6
+49
+56r
+19
+35
+2761
+6132
+1394
+1193
+3524
+1070
+505
+85
+298
+1032
+458
+4146
+324
+934
+50
+397
+59
+33
+232r
+30
+529
+552
+83
+121
+15
+5
+824
+333
+331
+137
+141
+2414
+14
+7
+8
+19
+5
+12
+314
+5170
+29
+107
+29
+21
+1241
+377
+4006
+5869
+7
+16
+3
+306
+2911
+245
+56
+163
+1226
+144
+7
+16
+31
+3
+5
+11
+1452
+1421
+19
+16
+5
+14
+8
+6
+5
+11
+15
+94
+41
+6
+11
+21
+46
+183
+235
+205
+119
+5
+4
+4
+6
+4
+6
+1839
+4
+41
+13
+43
+12
+8
+287
+68
+6
+7
+9
+48
+6
+1689
+12
+10
+4
+52r
+3
+474
+448
+5
+4
+561r
+13
+6
+3
+4
+29
+5
+10
+31
+18
+3
+42
+21
+6
+108
+292r
+12
+6
+37
+11
+96r
+3
+4
+346
+862
+88
+4
+102r
+861
+70r
+12r
+3
+264
+632
+970
+2029
+954
+114r
+9
+4
+7
+6
+389
+53
+8
+37
+33
+38
+39
+51
+5
+110
+11
+7
+32
+8
+4
+4
+97
+33
+58
+135
+4
+4
+51
+141
+64
+85
+86
+84
+38
+12
+60
+52
+9
+20
+11
+86
+4
+325
+389
+35
+10
+30r
+108
+70
+381
+30
+11
+114
+91
+174r
+4
+4
+6
+64
+11
+6
+48
+29
+9
+110
+858
+173
+7
+56
+59
+3
+53
+14
+65r
+619r
+190
+64
+40
+5
+67
+144r
+6
+4
+29
+10
+7
+4
+58
+50
+18
+11
+6
+20
+8
+9
+5
+107
+39
+134r
+25r
+4
+75
+30
+8
+59
+17
+548
+11
+230
+107
+112
+569
+10
+9
+169
+75
+17
+62
+9
+224
+140
+189
+529
+16
+72
+46
+14
+6
+5
+5
+18
+9
+140
+4
+4
+5
+26
+4
+4
+3
+4
+4
+4
+18
+4
+14
+125r
+97r
+60r
+87r
+91r
+57r
+53r
+97r
+34r
+54r
+369r
+547r
+161r
+40r
+30r
+176r
+52r
+58r
+199r
+171r
+57r
+53r
+72r
+119r
+112r
+563r
+83r
+84r
+151r
+584r
+217r
+426r
+40
+9
+14
+232
+92
+18
+7
+13
+6
+12
+29
+4
+83
+16
+24
+18
+14
+32
+12
+55
+67
+25
+13
+5
+8
+4
+42
+82
+19387
+8
+6
+52r
+4
+5
+5
+9
+4
+4
+360
+5
+4
+4
+11
+56
+20
+4
+4
+11r
+66r
+2150
+623
+54
+69
+22
+182r
+49r
+70
+457
+414
+4
+5
+4
+530r
+137
+78
+19
+137
+9
+7
+74
+95
+76
+38
+40
+56
+50
+45
+68
+11
+17
+279
+5
+10
+15
+513
+18
+141r
+5
+71r
+34r
+4
+3
+122
+69
+399
+131
+30
+336
+227
+145r
+40r
+13
+6
+319
+488
+477
+916
+17
+52
+15
+84r
+13
+6
+56r
+27
+673
+199
+25
+10
+34
+3
+4
+5
+244
+5
+4
+86
+5
+259
+93
+49
+4
+30
+13
+37
+45r
+125
+502
+2041
+28
+9
+5
+62r
+9
+4
+4
+30r
+82r
+23r
+129r
+2061
+17
+1330
+3196
+53
+1528
+46
+38
+65
+32r
+32r
+79
+63
+21
+61r
+72
+62r
+71r
+31r
+71r
+28r
+47r
+37r
+29r
+3158
+55
+9
+738
+896
+452
+143
+1688
+180
+688
+187
+142
+7
+18
+1522
+40
+16
+235
+73
+23
+359
+63
+347
+11
+107
+58
+20
+198
+4
+334
+35
+171
+15
+7
+67r
+4
+3020
+15
+7
+5
+16
+6
+5
+33
+12
+13
+8
+11
+287
+1761
+7
+3
+87r
+37
+13
+8
+59r
+5
+5
+6
+108
+42
+23
+9
+3
+4
+42
+196
+52
+4
+339
+20
+5
+6
+5
+4
+49
+13
+5
+105r
+4
+23
+5
+123
+449
+869
+629
+53
+249
+21
+12
+5
+153
+254
+221
+113
+24
+23
+7
+5
+6
+729
+14
+7
+5
+48r
+23
+9
+99
+11
+7
+8
+9480
+14
+120
+114
+35
+7
+341
+5
+32
+132
+29
+23
+13
+42
+29
+20
+18
+62
+19
+37
+17
+39
+19
+22
+67
+73
+45
+104
+59
+5
+44
+55
+19
+80
+83
+39
+36
+47
+13
+25
+366
+45
+8
+84
+151
+53
+47
+119
+58
+159
+379
+666
+33
+18
+71
+59
+114
+27
+31
+56
+57
+30
+35
+10
+5
+11
+5
+15
+337
+74
+6
+16
+7
+9
+4
+34
+11
+67
+24
+137
+5
+7
+17
+7
+64r
+4
+133
+4
+12
+13
+6
+75
+4322
+713
+10
+4
+5
+6
+5
+17
+7
+4
+8
+461
+2508
+917
+1899
+1548
+905
+431
+1475
+15
+1502
+280
+2640
+589
+2323
+262
+1731
+3654
+1979
+2557
+1630
+293
+2080
+352
+26
+1215
+531
+24
+9
+6
+375
+410
+328
+422
+231
+16
+109
+5
+8
+240
+5
+7
+6
+391
+6
+50
+453
+22
+398
+377
+494
+5
+373
+451
+30
+16
+788
+864
+54
+1147
+768
+139
+416
+324
+41
+49
+65
+474
+92
+29
+589
+278
+261
+127
+55
+84
+40
+53
+39
+53
+80
+272
+141
+584
+205
+129
+109
+65
+69
+72
+14
+25
+77
+148
+18
+350
+742
+4
+48
+3996
+4
+1951
+439
+138
+970
+691
+886
+180
+103
+864
+44
+109
+187
+197
+11
+153
+155
+915
+1075
+209
+759
+189
+23
+897
+504
+21
+277
+75
+38
+320
+94
+8
+354
+23
+6
+3
+12
+6
+223
+27
+5
+26
+1311
+201
+115
+8
+558
+72
+15
+4
+6
+275
+237
+10
+180
+13
+79
+161
+18
+35
+19
+1245
+966
+3
+31
+11
+7
+4
+26
+9
+95
+4
+37
+10
+103
+34
+4
+4
+107
+1379
+2580
+411
+6
+4
+3
+1241
+71
+1895
+147r
+96r
+13r
+18r
+19r
+71r
+29r
+31r
+19r
+17r
+122r
+27r
+16r
+47r
+27r
+20r
+18r
+18r
+16r
+30r
+20r
+39r
+38r
+21r
+146r
+20r
+19r
+38r
+15r
+127r
+181r
+25r
+34r
+84r
+18r
+78r
+45r
+15r
+17r
+13r
+14r
+72r
+22r
+23r
+53r
+70r
+62r
+43r
+31r
+19r
+34r
+25r
+27r
+29r
+35r
+20r
+14r
+50r
+58r
+18r
+18r
+67r
+44r
+19r
+47r
+24r
+36r
+53r
+49r
+30r
+81r
+109r
+48r
+19r
+15r
+44r
+44r
+15r
+133r
+122r
+158r
+24r
+24r
+34r
+39r
+24r
+46r
+27r
+15r
+21r
+13r
+30r
+26r
+31r
+32r
+34r
+14r
+42r
+157r
+44r
+23r
+18r
+30r
+46r
+26r
+20r
+19r
+22r
+16r
+26r
+19r
+22r
+27r
+14r
+17r
+13r
+22r
+18r
+27r
+15r
+14r
+91r
+137r
+25r
+26r
+16r
+15r
+14r
+17r
+34r
+25r
+21r
+15r
+12r
+16r
+17r
+15r
+46r
+27r
+20r
+17r
+19r
+21r
+25r
+20r
+18r
+35r
+22r
+19r
+37r
+16r
+19r
+75r
+15r
+19r
+15r
+25r
+16r
+14r
+18r
+15r
+16r
+22r
+16r
+16r
+16r
+17r
+48r
+14r
+55r
+14r
+29r
+19r
+27r
+132r
+19r
+17r
+33r
+44r
+12r
+15r
+14r
+17r
+17r
+23r
+13r
+12r
+18r
+13r
+68r
+57r
+37r
+19r
+14r
+31r
+39r
+18r
+20r
+15r
+20r
+20r
+7
+39
+5
+366
+179
+1065
+260
+23
+35
+25
+28
+69
+17
+505
+471
+462
+471
+426
+459
+420
+394
+505
+469
+621
+438
+449
+567
+105
+625
+462
+449
+145
+438
+31
+565
+427
+413
+533
+445
+470
+475
+468
+467
+475
+441
+429
+431
+513
+153
+471
+49
+525
+474
+615
+456
+455
+456
+510
+490
+165
+509
+558
+1177
+202
+57
+56
+66
+58
+60
+70
+69
+41
+65
+10
+428
+32
+97
+591
+413
+521
+549
+590
+592
+632
+399
+322
+23
+7
+78
+410
+1161
+166
+674
+9
+230
+467
+378
+133
+582
+409
+59
+108
+157
+88
+50
+98
+55
+106
+5
+387
+11
+7
+6
+20
+6
+39
+32
+8
+345
+27
+14
+7
+6
+7
+21
+10
+32
+27
+84
+21
+537
+901
+5164
+217
+17
+650
+42
+24
+578
+7
+236
+102
+123
+96
+39
+247
+102
+204
+100
+136
+210
+72
+198
+143
+303
+383
+311
+16
+137
+3492
+33
+33
+114
+21
+7
+6
+958
+211
+70
+586
+18
+27
+8
+29
+47
+88
+77
+175
+139
+114
+10
+213
+116
+16
+127
+314
+106
+122
+1534
+68
+32
+139
+444
+103
+67
+887
+700
+21
+17
+7
+151
+5495
+7034
+4972
+5
+5
+7
+119
+134
+156
+163
+3319
+503
+18
+10
+31
+12
+3
+114r
+118r
+2685
+232
+274
+78
+3
+4
+21
+6
+4
+3
+7
+5
+6
+4
+4
+203
+75
+59r
+6
+40
+11
+4
+81
+131
+34
+25
+5
+237
+267
+5
+5
+20
+8
+5
+5
+9
+3
+5
+6
+4
+21
+149r
+126r
+120
+37
+192
+95
+164
+14
+886r
+4
+20
+9
+3
+1263
+1387
+79
+58
+72
+46
+59
+58
+88
+3495
+24
+13
+37
+13
+88
+14
+259
+53
+149r
+78r
+84r
+44r
+33r
+32r
+439r
+4
+4
+27
+11
+36
+158
+4
+18
+5
+7
+4
+8
+3
+4
+92
+4
+312r
+625r
+7
+52
+4
+5
+31
+4
+9
+4
+3
+18
+7
+113
+9
+4
+46
+7
+6
+264r
+504r
+1283
+11
+59r
+22
+4
+9
+423r
+49
+8
+3
+15
+132
+5
+4
+150
+5
+4
+4
+8
+5
+12
+358r
+814r
+4
+330
+497
+573
+582
+690
+471
+1234
+714
+954
+1042
+344
+10
+764
+798
+1364
+977
+46
+774
+4228
+215
+4
+1083
+979
+1095
+1615
+99
+6
+8
+62
+84
+395
+84
+220
+6142
+5
+367
+2409
+36r
+1005
+62
+2157
+1245
+2143
+5
+50
+941
+160
+1054
+69
+105
+151
+105
+24
+84
+1160
+16
+4290
+2182
+117
+26
+22
+8
+157
+160
+132
+56
+98
+80
+166
+166
+191
+189
+39
+149
+128
+99
+91
+214
+312
+91
+9
+181
+1557
+2490
+28
+156
+136
+77
+69
+82
+123
+154
+258
+7
+53
+10
+6
+95
+57
+17
+198
+131
+202
+221
+1573
+29
+170
+37
+99
+7
+8
+6
+150
+18
+9
+2483
+7
+5
+614
+16
+7
+4
+4
+4
+3
+3
+48
+4
+9
+7
+50
+5
+31
+52
+5
+6
+52
+22
+5
+7
+11
+295
+15
+11
+15
+5
+6
+6
+17
+7
+12
+1146
+7
+12
+5
+4
+12
+6
+255
+127
+5
+57
+3
+43
+15
+221
+61
+425
+1443
+1091
+199
+155
+13574
+623r
+9
+6
+4
+4
+7
+4
+5
+19
+10
+4
+167
+94
+90
+52
+19
+17
+5
+3
+623
+115
+256
+764r
+984
+141
+29
+9
+7
+167r
+96
+6
+62
+555
+49
+7
+7
+115
+65
+4
+55
+39
+80
+24
+3
+4423
+11
+176
+164
+7
+130
+46
+4
+4
+60
+18
+32r
+4
+11
+5
+4
+5
+4
+37
+8
+5
+5
+3
+132
+1349
+353
+2258
+4391
+4978
+633
+128
+71r
+4
+6884
+4
+5255
+55
+48
+11
+8
+12
+6
+32
+6
+5
+12
+35
+6
+5
+133
+4
+4
+6
+12668
+6628
+10491
+4946
+3709
+136
+128
+538
+5628
+407r
+27
+10
+11
+38
+83
+1663
+935
+5
+11
+6
+4
+5
+16
+173
+41
+73
+114r
+192r
+192r
+8
+9
+2641
+101
+21
+309
+24
+110
+29
+10
+1223
+402
+73
+181
+41
+61
+20
+16
+49
+48
+575
+394
+36
+18
+357
+44
+38
+20
+715
+31
+40
+120
+32
+20
+38
+33
+86
+31
+38
+44
+254
+240
+50
+47
+48
+14
+16
+66
+56
+65
+19
+32
+15
+27
+72
+23
+24
+51
+64
+25
+188
+77
+169
+43
+65
+32
+37
+17
+28
+143
+18
+35
+53
+13
+119
+271
+40
+14
+24
+92
+20
+47
+12
+27
+214
+25
+505
+47
+60
+33
+27
+19
+240
+20
+20
+13
+39
+55
+22
+31
+16
+30
+403
+138
+51
+20
+71
+18
+32
+51
+43
+65
+56
+17
+63
+17
+118
+60
+162
+113
+24
+35
+85
+410
+23
+26
+59
+36
+97
+5
+16
+67
+69
+44
+34
+30
+40
+31
+19
+18
+39
+30
+21
+31
+408
+20
+13
+1937
+7
+23
+11
+44
+5
+15
+167
+12
+36
+628
+393
+28
+2579
+6
+60
+848
+381
+223
+103
+47
+29
+32
+63
+19
+287r
+2241
+54
+21
+40
+26
+54
+13
+24
+17
+24
+9
+15
+14
+30
+23
+97
+31
+10
+17
+13
+28
+30
+65
+50
+64
+21
+16
+97
+27
+563
+954
+389
+1309
+101
+648
+1767
+216
+2189
+440
+584
+1215
+190
+378
+31
+44
+26
+26
+3530
+98
+280
+55
+19
+36
+25
+27
+18
+29
+39
+52
+19
+30
+39
+27
+59
+174
+51
+17
+24
+97
+63
+70
+47
+107
+21
+37
+36
+56
+57
+117
+83
+73
+21
+57
+66
+53
+29
+244
+94
+20
+9
+488
+2789
+36
+19
+32
+55
+34
+20
+31
+12
+12
+29
+20
+11
+12
+40
+26
+4049
+13
+15
+12
+31
+28
+41
+40
+4
+22
+29
+14
+23
+17
+33
+46
+25
+87
+8
+32
+18
+25
+57
+31
+15
+258
+24
+12
+22
+18
+13
+308
+52
+261
+24
+53
+73
+5
+98
+22
+33
+30
+28
+27
+30
+20
+28
+16
+37
+33
+19
+19
+13
+10
+22
+29
+25
+17
+57
+31
+12
+20
+62
+39
+44
+55
+32
+54
+31
+38
+28
+34
+21
+12
+29
+100
+79
+16
+17
+18
+37
+18
+8
+9
+52
+14
+18
+19
+51
+14
+35
+15
+25
+31
+29
+16
+263
+9
+17
+54
+42
+4
+22
+42
+26
+61
+28
+5
+5
+5
+14
+41
+100
+45
+6
+18
+113
+111
+27
+7
+14
+37
+11
+4
+400
+24
+14
+7
+3
+4
+2520
+22
+4
+27
+169
+16
+7
+387
+5
+5
+619r
+399
+3
+7
+4
+87
+39
+6
+4
+5
+9
+80
+27
+13
+13
+6
+18r
+13
+6
+23
+9
+18
+7
+96r
+96
+91
+95
+5
+106
+45
+10
+3
+37
+182
+2603
+2378
+108r
+126r
+839
+106
+286
+58
+370
+481
+34
+3569
+1353
+698
+957
+60r
+13
+4
+50
+15
+189
+9
+375
+494r
+1279
+849
+3986
+217
+544
+32r
+339r
+28
+4
+55
+20
+184r
+5
+14
+40
+16
+5
+4
+24
+8
+14
+4
+4
+595r
+17
+215
+115
+9
+85
+4
+5
+22
+8
+16
+9
+5
+14
+66
+20
+86
+160
+23
+62
+144
+7
+6
+13
+6
+8
+100
+2499
+4
+48
+16r
+68
+17
+6
+24
+9
+18r
+129r
+1417
+4
+62
+14
+6
+3
+160r
+21
+540
+1035
+11
+3147
+126
+62
+45
+5
+4
+67
+106
+245
+112
+8
+14
+46
+135
+853
+89
+214
+1179
+57
+12
+113
+26
+14
+5533
+474
+541
+264
+10
+6
+82
+587
+168
+422
+45
+22
+86
+22
+7
+115
+31
+9
+7
+90
+16
+869
+627
+49
+275r
+72
+177
+387
+265
+5
+2203
+6
+52
+269
+104
+355
+273
+88
+309
+262
+1467
+658
+5
+9
+9221
+1047
+128
+981
+3603
+4
+3616
+1152
+375
+631
+852
+443
+28
+9
+21
+10
+6
+4
+17
+57
+5
+4
+4
+54
+766
+476
+9
+6
+10
+5
+45
+20
+50
+16
+159
+52
+24
+8
+8
+110
+95
+25r
+3
+4
+4
+26
+6
+9
+5
+31
+45
+4
+5
+3
+5
+4
+6
+4
+26
+12
+33r
+28
+17
+130
+80
+811
+6
+31
+5
+90
+8
+12
+8
+12
+72
+13
+13
+10
+10
+9
+4
+103r
+49
+4
+4
+27
+10
+184r
+29r
+246
+655
+86
+6
+12
+6
+184
+223
+28
+9
+20
+6
+5
+4
+4
+31
+23
+10
+6
+4
+301
+11
+5
+661
+6
+8
+78
+26
+4
+108
+5
+4
+7797
+83
+169
+42
+62
+43
+62
+36
+35
+74
+61
+68
+99
+31
+34
+40
+17
+62
+37
+54
+72
+34
+68
+32
+67
+315
+24
+324
+38
+25
+37
+276r
+97
+41
+58
+155
+131
+6
+14
+73
+28
+234
+100
+29
+51
+53
+24
+85
+217
+132
+58
+92
+34
+76
+221
+30
+33
+38
+26
+52
+34
+68
+71
+33
+64
+38
+32
+42
+28
+10
+4
+4
+453
+370
+99
+105r
+1450
+382
+116
+1367
+48
+931
+3157
+343
+4
+9
+362
+4
+692
+53
+6
+115
+29
+70
+315
+263
+296
+3
+43
+16
+434
+27
+43
+164
+36
+13
+5
+5
+4
+98
+32
+3288
+2157
+292
+122
+77
+4108
+186
+182
+52
+87
+7
+7
+6
+9
+5
+20
+6
+18
+7
+4
+3
+66
+15
+39
+11
+56
+23
+340
+4
+3
+38
+4
+3
+16
+23
+1123
+10
+5
+6
+96
+165
+3
+101
+286
+269
+150
+187
+158
+24
+217
+32
+7
+8
+5
+134
+36
+14
+19
+37
+12
+6
+4
+3
+4
+372
+4
+221
+19r
+3
+718
+418
+1785
+132
+4
+6
+4
+3
+41
+66
+5
+50
+21
+4
+20
+4
+4
+7
+63
+9
+7
+158
+119
+4
+3
+14
+13
+5
+14
+6
+488
+1208r
+16
+44
+1068
+6
+27
+10
+8
+33
+12
+689
+155
+50
+116
+9
+5
+2499
+171r
+26
+245
+83
+561
+181
+2693
+600
+26
+10
+6
+4
+8
+5
+5
+4
+6
+54
+55r
+16
+45
+868
+612
+5
+468
+428
+2882
+951
+126
+209
+100
+10
+5
+54
+44
+4
+871
+4
+8r
+89
+3359
+112
+9
+55
+119
+224
+36
+13
+4
+27
+38
+4
+7
+1349
+37
+87
+45
+42
+9
+9
+300
+66
+212
+1428
+10
+8
+13
+7
+23
+304
+174
+75
+22
+52
+254
+36
+7
+138
+112
+227
+226
+136
+8
+82
+194
+79
+34
+284
+9
+252
+9
+29
+12
+8
+6
+7
+5
+4
+29
+29
+4
+79
+45
+1473
+210
+18
+7
+75
+22
+94
+7
+802
+38
+12
+119
+4
+300
+22
+9
+133
+12
+6
+6
+156
+105
+4
+59
+34
+6
+6
+30
+8
+24
+4
+68
+129
+18
+254
+102
+13
+137
+58
+33
+144
+5
+113
+4286
+5
+425
+10
+87
+171r
+255r
+84r
+162r
+29
+39
+266
+5
+42
+9
+191r
+654
+46
+13
+8
+13
+7
+645
+131
+143
+7
+4
+4
+11
+50
+22
+12
+16
+8
+11
+5
+5
+8
+21
+12
+27
+11
+13
+15
+76
+80
+61
+144
+16
+33
+102
+9
+305
+50
+23
+126
+55
+13
+117
+55
+26
+6
+748
+18
+7
+7
+39
+5
+23
+9
+688
+28
+4
+10
+525
+975
+8
+21
+143
+14
+5
+348
+285
+4
+146
+661
+102
+101
+6
+123r
+17
+59
+7
+8
+4
+4
+4
+49
+31r
+41r
+13050
+6521
+879
+371
+1028r
+117r
+31r
+554
+181r
+144r
+173r
+16r
+665r
+327r
+401r
+59
+29
+1724
+1616
+819
+7
+4
+5
+10
+3
+5
+100r
+4
+4
+36r
+185
+174
+4
+3
+4
+4
+56
+208
+12
+5946
+66
+94
+117
+3
+71r
+666
+8
+161
+176
+4
+762
+7
+4
+66r
+4
+6
+11
+51
+17
+5
+7
+4
+3
+23
+6
+7
+4
+5
+756
+23
+24
+4
+4
+3
+7
+4
+22r
+5
+105
+136
+37
+14
+4
+25
+217
+173
+39
+246
+5
+7
+60
+78
+4390
+663
+1745
+689
+2011
+2129
+127
+154
+70
+308
+364
+325
+398
+360
+438
+201
+215
+356
+425
+5
+4
+658
+285
+54
+88
+61
+14
+165
+6
+341
+95
+4
+8
+325
+403
+449
+539
+269
+326
+371
+432
+370
+448
+443
+526
+434
+510
+388
+458
+355
+429
+464
+541
+553
+462
+256
+315
+320
+380
+3
+337
+398
+6
+28
+9
+9
+43
+1564
+4057
+2413
+2734
+228
+134
+352
+309
+642
+611
+271
+359
+137
+66
+10
+35
+164
+26
+2657
+15
+6
+20
+8
+13
+7
+8
+60
+11
+51
+12
+4
+5
+5
+725
+7
+1503
+1742
+1944
+24
+354
+9
+4025
+53
+149
+214
+66
+47
+22
+806
+6
+5
+854
+5
+6
+10
+12
+670
+5
+4
+31
+5
+113
+7
+9
+9
+6
+6
+4
+55
+5
+5
+4
+4
+6
+4
+3678
+3856
+2148
+262
+534
+477
+313
+6
+5
+7
+807
+353
+59
+89
+21r
+1065
+380
+357
+12
+103
+8
+173
+8
+13
+12
+16
+360
+182
+285
+48
+315r
+457
+26
+22
+249
+97
+282
+826
+97
+30
+8
+423
+6
+289r
+73
+89
+47
+39
+616
+11
+143
+11
+25
+4
+4
+5
+29
+7
+18
+5
+5
+9
+5
+21
+11
+4
+17
+39
+5
+8
+4
+62
+4
+35
+68
+18
+8
+4
+37
+4
+9
+6
+8
+36
+13
+6
+32
+3
+9
+4
+5
+162r
+27
+35
+13
+5
+35
+9
+76
+5
+21
+547
+123
+126
+186
+141
+174
+118
+380
+726
+1884
+160
+648
+153
+22
+145
+703
+18
+77
+2501
+3523
+263
+90
+736
+243
+574
+1046
+508
+768
+743
+16
+315
+26
+184
+21
+222
+77
+97
+89
+1695
+138
+17
+3786
+158
+127
+322
+306
+770
+433
+88
+45
+45
+30
+164
+38
+41
+2251
+261
+253
+793
+16
+185
+56
+141
+69
+241
+1624
+149
+455
+20
+3302
+55
+36
+703
+156
+580
+680
+290
+79
+213
+96
+39
+4673
+110
+72
+134
+222
+144
+178
+14
+15
+159
+125
+2360
+583
+1638
+1157
+1013
+999
+638
+3465
+1120
+954
+689
+156
+72
+41
+227
+163
+78
+197
+37
+45
+15
+48
+57
+372
+187
+860
+54
+92
+5
+15
+22
+32
+6
+4
+7
+4
+9
+9
+48
+10
+4
+4
+7
+15
+6
+3
+48
+5
+8
+31
+15
+75r
+73
+344
+12
+165r
+72r
+80r
+52r
+133r
+49r
+978
+1637
+2320
+231
+120
+140
+72
+290
+137
+185
+119
+330
+17
+22
+48
+14
+7
+77
+11
+108
+292
+64
+2238
+19
+48
+149
+140
+365
+6
+161
+205
+187
+201
+16
+39
+49
+54
+756
+511
+4938
+40r
+35r
+33r
+27r
+30r
+35r
+49r
+61r
+135r
+27r
+45r
+23r
+54r
+160
+80
+13
+127r
+124r
+15
+8
+22
+8
+4815
+62
+33
+7
+77
+80
+95
+5
+257
+26
+41
+13
+6
+94
+4
+23
+36
+7
+4
+609
+836
+906
+756
+691
+10
+363
+857
+1204
+1148
+832
+758
+185
+814
+290
+478
+279
+422
+565
+179
+2057
+841
+852
+816
+873
+1114
+562
+419
+614
+425
+1534
+1089
+1110
+759
+561
+1031
+553
+23
+596
+360
+345
+203
+281
+652
+496
+119
+1677
+2130
+2360
+5
+7
+5
+4
+50
+34
+36
+28
+34
+7
+5
+7
+5
+5
+5
+6
+9
+5
+8
+5
+319
+29
+115
+839r
+14679
+144r
+9
+2210
+52
+3303
+7647
+10
+5
+75r
+325r
+55r
+883r
+430r
+433r
+903
+176r
+103r
+180r
+129r
+402r
+234
+53
+4508
+370
+15
+288
+152
+447
+292
+64
+45
+77
+90
+112
+233
+43
+77
+62
+9
+9
+4
+4
+17
+24
+9
+3
+876
+109r
+16
+513
+4
+876
+35
+99
+26
+10
+5
+13
+5
+5
+5
+4
+4
+51
+163
+55
+7
+17
+5
+4
+29
+9
+32
+12
+80
+7
+16
+8
+88
+15
+28r
+737
+4
+68
+233
+42
+292
+14
+8
+31
+10
+3274
+3671
+32
+15
+152
+20
+8
+6
+8
+13
+49
+15
+438
+6
+4
+4
+3
+12
+222
+97
+86
+129
+3
+3
+74
+15
+6
+29
+7
+4
+176
+13
+5
+6
+462
+530
+4
+5
+36
+5
+13
+6
+6
+5
+24
+6
+298
+57
+11
+42
+16
+4
+40
+40
+24
+15
+8
+11
+19
+33
+27
+19
+20
+44
+17
+7
+4
+3047
+70
+69
+57
+4
+5
+285
+46r
+4
+3
+13
+34
+41
+1309
+1821
+6287
+60
+14
+70
+19
+390
+99
+11
+4
+189
+22
+5
+404
+160
+100
+79
+17
+34
+7
+95
+4
+421
+711
+144
+236
+4
+6
+78r
+36r
+40r
+36r
+43r
+276
+767
+10
+160
+57
+95
+58
+2851
+80
+11
+192
+99
+731
+199
+7
+74
+103
+1591
+118
+72
+274
+533
+301
+36
+203
+16
+57
+309
+2428
+4764
+841
+720
+5
+34
+3
+160
+93
+5
+199
+9
+5
+48
+951
+44
+85
+58
+78
+111
+28
+73
+53
+55
+157
+11
+160
+121
+7
+8
+57
+108
+37
+45
+88
+115
+5
+5
+187
+1155
+187
+46
+104
+54
+20
+131
+89
+18
+76
+1786
+24
+4
+14
+7
+3
+227
+28
+520
+51
+3
+10
+23
+22
+8
+9
+49
+188
+92
+509
+40
+83
+77
+16
+3935
+1211
+736
+198
+211
+316
+167
+101
+164
+356
+35
+34
+10
+56
+473
+278
+109
+66
+75
+26
+39
+15
+132
+79
+461
+143
+82
+36
+29
+15
+39
+25
+66
+251
+149
+32
+38
+25
+17
+38
+51
+52
+187
+38
+776
+1071
+180
+106
+64
+985
+86
+278
+106
+20
+52
+35
+75
+124
+77
+17
+660
+45
+154
+132
+59
+14
+81
+79
+51
+13
+22
+275
+9
+7
+5
+12
+37
+26
+121
+73
+258
+29
+115
+74
+96
+16
+4
+555
+5
+1743
+22
+65
+227
+384
+9
+4
+5
+267
+318
+6
+4
+5
+67
+29
+8
+4
+53
+9
+6
+111
+26
+110
+25
+109
+3
+116
+4
+10
+179
+80
+5
+5
+6
+4
+3
+3
+4
+5
+7
+4
+4
+5
+151
+7
+4
+81
+11
+6
+8
+1561
+936
+7
+8
+8
+40
+11
+21
+9
+7
+28
+11
+6
+28
+928
+20
+36
+11
+75
+13
+8
+10
+6
+12
+4
+24
+7
+4
+111
+5
+15
+6
+98
+4
+5
+7
+4
+7
+5
+4
+4
+7
+7
+5
+114
+6
+4
+7
+5
+5
+13
+7
+7
+58
+8
+5
+4
+6
+5
+4
+129
+50
+15461
+1865
+1879
+10120
+3147
+938
+26
+3034
+12
+2389
+407
+6
+40r
+4478
+1825
+475
+97
+53
+21
+93r
+57
+305
+64
+47
+55
+74
+30
+5
+3
+5
+3
+51
+152
+172r
+15
+4
+8
+9
+824
+8
+4
+4
+192
+191r
+757
+446
+283r
+3443
+4
+377
+121
+67
+43
+164r
+266
+541
+448
+20
+349
+544r
+493
+666
+3
+107
+418
+109
+227
+10
+18r
+13
+15
+3
+62
+22
+75
+51
+67
+145
+391
+176
+11
+265r
+492
+131
+11
+94
+8
+55r
+1569
+3240
+3586
+84
+2862
+7351
+4609
+473
+391
+8352
+258
+32
+192
+101
+161
+6
+401
+59
+19
+3
+120
+9
+6
+70
+170
+81
+105
+82
+45
+98
+51
+184
+122
+11
+45
+629
+12
+9
+8
+339
+4
+8
+6
+302
+12
+47
+379
+20
+9620
+4
+629
+82r
+36r
+3991
+31
+20
+8
+4
+57
+8
+4
+82
+9
+3
+4
+22
+11
+4
+7
+362r
+381
+44
+36
+62
+7
+85
+152
+10
+57
+40
+51
+64
+59
+69
+69
+56
+38
+77
+93
+49
+24
+107
+4
+26
+37
+14
+248
+10
+18
+23
+54
+14
+19
+55
+27
+12
+16
+18
+53
+293
+107
+81
+51
+53
+136
+81
+44
+67
+67
+24
+24
+28
+66
+258
+181
+146
+60
+62
+121
+47
+4
+30
+303
+3
+240
+102
+146
+96
+157
+79
+99
+51
+384
+4700
+326
+111
+5
+88r
+11
+79
+275
+9
+253
+294
+43
+118
+56
+59
+393
+12
+5777
+384
+2560
+305
+206
+1233
+202r
+397r
+222
+181
+84
+143
+440
+342
+278
+229
+280
+280
+281
+6
+331
+12
+303
+103
+422
+326
+332
+421
+273
+281
+293
+208
+363
+101
+744
+1881
+508
+184
+1091
+11
+4
+106
+276
+556
+754
+170
+440
+509
+286
+284
+317
+434
+19
+2342
+65r
+19r
+20r
+22r
+22r
+40r
+4
+3
+3
+18
+18
+11
+10
+5
+4
+4
+3
+101
+12
+5
+93
+3
+13
+309r
+94
+19
+41
+17
+12
+10
+25
+293
+56
+257
+85
+10
+11
+27
+132
+27
+28
+11
+76
+47
+1871
+9
+5
+4
+3
+5
+5
+4
+4
+138
+56
+21
+543
+262
+19
+8
+19
+4
+3
+3
+114r
+86
+105
+70
+163
+76
+57
+156
+107
+124
+97
+95
+40
+92
+91
+98
+54
+11
+5
+24
+18
+129
+17
+3
+5
+127
+4
+4
+4
+5
+24
+18071
+6237
+16954
+556
+886
+5
+16
+133
+69
+180
+117
+992
+496
+23
+6
+278
+5
+4
+4
+3600
+5750
+26r
+15795
+333
+85r
+633
+86
+5
+10947
+362
+74
+82
+201
+204
+147
+51
+62
+91
+84
+65
+107
+148
+80
+111
+137
+168
+67
+81
+70
+74
+83
+207
+69
+99
+125
+53
+57
+66
+145
+110
+109
+109
+259
+73
+114
+73
+95
+80
+182
+85
+110
+134
+149
+67
+102
+92
+100
+192
+86
+29
+4
+2785
+53
+155
+36
+46
+12308
+442
+83
+41
+50
+59
+26
+17
+24
+23
+43
+339
+57
+73
+45
+62
+109
+80
+48
+80
+55
+53
+32
+40
+42
+40
+50
+36
+92
+44
+13
+64
+78
+70
+76
+60
+55
+64
+91
+60
+121
+66
+55
+87
+70
+304
+40
+46
+128
+65
+263
+3505
+533
+13
+6
+4
+19
+2669
+9
+12
+307
+8
+10
+210
+100
+17
+26
+933
+9
+78
+58
+113
+103
+32
+33
+20
+105
+51
+91
+74
+38
+53
+32
+103
+71
+124
+31
+121
+96
+44
+54
+37
+163
+165
+90
+92
+158
+162
+260
+259
+16
+17
+13
+28
+63
+96
+16
+16
+16
+239
+210
+16
+17
+17
+17
+19
+86
+60
+43
+118
+57
+23
+40
+54
+22
+95
+96
+65
+18
+48
+106
+83
+61
+26
+28
+43
+17
+18
+61
+112
+111
+117
+57
+76
+83
+27
+27
+46
+31
+81
+113
+166
+51
+163
+100
+25
+26
+9
+5
+7
+12
+7
+4
+3
+37
+9
+334
+17
+16
+5270
+5
+177
+242
+6
+29
+18
+1304
+1527
+1110
+66r
+18
+7
+9
+5
+47
+44
+50
+75
+90
+291
+109
+55
+16
+56
+36
+18
+105
+20
+40
+20
+16
+39
+36
+15
+13
+9
+27
+24
+40
+28
+43
+25
+28
+30
+31
+14
+22
+14
+31
+70
+8
+74
+33
+13
+7
+4
+15
+24
+6
+12
+5
+166
+8
+6
+49
+16
+8
+31
+213
+3398
+179
+8
+6
+669
+11
+6
+3
+2071
+1892
+1980
+423
+1002
+726
+1449
+577
+96
+11
+666
+774
+498
+6
+1092
+263
+18
+8
+1472
+127
+17227
+35
+481
+365
+355r
+23r
+63
+41
+14
+24
+14
+295
+176r
+4
+2267
+60r
+157r
+12
+34
+361
+546
+141
+903
+24
+136
+305
+35
+39
+216
+198
+10
+5
+18
+54
+190
+9
+14
+44
+189
+54
+814
+26
+477
+652
+103
+132
+56
+161
+240
+11
+51
+493
+1293
+228
+35
+47
+26r
+311
+52
+1855
+132
+54
+148
+146
+114
+285
+174
+10
+56
+98
+16
+12
+4
+44
+7
+21
+20
+8
+6
+63
+452
+54
+6
+10
+6
+145
+130
+7
+6
+592
+158
+36
+5
+10
+12
+6
+4
+4
+4
+1653
+40
+9
+11
+5
+3
+30
+129
+262
+66
+3
+3
+539
+151
+340
+4
+184
+5
+8
+11
+7
+6
+22
+6
+4
+12
+5
+333
+4
+4
+238
+6
+22
+364
+757
+697
+10
+639
+13
+49
+17
+109
+5
+11
+17
+6
+34
+6
+69
+87
+4
+143
+7
+6
+15
+262
+3
+275
+277
+94
+26
+11
+79
+6
+104
+7
+6
+6
+160
+37
+14
+8
+20
+8
+14
+6
+15
+6
+3
+12
+6
+3
+4
+3
+3
+5
+4
+19
+5
+6
+7
+3
+3
+49
+16
+11
+5
+11
+443r
+6
+72
+17
+10
+227
+87r
+66r
+250r
+95r
+141r
+131r
+134r
+155r
+275r
+106r
+95r
+1395r
+447r
+51
+14
+7
+197r
+26
+7
+22
+5
+4
+123
+2510
+250
+2242
+169
+630
+225
+459
+888
+115
+5
+7
+4
+37
+11
+5
+282r
+21
+128
+42
+8
+36
+17
+10
+5
+4
+19
+330
+274r
+5
+14
+11
+6
+213r
+583r
+277r
+683r
+4
+11
+52
+104
+4
+28
+13
+15
+462r
+34r
+9
+34
+11
+45
+12
+38
+142
+6
+20
+23
+27
+25
+3
+11
+14
+10
+5
+15
+7
+79
+25
+5
+4
+3
+3260
+634
+6937
+13r
+962
+15r
+27
+7
+14
+6
+3
+25
+21
+374
+254
+1070
+136
+124
+28
+78
+139
+46
+90
+6
+5
+702
+31
+1608
+564
+10
+590
+432
+64
+163
+896
+387
+99
+148
+155
+28
+305
+220
+154
+120
+390
+109
+194
+13
+222
+618
+381
+2233
+219
+24
+264
+828
+440
+92
+18
+202
+343
+166
+206
+211
+139
+94
+214
+168
+174
+530
+314
+24
+13
+197
+170
+286
+25
+276
+40
+5
+27
+137
+45
+1562
+11
+5
+54
+4
+5
+20r
+19r
+23r
+25r
+27r
+21r
+22r
+314r
+7
+17
+156
+6
+67
+4
+6
+4
+8
+4
+235
+228
+361
+24
+11
+3
+9
+4
+6
+5
+5
+4
+15
+8
+4
+14
+7
+11
+6
+222r
+33
+1655
+473
+9
+578
+67
+11
+53
+10
+20
+11
+94
+520
+23
+217
+3
+81r
+21
+9
+44
+23
+4
+4
+3
+98
+100
+5
+3
+106
+7
+305r
+40
+30
+60
+12
+3930
+4
+1244
+5
+93
+21
+61
+20
+86
+27
+166
+121
+125
+174
+52
+69
+164
+97
+317
+1149
+624
+7686
+263
+60
+134
+129
+170
+178
+180
+206
+82
+197
+153
+261
+387
+384
+292
+1237
+672
+67
+61
+328
+115
+45r
+61
+103
+50
+241
+887
+19
+642
+1364
+9
+1114
+162
+115
+220
+129
+4
+146
+30
+830
+51
+36
+249
+3412
+185
+1287
+200
+152
+1514
+40
+288
+27
+246
+52
+40
+236
+851
+120
+122
+100
+220
+1074
+964
+6
+5
+4
+309
+5
+382
+156
+7
+12
+2237
+15
+24
+19
+65
+8
+77
+5
+120
+9
+14
+10
+7
+6
+4
+4
+3
+118
+31
+25
+154r
+716
+1875
+1926
+2749
+683
+153
+97
+290
+219
+20
+217
+7
+5
+13
+6
+7
+10
+627
+4087
+538
+588
+12858
+1507
+1814
+2555
+3530
+4
+37
+9
+14
+8
+7
+14
+11
+28
+189
+3198
+935
+92
+119
+162
+73
+435
+1810
+2131
+70
+485
+422
+204r
+180
+7
+75
+86
+14
+5
+5
+132
+211
+168
+273
+5
+34
+263
+363
+10
+46
+9
+49
+500
+10
+21
+180
+221
+49
+343
+154
+11
+6
+8
+7
+16
+22
+17
+55
+135
+124
+24
+860
+6
+6
+533
+694
+65
+4
+44
+1059
+191
+74
+31
+111
+170
+65
+45
+56
+165
+182
+20
+9
+29
+32
+1413
+164
+1780
+101
+103
+116
+114
+456
+5
+53
+105
+13
+409
+239
+215
+207
+30
+57
+134
+146
+3606
+4448
+11
+5
+157r
+206r
+35r
+81r
+583r
+35r
+52r
+70r
+147r
+32r
+57r
+33r
+83r
+106
+362
+6
+31
+71r
+60r
+24r
+39r
+29r
+19r
+39r
+2037
+280
+1513
+7
+1410
+24
+335
+175
+8
+27
+9
+3
+110
+52r
+6
+27
+7
+4
+6
+6
+17r
+25
+13
+165r
+174r
+76
+2002
+11
+960
+4
+3
+4
+10
+28
+7
+40
+4
+3
+59
+148
+9
+5
+4
+123
+88
+4
+4
+4
+4
+6
+4
+111
+21
+53
+249
+1296
+97
+114
+202
+163
+283
+25
+112r
+159r
+547
+2880
+167r
+366
+5
+6
+7
+4
+7
+123
+13
+10
+23
+766
+2989
+280
+245r
+121r
+211r
+25r
+110r
+623r
+1173
+5
+25
+10
+2921
+122
+141
+12
+46
+38
+37
+666
+8958
+44
+79
+25
+3109
+880
+6
+4310
+509
+687
+13
+12
+75
+390r
+12
+298r
+45
+289
+42
+35
+57r
+86
+8
+28r
+32r
+100
+64
+7
+8
+195
+34r
+32r
+7
+3
+4
+136
+3
+4
+14
+61
+22
+17
+6
+169
+116
+7
+4
+4
+4
+23
+533
+161
+49
+5
+19r
+9
+72
+31
+70r
+17r
+4
+302
+225
+5
+8
+5
+3
+4
+45
+14
+3
+22
+5
+31
+13
+3
+27
+44
+15
+233
+136
+117
+114
+6
+64
+4
+11
+6
+4
+3
+7
+5
+5
+3
+6
+111
+40
+15
+7
+538
+78
+12
+472
+18r
+16
+5
+425
+54
+107
+18
+238
+231
+75
+136r
+7
+719
+4
+18
+7
+3
+42
+4
+7
+5
+3
+6
+42
+458
+226
+10
+465
+407
+400
+232
+8
+396
+11
+14
+124
+36
+14
+9
+90
+210
+307
+10
+23
+6
+19
+593
+404
+68
+108
+170
+79
+36
+8
+51
+285
+6
+21
+37
+7
+454
+604
+193
+338
+151
+203
+572
+1129
+439
+1134
+474
+21
+575
+175
+29
+155
+157
+17
+490
+723
+709
+17
+15
+70
+92
+43
+11
+13
+94
+501
+46
+455
+11
+38
+8
+19
+30
+35
+215
+26
+9
+13
+14
+18
+425
+59
+112
+74
+522
+295
+702
+465
+215
+757
+331
+161
+393
+56
+23
+85
+91
+6
+198
+55
+80
+16
+49
+51
+32
+32
+41
+38
+89
+82
+73
+69
+29
+27
+43
+39
+31
+438
+7
+12
+6
+3
+347r
+2507
+112
+7
+35
+8
+112
+13
+6
+4
+3
+1731
+806
+101
+488
+14
+2512
+22
+2798
+1274
+3699
+1842
+1007
+5221
+1631
+396r
+78
+28r
+40r
+87
+31
+4
+6
+4
+692
+73
+230
+110
+5
+114
+572r
+307
+18
+1065
+408
+10
+39
+12
+3
+4
+214
+37
+11
+4
+4
+8
+30
+257
+436
+8
+4
+19
+152
+27
+9
+4
+28
+4
+4
+8
+68
+415
+193
+44
+21
+72
+12
+5
+4
+814
+381
+4
+3
+334
+4
+19
+403
+205
+50
+3
+28
+3701
+324
+48
+9173
+1803
+755
+529
+250
+1471
+245
+519
+1632
+690
+357
+204r
+873
+128
+205
+260
+321
+7
+228
+4
+5
+5
+4
+4
+320
+81
+43
+119
+119
+25
+327
+72
+68
+40
+5
+44
+43
+94
+234
+216
+97
+154
+66
+8
+5
+5
+4
+3
+462
+51
+173
+85
+74
+149
+1605
+107
+77
+189
+61
+219
+424
+266
+359
+405
+262
+1313
+341
+595
+243
+412
+63
+334
+3748
+626
+345
+36
+3023
+39
+152
+185
+75
+263
+257
+129
+123
+184
+232
+175
+376
+37
+282
+149
+19
+24
+21
+313
+326
+343
+40
+39
+33
+32
+28
+203
+143
+134
+62
+227
+289
+200
+138
+280
+220
+104
+15
+23
+22
+25
+28
+21
+23
+23
+24
+11
+30
+25
+25
+18
+17
+13
+19
+24
+16
+75
+207
+44
+175
+127
+163
+44
+59
+139
+61
+110
+215
+50
+76
+293
+106
+28
+23
+99
+188
+74
+30
+70
+100
+136
+114
+254
+70
+71
+149
+27
+360
+24
+82
+113
+66
+77
+82
+176
+90
+185
+193
+183
+72
+125
+139
+18
+17
+113
+49
+71
+215
+120
+256
+21
+102
+141
+1051
+6
+111
+245
+160
+140
+146
+156
+231
+45
+167
+175
+157
+153
+126
+81
+88
+117
+26
+159
+180
+108
+143
+99
+337
+242
+107
+183
+1538
+225
+218
+95
+370
+372
+166
+163
+126
+152
+13
+207
+141
+131
+160
+175
+103
+144
+122
+248
+18
+29
+72
+38
+42
+43
+283
+3
+4
+55r
+22r
+3
+4
+3
+6
+234
+5
+3
+277
+205
+8
+163
+347
+47
+133
+45
+31
+20
+3
+13
+31
+8
+3
+97
+344
+3
+3
+101
+3
+3
+3
+3
+3
+324
+104
+7
+106
+4r
+10
+5
+502
+6
+325
+9
+7
+1420
+4
+37
+46
+226
+6233
+6
+59
+45
+24
+9
+7
+14
+13
+6
+9
+3
+607
+187
+3565
+46
+39
+686
+144
+505r
+3271
+1805
+1777
+1550
+1701
+4247
+5186
+279r
+134r
+62
+80
+4
+3
+98
+18
+244
+231
+381
+36r
+16
+7
+3
+402
+13
+11
+73
+271
+77
+7
+357
+523
+175
+196
+156
+200
+36
+544
+149
+419
+252r
+133
+1866
+1041
+723
+663
+5
+6
+303
+6
+366
+98
+341
+2058
+137
+48
+48
+22
+11
+5
+4103
+1474
+17
+7
+31
+3
+5
+3
+6
+3
+14
+7
+28
+10
+32
+6
+65
+4
+6
+669r
+95r
+460
+811
+19
+3
+30
+465
+309
+195
+24
+49
+4
+5
+145
+60
+4
+1162
+2518
+1141
+8196
+2615
+13196
+3692
+283
+1078
+34r
+5323
+2009
+214
+8218
+1964
+4523
+168
+162
+4
+6
+908
+649
+100
+8
+31
+56
+9
+3
+13
+6
+3
+20
+42
+3
+36
+3
+130
+13
+6
+444
+624
+72
+930r
+8
+144
+1390
+151
+299
+334
+181
+19
+8
+43
+17
+210
+162
+9
+1769
+7
+75
+63
+88
+1539
+293
+109
+5
+5
+9
+11
+30
+6
+444
+11
+16
+7
+21
+5
+81
+6
+636
+803
+80
+6
+9
+276
+8
+223
+120
+1470
+1183
+11
+589
+101
+288
+5
+39
+254
+95
+5
+97
+5
+143
+5
+17
+3
+400
+136
+451
+88
+45
+130
+1265
+24
+15
+1059
+108
+132
+92
+3
+266
+29
+231
+227
+138
+361
+134
+199
+465
+61
+419
+77
+196
+87
+943
+71
+138
+56
+175
+30
+121
+32
+212
+732
+450
+36
+277
+65
+41
+43
+66
+37
+120
+12
+120
+133
+58
+48
+81
+4
+33
+19
+40
+61
+214
+564
+349
+2855
+698r
+169
+8
+7
+18
+38
+65
+22
+1309
+5364
+2141
+900
+105
+126
+278
+195
+22
+133
+189
+92
+3095
+114
+1300
+100
+149
+255
+191
+13
+6
+857
+501
+168
+161
+64
+2253
+3184
+1054
+202
+22
+45
+483
+3310
+244
+19
+8
+5
+8
+4
+12
+6
+14
+7
+27
+4
+10
+67
+4
+91
+124
+200
+77
+25r
+159
+9
+5
+13
+6
+9
+50
+18
+1357
+2272
+6
+3
+285r
+121r
+56
+133
+696r
+160r
+204r
+15
+51
+83
+13
+4
+6
+9
+4
+2779
+845
+54
+85
+1520
+1050
+1050
+4
+9
+14
+41
+254
+75
+11
+54
+910
+354
+366
+50
+39
+28
+34
+192
+38
+85
+139
+88
+123
+77
+200
+25
+27
+3
+21
+4
+210
+1381r
+70
+41
+7
+220
+6
+326
+5
+82
+5
+5
+6
+100
+36
+838r
+13
+6
+4
+4
+27
+230
+9
+24r
+17
+22
+6
+584
+9
+6
+108
+30
+40
+393
+35
+12
+121
+1062
+929
+4325
+1675
+4
+5
+5
+5
+589
+514
+527
+10
+133
+32
+10
+8
+7
+216
+15
+5
+19
+11
+198
+23
+1642
+2226
+22
+182
+914
+18r
+216
+220
+27
+155
+26
+5225
+3
+8
+6
+6
+4
+431
+4
+11
+17
+47
+101
+451
+279
+4401
+712
+1395
+93
+465
+4
+344r
+65
+5
+62
+22
+12
+224
+9
+24
+18
+35
+24
+89
+82
+78
+67
+34
+33
+22
+23
+67
+58
+245
+249
+211
+217
+517
+550
+123
+568
+390
+523
+46
+34
+230
+192
+334
+311
+148
+158
+588
+611
+672
+651
+751
+740
+41
+39
+651
+721
+644
+681
+746
+345
+408
+778
+51
+45
+38
+32
+372
+376
+38
+430
+357
+352
+212
+191
+445
+439
+461
+421
+309
+267
+140
+131
+227
+206
+45
+41
+69
+61
+37
+31
+621
+631
+110
+121
+110
+101
+419
+370
+478
+391
+299
+307
+825
+1134
+120
+171
+442
+441
+396
+381
+462
+486
+418
+411
+59
+47
+205
+186
+42
+37
+42
+32
+25
+35
+79
+105
+140
+161
+113
+326
+126
+133
+22r
+35
+19
+3
+717r
+923r
+102
+119
+91
+168
+109
+21
+29
+22
+22
+30
+130
+193
+196
+113
+194
+227
+200
+219
+207
+69
+205
+71
+146
+140
+61
+194
+87
+49
+61
+12
+121
+6
+793
+45
+85
+289
+65
+19
+4
+260
+248
+281
+100
+160
+106
+119
+72
+109
+144
+46
+46
+176
+108
+85
+42
+45
+105
+163
+61
+513
+94
+97
+145
+45
+46
+75
+76
+77
+75
+85
+120
+115
+128
+62
+89
+46
+57
+156
+110
+155
+95
+56
+142
+33
+100
+13
+174
+102
+146
+144
+115
+119
+126
+150
+136
+118
+142
+107
+57
+9
+102
+305
+62
+127
+327
+22
+79
+32
+983
+6
+3159
+2010
+1371
+3643
+12
+27
+7
+3
+19
+41
+144
+325
+3214
+180
+96
+19
+326
+7
+4
+4
+2614
+17
+60r
+2828
+2067
+7035
+4749
+7
+6
+22
+7
+4
+3
+748r
+209r
+217r
+140r
+347
+3
+25
+8
+4
+41
+15
+23
+9
+190
+45
+34
+44
+37
+82
+3
+3
+27
+231
+2413
+4143
+8
+5
+72
+14
+532
+730
+300
+183
+11
+8
+2533
+234
+201r
+879
+12
+1472
+1957
+1275
+580
+2792
+350
+271
+240
+253
+234
+228
+231
+229
+232
+226
+232
+232
+232
+233
+232
+298
+232
+83
+67
+4
+5
+362
+321
+306
+273
+295
+260
+245
+219
+38
+5
+1004
+50
+4
+817
+68
+26
+938
+23
+41
+24
+4
+8
+6
+53
+21
+5
+22
+11
+8
+12
+10
+5
+33
+4
+29
+16
+9
+7
+4
+70
+4
+45
+26
+115
+32
+38
+956
+3
+110r
+29
+12
+8438
+30
+1379
+734
+7
+4937
+7
+5
+422
+782
+290
+293
+2107
+73
+283
+3
+7
+4
+77
+26
+3
+4
+10
+110r
+4
+529
+62
+3811
+4
+279
+19
+10
+10
+52
+26
+5
+42
+4
+121r
+5805r
+169r
+315r
+8670
+172
+292
+389r
+16133
+89
+7
+4
+4
+1436
+1563
+26r
+335r
+108r
+261r
+66
+520
+297
+81
+298
+329
+4
+1827
+117
+11
+414
+395
+68
+40
+85
+85
+310
+71
+324
+749
+1807
+1245
+141
+36r
+16
+81
+63
+519
+130
+102
+17
+37
+17
+28
+58
+193
+66
+76
+399
+20
+227
+16
+43
+20
+11
+48
+51
+6
+21
+9
+44
+9
+55
+7
+88
+6
+6
+85
+78
+95
+61
+74
+13
+10
+12
+122
+42
+26
+6
+55
+10
+39
+68
+27
+543
+19
+44
+172
+35
+91
+63
+142
+160
+20
+20
+55
+124
+90
+4
+57
+86
+10
+167
+169
+4
+7
+71
+84
+61
+90
+161
+61
+54
+22
+139
+67
+24
+33
+40
+294
+20
+46
+50
+363
+233
+396
+7
+21
+118
+190
+3
+19
+11
+69
+6
+86
+12
+6
+85
+345
+437
+49
+43
+60
+11
+44
+303
+5
+82
+227
+32
+61
+37
+359
+51
+141
+22
+106
+161
+11
+29
+32
+9
+58
+53
+39
+49
+50
+58
+191
+6
+41
+76
+96
+93
+35
+21
+151
+206
+66
+38
+132
+234
+46
+213
+96
+67
+89
+8
+25
+1386
+4
+147
+536
+3
+56
+13
+3
+3
+11
+5
+17
+23
+8
+20
+10
+9
+8
+20
+5
+13
+4
+10
+4
+4
+1848
+243
+211
+565
+408
+2192
+4076
+39
+276
+708
+1712
+76
+1538
+151
+217
+551
+156
+151
+129
+175
+178
+15
+19
+81
+186
+89
+1091
+760
+821
+1143
+1374
+402
+17
+152
+108
+293
+82
+10
+75
+7
+4
+24
+7
+21
+7
+5
+25
+4
+5
+985
+383
+489
+205
+112
+50
+118
+51
+33
+11
+31
+11
+43
+16
+100
+44
+376
+146
+241
+97
+138
+57
+133
+53
+261
+131
+38
+14
+98
+47
+361
+159
+91
+42
+59
+26
+101
+42
+82
+38
+54
+24
+109
+46
+75
+32
+803
+284
+1055
+393
+678
+58
+227
+945
+336
+212
+16
+12
+6
+10
+7
+149
+28
+8
+61
+10
+75
+31
+6
+9
+245
+404
+229
+8
+31
+4
+1058
+30
+13
+15
+41
+75
+4
+17
+10
+5
+3
+540
+882
+1553
+1254
+284
+269
+155
+177
+198
+155
+83
+42
+147
+89
+226
+13
+25
+90
+247
+26
+109
+118
+199
+25
+216
+211
+9
+7
+25
+106
+19
+175
+58
+105
+86
+194
+99
+242
+164
+5
+162
+4
+2760
+59
+23
+4
+4
+4
+725
+8
+33
+133r
+49
+1322
+155
+548
+109
+126
+308
+321
+765
+460
+970
+532
+988
+1167
+1718
+724
+1400
+1603
+1469
+1540
+1411
+1228
+482
+1654
+717
+546
+1473
+1591
+5204
+1092
+709
+2554
+1092
+2128
+30
+465
+688
+921
+23
+38
+6
+3
+243
+131
+763
+250
+3
+851
+364
+391
+10
+3
+312
+527
+125
+659
+141
+14
+340
+2177
+85
+22
+22
+68r
+6r
+14
+6
+4
+518
+4
+8
+4
+3
+12
+5
+1987
+82r
+1634r
+4
+5118
+7
+665
+6
+26
+14
+4
+583
+1355
+175
+37
+12
+286
+305
+418r
+40
+13
+32
+10
+4
+12
+22r
+23r
+87
+171
+79
+13r
+953
+759
+72
+94
+56
+166
+110
+58
+1643
+89
+82
+81
+60
+24
+18
+39
+9
+6
+247
+211
+1065
+67
+49
+160
+73
+34
+15
+21
+8
+72
+5
+53
+20
+172r
+61
+35
+4
+1081
+3
+4
+4
+131
+4
+16
+7
+16
+6
+8
+396r
+138
+86
+113
+21
+13
+3
+395
+183
+16
+28
+23
+6
+7
+22r
+43
+14
+31
+27
+160
+114
+4
+4
+5637
+4
+2696
+6
+4
+4
+74
+85
+6
+927
+5
+167
+155
+5
+44
+12
+17
+8
+9
+5
+6
+74
+29
+5
+6
+6
+4
+4
+7
+9
+4
+5
+5
+38
+10
+5
+11
+5
+9
+4
+5
+250
+95
+6
+5
+12
+3
+5
+3
+75
+3
+13
+23
+88
+149
+469
+210
+167
+4
+147
+121
+51
+3
+200
+80
+7
+40
+117
+131
+154
+49
+20
+46r
+87r
+2132
+16r
+163r
+117r
+590
+82
+358r
+1434
+83
+47
+5
+30
+11
+59
+16
+4
+21
+10
+4
+4
+6
+79
+7
+5
+4
+29
+64
+11
+177
+4
+9
+122
+963
+34
+129
+154
+1084
+116
+89
+69
+1039
+104
+101
+495
+286
+149
+237
+5
+160r
+57r
+60r
+19r
+41r
+22r
+21r
+26r
+26r
+9
+4
+12
+148
+43
+120
+803
+50
+3
+7
+4
+11r
+19
+406
+5453
+1513
+4955
+28
+3
+4
+10
+12
+5
+8
+5
+4
+1123
+9
+8
+8
+6
+7
+9
+31
+9
+70
+19
+12
+34
+151
+47
+40
+24
+5
+8
+10
+5
+8
+5
+7
+6
+20
+28
+5
+13
+9
+5
+5
+5
+20
+72
+8
+11
+8
+49
+10
+12
+75
+27
+5
+27
+30
+4
+51
+7
+8
+8
+12
+6
+14
+12
+39
+6
+6
+5
+12
+71
+19
+283
+70
+42
+# perseus
+146
+80
+76
+7
+228
+33
+1337
+547
+227
+168
+162
+315
+230
+218
+140
+172
+96
+104
+94
+92
+91
+107
+248
+198
+173
+132
+170
+129
+205
+137
+176
+103
+168
+149
+194
+140
+464
+564
+10
+254
+7
+198
+209
+212
+253
+235
+277
+223
+264
+160
+165
+223
+258
+340
+28
+41
+40
+39
+41
+44
+40
+30
+37
+30
+28
+4
+16
+174
+22
+18
+59
+35
+469
+680
+801
+342
+189
+2404
+5491
+1228
+1115
+3114
+928
+50
+804
+349
+117
+29
+26
+4
+35
+52
+4
+914
+86
+567
+973
+1739
+905
+257
+24
+42
+25
+144
+49
+61
+37
+58
+181
+321
+1245
+85
+43
+35
+429
+56
+75
+68
+85
+56
+52
+228
+23
+42
+77
+65
+112
+169
+86
+91
+91
+104
+54
+94
+100
+59
+131
+63
+232
+13
+28
+34
+74
+8
+58
+7
+6
+15
+26
+27
+64
+7
+7
+6
+6
+5
+5
+5
+5
+5
+5
+5
+6
+6
+6
+5
+5
+5
+5
+6
+6
+9
+10
+42
+65
+6
+6
+5
+5
+6
+6
+5
+5
+5
+5
+5
+6
+6
+6
+6
+7
+6
+7
+6
+6
+69
+47
+6
+7
+7
+7
+7
+7
+6
+7
+49
+71
+26
+37
+7
+12
+11
+6
+7
+6
+6
+175
+13
+58
+19
+10
+246
+35
+102
+257
+7
+10
+16
+18
+13
+37
+10
+13
+8
+9
+17
+30
+34
+92
+37
+21
+36
+21
+23
+44
+80
+49
+88
+25
+47
+37
+34
+124
+72
+50
+45
+40
+35
+10
+15
+4
+223
+215
+408
+111
+467
+894
+429
+150
+107
+24
+21
+20
+43
+9
+19
+1193
+33
+92
+48
+213
+227
+41
+123
+155
+137
+20
+23
+44
+62
+11
+56
+20
+1526
+224
+71
+346
+335
+191
+310
+33
+173
+63
+434
+499
+121
+63
+254
+116
+160
+102
+285
+14
+43
+22
+12
+66
+9
+18
+22
+90
+161
+79
+152
+219
+144
+251
+111
+87
+31
+132
+29
+23
+13
+41
+28
+19
+18
+59
+19
+36
+16
+38
+18
+22
+72
+5
+58
+66
+100
+45
+43
+54
+18
+77
+81
+38
+35
+45
+13
+25
+363
+44
+8
+84
+329
+142
+51
+45
+114
+56
+147
+373
+657
+32
+17
+69
+58
+110
+26
+30
+54
+56
+29
+34
+72
+72
+588
+226
+205
+1192
+290
+305
+247
+290
+232
+258
+245
+283
+328
+310
+365
+718
+658
+137
+135
+259
+294
+38
+120
+76
+437
+18
+582
+260
+240
+35
+81
+25
+25
+33
+503
+82
+106
+41
+182
+66
+145
+84
+17
+350
+19
+1212
+382
+1029
+428
+845
+837
+772
+38
+198
+758
+476
+657
+568
+258
+14
+979
+56
+340
+731
+121
+102
+25
+47
+170
+73
+172
+184
+177
+80
+898
+697
+959
+95
+256
+23
+7
+1149
+227
+96
+75
+152
+836
+96
+2375
+1171
+317
+135
+46
+30
+15
+284
+295
+374
+303
+135
+3966
+4799
+6213
+119
+122
+150
+153
+482
+171
+63
+152
+768
+161
+30
+89
+61
+174
+33
+70
+119
+117
+2042
+81
+400
+705
+26
+20
+9
+50
+300
+23
+13
+64
+18
+15
+30
+222
+25
+8
+7
+6
+360
+324
+676
+643
+330
+255
+41
+40
+36
+23
+23
+50
+47
+59
+55
+28
+27
+23
+20
+30
+27
+59
+64
+6
+26
+55
+24
+606
+1568
+182
+498
+355
+1950
+33
+241
+1529
+633
+65
+1354
+130
+187
+455
+128
+109
+147
+151
+13
+16
+70
+158
+74
+949
+663
+716
+1016
+1198
+331
+15
+177
+122
+304
+318
+173
+284
+87
+862
+724
+873
+814
+540
+77
+9
+1548
+880
+2546
+90
+157
+143
+64
+80
+1212
+310
+86
+108
+41
+57
+247
+262
+196
+53
+520
+91
+102
+268
+132
+321
+428
+302
+23
+553
+61
+209
+75
+370
+1323
+1132
+97
+173
+247
+44
+127
+51
+194
+137
+132
+62
+53
+110
+113
+153
+1290
+58
+146
+100
+66
+112
+212
+48
+88
+135
+101
+172
+61
+66
+93
+129
+1769
+135
+231
+1482
+222
+55
+41
+190
+76
+238
+49
+114
+689
+681
+92
+324
+52
+38
+43
+171
+99
+103
+152
+145
+69
+45
+49
+50
+82
+221
+143
+55
+50
+65
+178
+160
+64
+98
+41
+38
+76
+743
+46
+64
+79
+62
+116
+42
+53
+98
+93
+31
+25
+9
+12
+93
+77
+80
+19
+25
+44
+45
+17
+51
+54
+20
+30
+24
+72
+91
+44
+36
+168
+77
+242
+71
+113
+822
+324
+135
+116
+38
+15
+326
+2261
+134
+345
+77
+3104
+79
+822
+1140
+35
+1275
+2363
+2141
+16
+26
+17
+70
+494
+5266
+52
+711
+443
+31
+42
+235
+306
+56
+30
+51
+22
+46
+156
+65
+19
+36
+45
+25
+42
+39
+55
+59
+44
+47
+123
+64
+154
+24
+36
+30
+14
+46
+28
+43
+24
+58
+142
+24
+16
+25
+104
+24
+48
+65
+25
+46
+113
+23
+38
+50
+26
+25
+49
+87
+30
+27
+46
+222
+233
+31
+25
+25
+18
+22
+25
+28
+46
+42
+26
+49
+87
+67
+24
+37
+52
+65
+76
+90
+26
+206
+24
+65
+47
+75
+46
+209
+128
+51
+81
+29
+196
+47
+31
+61
+64
+28
+31
+35
+28
+54
+56
+37
+35
+150
+23
+308
+22
+60
+29
+39
+134
+38
+56
+55
+38
+29
+32
+32
+61
+87
+30
+36
+16
+64
+30
+22
+54
+60
+33
+47
+303
+30
+34
+384
+330
+2356
+74
+262
+6
+42
+6
+24
+102
+19
+39
+148
+33
+22
+259
+334
+8
+140
+400
+44
+6
+8
+51
+69
+75
+89
+108
+62
+231
+266
+290
+15
+40
+4322
+13
+531
+458
+162
+2391
+478
+2391
+536
+801
+7
+273
+115
+184
+7
+779
+10
+44
+1302
+39
+73
+51
+8
+8
+35
+38
+607
+60
+45
+1232
+84
+70
+47
+22
+33
+25
+28
+85
+711
+3826
+12
+7
+7
+10
+15
+14
+67
+74
+56
+139
+31
+279
+51
+118
+12
+106
+250
+55
+7
+153
+195
+180
+187
+37
+15
+48
+48
+1805
+1913
+54
+177
+12
+65
+93
+112
+22
+3842
+1670
+678
+1768
+1893
+127
+155
+70
+128
+135
+140
+142
+368
+129
+183
+111
+144
+152
+186
+158
+203
+142
+193
+103
+186
+92
+179
+136
+131
+197
+204
+221
+201
+276
+220
+171
+230
+198
+232
+266
+239
+271
+185
+227
+286
+158
+206
+284
+5
+205
+239
+325
+119
+151
+2264
+737
+8
+703
+815
+1420
+1484
+306
+176
+3374
+719
+1641
+578
+278
+3353
+305
+49
+78
+357
+29
+56
+136
+8
+239
+38
+126
+43
+247
+306
+172
+102
+886
+26
+367
+80
+124
+102
+116
+79
+251
+1244
+107
+474
+102
+15
+98
+445
+12
+50
+1696
+2365
+166
+69
+465
+163
+360
+341
+707
+516
+496
+12
+210
+20
+122
+16
+145
+53
+61
+1128
+93
+2508
+105
+86
+203
+192
+510
+60
+32
+29
+110
+31
+27
+1495
+174
+156
+500
+117
+38
+97
+45
+161
+1073
+99
+285
+2254
+35
+25
+469
+104
+356
+466
+179
+51
+142
+62
+26
+3071
+74
+46
+84
+148
+97
+119
+11
+14
+111
+101
+1609
+741
+694
+386
+673
+1093
+2131
+607
+104
+154
+325
+53
+79
+132
+26
+31
+52
+252
+185
+718
+408
+81
+884
+1498
+1435
+324
+68
+11
+11
+23
+37
+260
+58
+41
+83
+395
+137
+180
+99
+81
+16
+34
+50
+282
+977
+16
+10
+19
+41
+139
+211
+68
+280
+457
+2132
+84
+375
+623
+127
+212
+72
+10
+160
+83
+174
+61
+90
+97
+63
+237
+254
+472
+669
+4
+4
+8
+10
+26
+4
+9
+6
+4
+69
+5
+543
+701
+8
+222
+6
+187
+105
+1187
+1045
+239
+4
+32
+225
+4
+86
+14
+4
+128
+4
+14
+43
+1745
+58
+3696
+2882
+37
+107
+64
+79
+135
+185
+422
+20
+59
+55
+171
+120
+216
+117
+118
+247
+29
+8
+38
+327
+77
+54
+19
+42
+14
+326
+92
+99
+20
+12
+29
+47
+174
+33
+26
+29
+19
+34
+28
+132
+29
+546
+75
+640
+61
+198
+54
+108
+14
+39
+88
+27
+60
+57
+9
+17
+787
+135
+191
+7
+10
+57
+22
+7
+61
+47
+18
+97
+12
+41
+105
+172
+38
+28
+34
+28
+25
+85
+193
+46
+118
+7
+5
+82
+160
+169
+33
+33
+69
+7
+24
+144
+99
+17
+269
+74
+80
+75
+48
+62
+24
+29
+64
+70
+1402
+932
+11
+17
+1109
+1171
+1211
+923
+18
+1996
+1522
+6
+18
+29
+8
+63
+12
+6
+9
+6
+11
+12946
+2723
+36
+33
+20
+28
+37
+24
+44
+55
+68
+60
+29
+53
+37
+19
+256
+536
+454
+345
+434
+98
+97
+335
+165
+20
+17
+388
+11
+13
+35
+24
+29
+41
+32
+44
+42
+32
+24
+48
+55
+62
+51
+44
+61
+57
+52
+50
+34
+81
+68
+37
+22
+27
+115
+38
+53
+20
+21
+25
+197
+93
+83
+41
+45
+61
+52
+14
+20
+11
+15
+10
+15
+13
+13
+18
+50
+138
+219
+182
+48
+44
+43
+128
+46
+49
+75
+98
+47
+61
+15
+26
+12
+18
+11
+18
+16
+22
+19
+75
+23
+26
+62
+242
+166
+61
+266
+125
+49
+55
+49
+23
+50
+57
+133
+904
+269
+37
+913
+260
+3154
+173
+1401
+5219
+2111
+289
+413
+165
+112
+118
+114
+319
+248
+201
+165
+207
+199
+205
+239
+229
+74
+302
+240
+254
+303
+195
+214
+213
+265
+75
+537
+1359
+369
+135
+785
+202
+400
+562
+142
+137
+120
+46
+366
+96
+131
+62
+683
+150
+328
+43
+120
+164
+399
+167
+115
+160
+137
+138
+201
+172
+118
+116
+113
+237
+167
+364
+212
+203
+228
+107
+391
+68
+165
+80
+105
+82
+45
+98
+49
+153
+119
+182
+121
+97
+358
+6
+1325
+1622
+22
+16
+80
+77
+60
+99
+137
+74
+101
+124
+155
+61
+74
+68
+64
+67
+77
+192
+63
+91
+118
+49
+53
+61
+77
+135
+102
+101
+101
+250
+71
+112
+67
+88
+73
+188
+176
+77
+101
+122
+139
+61
+95
+84
+90
+180
+190
+79
+27
+138
+47
+57
+83
+336
+2468
+38
+310
+75
+52
+66
+40
+56
+37
+99
+72
+43
+72
+50
+48
+29
+36
+37
+35
+45
+45
+32
+82
+39
+12
+57
+70
+63
+68
+54
+56
+83
+54
+109
+61
+50
+79
+63
+279
+38
+42
+117
+58
+245
+15
+20
+406
+54
+23
+22
+49
+7125
+4575
+5812
+2942
+8698
+8218
+7775
+289
+201
+92
+17
+34
+284
+837
+633
+17
+47
+11
+43
+11
+27
+43
+18
+17
+63
+98
+10
+82
+58
+9
+50
+60
+19
+29
+39
+44
+29
+36
+48
+87
+119
+131
+68
+48
+89
+60
+42
+13
+11
+11
+48
+40
+38
+10
+21
+11
+11
+10
+110
+11
+11
+12
+68
+43
+53
+25
+41
+33
+27
+36
+13
+37
+42
+23
+18
+62
+17
+24
+20
+67
+11
+29
+28
+52
+25
+23
+33
+42
+44
+28
+33
+8
+51
+50
+52
+16
+94
+72
+40
+58
+11
+42
+53
+63
+46
+18
+22
+58
+18
+40
+58
+14
+12
+95
+20
+29
+31
+40
+23
+51
+58
+50
+55
+70
+27
+56
+23
+31
+30
+42
+42
+17
+19
+123
+49
+50
+85
+25
+30
+64
+62
+56
+12
+80
+99
+73
+14
+41
+26
+23
+70
+66
+60
+15
+16
+107
+161
+107
+93
+74
+31
+32
+16
+16
+68
+53
+17
+16
+22
+88
+57
+52
+71
+71
+203
+127
+127
+25
+25
+25
+39
+105
+16
+16
+126
+125
+32
+34
+82
+18
+69
+50
+36
+51
+21
+195
+192
+64
+89
+17
+31
+115
+29
+35
+69
+88
+30
+12
+50
+49
+113
+16
+16
+101
+82
+82
+53
+18
+15
+46
+57
+18
+17
+109
+105
+53
+27
+27
+195
+76
+74
+75
+97
+150
+48
+26
+27
+55
+45
+95
+67
+59
+34
+877
+647
+449
+263
+142
+222
+14
+54
+28
+10
+34
+22
+12
+55
+14
+24
+12
+11
+21
+26
+16
+10
+19
+9
+26
+18
+24
+7
+23
+15
+47
+16
+8
+14
+26
+39
+11
+17
+18
+18
+26
+42
+39
+24
+70
+50
+96
+17
+53
+33
+17
+99
+19
+31
+15
+37
+19
+23
+15
+35
+25
+12
+28
+28
+13
+20
+13
+39
+28
+9
+36
+47
+22
+62
+14
+45
+20
+28
+43
+13
+10
+7
+41
+21
+10
+70
+44
+146
+15
+22
+6
+16
+111
+7
+23
+46
+7
+19
+39
+11
+11
+24
+46
+7
+1793
+1624
+1540
+179
+19
+52
+161
+38
+1019
+679
+90
+75
+172
+215
+938
+191
+54
+751
+50
+97
+18
+1617
+669
+16
+22
+7
+19
+11
+8
+7
+19
+148
+311
+54
+26
+34
+88
+245
+28
+5
+825
+39
+8
+64
+39
+610
+543
+200
+150
+401
+92
+10
+24
+9
+31
+26
+20
+26
+10
+53
+203
+184
+188
+9
+222
+259
+272
+261
+374
+50
+11
+1116
+1169
+909
+65
+81
+290
+144
+205
+805
+549
+16
+22
+7
+37
+9
+8
+9
+10
+20
+8
+17
+19
+24
+10
+27
+7
+9
+16
+11
+10
+9
+19
+9
+11
+10
+108
+162
+342
+217
+1449
+48
+19
+432
+86
+3522
+91
+94
+110
+1612
+658
+142
+192
+552
+350
+32
+7
+13
+7
+6
+12
+9
+897
+1499
+800
+119
+240
+8
+129
+128
+103
+926
+97
+149
+60
+1352
+3128
+796
+411
+2144
+65
+418
+83
+163
+484
+20
+164
+200
+48
+339
+7
+7
+770
+511
+663
+42
+54
+169
+19
+54
+9
+28
+32
+47
+102
+68
+30
+29
+47
+125
+2669
+2031
+2919
+624
+4321
+8
+122
+59
+19
+13
+20
+22
+350
+266
+380
+118
+120
+42
+218
+52
+221
+138
+34
+2191
+2438
+1094
+3221
+1610
+891
+4627
+1377
+8
+619
+397
+105
+103
+294
+18
+1044
+11
+189
+55
+88
+106
+128
+97
+155
+192
+238
+7
+12
+8
+12
+530
+1654
+705
+5
+148
+55
+79
+87
+20
+225
+56
+44
+74
+157
+59
+304
+32
+98
+53
+55
+87
+1137
+207
+31
+78
+59
+118
+42
+149
+267
+174
+213
+187
+1745
+221
+220
+188
+275
+44
+272
+228
+72
+118
+405
+87
+229
+39
+200
+87
+56
+375
+42
+71
+128
+67
+24
+287
+70
+65
+116
+104
+71
+159
+52
+1478
+33
+198
+1268
+292
+254
+281
+241
+318
+251
+456
+317
+117
+261
+208
+209
+282
+220
+211
+104
+186
+185
+252
+241
+352
+245
+217
+306
+281
+303
+180
+266
+203
+264
+167
+141
+217
+231
+177
+130
+146
+150
+205
+197
+273
+220
+183
+259
+244
+260
+139
+207
+178
+608
+12933
+8485
+3004
+11
+96
+20
+66
+112
+90
+59
+131
+102
+29
+138
+162
+130
+345
+11
+222
+141
+98
+89
+61
+110
+165
+195
+118
+151
+122
+18
+201
+22
+152
+194
+72
+18
+17
+18
+21
+15
+17
+18
+16
+23
+19
+19
+14
+13
+11
+9
+16
+18
+12
+106
+89
+61
+398
+49
+48
+88
+89
+91
+50
+92
+122
+152
+93
+159
+71
+91
+24
+78
+74
+70
+63
+66
+46
+41
+121
+138
+122
+49
+138
+36
+233
+117
+94
+22
+153
+110
+105
+103
+92
+117
+89
+47
+43
+78
+125
+48
+20
+17
+14
+37
+17
+74
+50
+90
+163
+26
+131
+72
+22
+38
+124
+28
+12
+69
+48
+11
+40
+55
+104
+31
+62
+12
+84
+88
+34
+24
+68
+129
+73
+96
+52
+60
+110
+128
+74
+106
+22
+47
+60
+66
+125
+244
+148
+74
+129
+141
+113
+351
+27
+267
+85
+108
+138
+17
+52
+563
+24
+26
+37
+99
+11
+27
+142
+83
+106
+111
+66
+83
+132
+163
+100
+204
+72
+98
+98
+116
+124
+77
+23
+151
+13
+179
+45
+77
+73
+81
+28
+267
+20
+29
+13
+19
+21
+14
+19
+132
+130
+175
+21
+223
+174
+122
+248
+72
+384
+166
+22
+299
+344
+343
+301
+315
+193
+136
+27
+118
+213
+204
+149
+106
+72
+163
+168
+203
+114
+213
+22
+17
+23
+140
+13
+20
+35
+258
+91
+132
+124
+24
+256
+178
+268
+118
+246
+97
+19
+167
+29
+29
+216
+153
+29
+133
+139
+132
+146
+24
+121
+71
+147
+43
+58
+152
+17
+109
+103
+16
+68
+68
+70
+116
+342
+17
+107
+72
+40
+27
+23
+179
+124
+156
+54
+135
+106
+144
+69
+96
+87
+100
+78
+184
+46
+164
+42
+27
+75
+242
+56
+28
+278
+208
+175
+25
+131
+47
+90
+16
+171
+96
+230
+322
+95
+185
+66
+67
+20
+174
+37
+148
+175
+90
+58
+204
+184
+148
+111
+140
+19
+15
+20
+20
+20
+21
+23
+10
+13
+184
+1416
+79
+109
+12
+37
+38
+166
+96
+155
+132
+126
+12
+95
+136
+96
+540
+640
+5
+257
+1191
+3058
+5393
+46
+22
+11
+211
+62
+447
+30
+448
+117
+86
+83
+1826
+331
+294
+23
+542
+3697
+31
+225
+58
+20
+90
+108
+153
+25
+5
+80
+243
+6
+76
+89
+45
+88
+94
+111
+91
+52
+143
+117
+25
+74
+63
+156
+141
+278
+628
+37
+289
+30
+63
+22
+10
+17
+77
+113
+40
+127
+54
+53
+24
+7
+9
+80
+21
+81
+101
+70
+168
+65
+119
+260
+21
+177
+98
+766
+39
+2817
+494
+9
+3485
+2620
+891
+70
+32
+17
+1240
+1044
+347
+335
+51
+13
+39
+10
+863
+21
+118
+198
+33
+49
+339
+340
+421
+341
+97
+281
+38
+182
+84
+373
+159
+68
+103
+963
+417
+906
+1651
+251
+151
+520
+164
+5
+85
+307
+22
+29
+65
+488
+50
+51
+361
+306
+398
+333
+18
+19
+589
+192
+191
+463
+475
+31
+175
+287
+147
+108
+673
+66
+604
+698
+176
+353
+36
+27
+378
+350
+387
+246
+105
+188
+34
+48
+25
+15
+334
+360
+259
+39
+27
+19
+448
+161
+31
+101
+838
+103
+89
+78
+31
+30
+913
+4
+2996
+1907
+1300
+2465
+1744
+6168
+4015
+1447
+591
+234
+23
+33
+289
+346
+1963
+146
+158
+137
+55
+161
+139
+134
+112
+42
+358
+176
+218
+181
+196
+235
+204
+178
+194
+938
+58
+22
+781
+20
+67
+106
+100
+280
+867
+384
+3342
+1692
+503
+3695
+16891
+234
+84
+125
+108
+165
+71
+118
+112
+20
+39
+57
+42
+45
+34
+189
+138
+87
+32
+22
+170
+161
+98
+32
+69
+40
+30
+8
+7
+187
+420
+1042
+91
+42
+760
+107
+71
+64
+443
+1196
+669
+83
+85
+207
+65
+147
+648
+14
+111
+14
+35
+79
+84
+605
+105
+52
+176
+174
+35
+69
+170
+39
+41
+31
+41
+54
+48
+53
+37
+34
+28
+37
+66
+103
+61
+52
+18
+43
+101
+29
+30
+31
+65
+9
+21
+24
+9
+238
+98
+27
+39
+38
+76
+25
+16
+29
+195
+12
+256
+153
+240
+11
+28
+102
+16
+194
+50
+117
+54
+35
+23
+40
+16
+258
+41
+11
+11
+36
+134
+91
+354
+206
+292
+28
+44
+351
+144
+31
+40
+21
+13
+37
+47
+32
+106
+259
+59
+54
+340
+353
+77
+425
+20
+16
+55
+222
+220
+223
+236
+205
+188
+347
+381
+250
+24
+18
+179
+172
+40
+248
+22
+34
+17
+108
+319
+11
+189
+519
+28
+66
+20
+9
+466
+119
+1335
+733
+730
+1193
+231
+116
+7
+463
+53
+1108
+700
+1561
+305
+200
+152
+273
+288
+78
+54
+107
+58
+1011
+211
+46
+72
+33
+15
+20
+7
+72
+4
+87
+52
+882
+136
+18
+381
+1323
+31
+1937
+2083
+1584
+1730
+1647
+1997
+1850
+1812
+1969
+76
+2772
+115
+109
+2016
+920
+21
+71
+113
+1076
+35
+242
+66
+887
+396
+822
+72
+620
+109
+81
+70
+48
+110
+867
+32
+502
+965
+90
+88
+133
+1100
+78
+249
+101
+60
+153
+265
+360
+16
+4821
+1341
+1165
+22
+112
+8
+25
+15
+61
+29
+167
+31
+60
+32
+46
+32
+43
+63
+20
+20
+84
+35
+28
+46
+58
+18
+33
+7
+10
+60
+49
+26
+239
+339
+364
+64
+54
+58
+36
+29
+26
+47
+49
+35
+31
+34
+35
+71
+14
+26
+690
+729
+615
+569
+485
+349
+508
+# standard
+	684
+	684
+*Pulitzer Prize for Biography or Autobiography Winners#3|Modern Library’s 100 Best Nonfiction#1	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#|The Oresteia#1	684
+Encyclopædia Britannica’s Great Books of the Western World#|The Oresteia#3	684
+Encyclopædia Britannica’s Great Books of the Western World#|The Oresteia#2	684
+	684
+	684
+	684
+*Little Women#1|The Guardian’s 100 Greatest Novels of All Time (2003)#25|The Guardian’s Best 100 Novels in English (2015)#20	684
+	684
+*Ragged Dick#1	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#	684
+*Albert Campion#1	684
+	684
+	684
+Modern Library’s 100 Best Novels#24	684
+	684
+	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#42	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#|The BBC’s 100 Greatest British Novels (2015)#19|The Guardian’s 100 Best Novels of All Time (2026)#13|The Guardian’s 100 Greatest Novels of All Time (2003)#9|The Guardian’s Best 100 Novels in English (2015)#7	684
+The Guardian’s 100 Best Novels of All Time (2026)#56	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#20|The Guardian’s 100 Best Novels of All Time (2026)#18	684
+Bokklubben World Library#|Harvard Classics Shelf of Fiction#|The BBC’s 100 Greatest British Novels (2015)#11|The Guardian’s 100 Best Novels of All Time (2026)#9	684
+The BBC’s 100 Greatest British Novels (2015)#66	684
+	684
+	684
+	684
+*Reggie Fortune#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Provincial Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Parisian Life#|Bokklubben World Library#|Harvard Classics Shelf of Fiction#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Provincial Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Provincial Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Private Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Provincial Life#|The Guardian’s 100 Greatest Novels of All Time (2003)#12	684
+*The Human Comedy#|*The Human Comedy: Scenes from Provincial Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Provincial Life#	684
+*The Human Comedy#|*The Human Comedy: Scenes from Provincial Life#	684
+	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#13	684
+	684
+	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#40	684
+	684
+*Oz#4	684
+*Oz#3	684
+*Oz#6	684
+*Oz#2	684
+*Oz#5	684
+*Oz#1	684
+	684
+	684
+	684
+Modern Library’s 100 Best Novels#59|The Guardian’s Best 100 Novels in English (2015)#40	684
+Looking Backward#1	684
+	684
+	684
+	684
+	684
+	684
+*Pulitzer Prize for Poetry Winners#8	684
+	684
+*James Tait Black Memorial Fiction Prize Winners#5	684
+	684
+Modern Library’s 100 Best Novels#87|The BBC’s 100 Greatest British Novels (2015)#87	684
+	684
+Haycraft-Queen Cornerstones#	684
+	684
+*Prix Femina—Vie Heureuse Winners#13	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#64|The Crime Writers’ Association Top 100 Crime Novels of All Time#34	684
+*Roger Sheringham#1	684
+*Roger Sheringham#5|Haycraft-Queen Cornerstones#|The Crime Writers’ Association Top 100 Crime Novels of All Time#41	684
+	684
+	684
+	684
+	684
+	684
+*Charlie Chan#3	684
+*Charlie Chan#2	684
+*Charlie Chan#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+Bokklubben World Library#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#9	684
+	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#5|The Guardian’s 100 Best Novels of All Time (2026)#8|The Guardian’s 100 Greatest Novels of All Time (2003)#18|The Guardian’s Best 100 Novels in English (2015)#12	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#28	684
+Bokklubben World Library#|The BBC’s 100 Greatest British Novels (2015)#7|The Guardian’s 100 Best Novels of All Time (2026)#20|The Guardian’s 100 Greatest Novels of All Time (2003)#17|The Guardian’s Best 100 Novels in English (2015)#13	684
+	684
+	684
+	684
+*Richard Hannay#2|The Crime Writers’ Association Top 100 Crime Novels of All Time#91	684
+*Dickson McCunn#1	684
+	684
+*Richard Hannay#3	684
+	684
+	684
+*Edward Leithen#1	684
+*Richard Hannay#1|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#19|The Crime Writers’ Association Top 100 Crime Novels of All Time#20|The Guardian’s 100 Greatest Novels of All Time (2003)#44|The Guardian’s Best 100 Novels in English (2015)#42	684
+*Richard Hannay#4	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#2|The Guardian’s Best 100 Novels in English (2015)#1	684
+	684
+	684
+	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#84	684
+	684
+	684
+*Martian#7	684
+*Martian#1	684
+*Pellucidar#1	684
+	684
+*Tarzan#6	684
+*Pellucidar#2	684
+*Venus#1	684
+*Tarzan#10	684
+*Tarzan#9	684
+*Tarzan#5	684
+*Tarzan#11	684
+*Tarzan#1	684
+*Tarzan#8	684
+*Tarzan#7	684
+*Tarzan#3	684
+	684
+*Martian#5	684
+*Martian#2	684
+	684
+*Martian#6	684
+	684
+*Mucker#1	684
+	684
+*Tarzan#2	684
+*Tarzan#4	684
+*Martian#3	684
+*Martian#4	684
+	684
+*Jibby Jones#	684
+*Erewhon#1|Encyclopædia Britannica’s Gateway to the Great Books#	684
+*Erewhon#2	684
+	684
+Modern Library’s 100 Best Novels#12	684
+*Taverner#1	684
+	684
+*Biography of the Life of Manuel#5	684
+*Biography of the Life of Manuel#4	684
+*Biography of the Life of Manuel#2	684
+*Biography of the Life of Manuel#6	684
+*Biography of the Life of Manuel#13	684
+*Biography of the Life of Manuel#16	684
+*Biography of the Life of Manuel#7	684
+	684
+	684
+Arcot, Morey, and Wade#3	684
+Arcot, Morey, and Wade#2	684
+Arcot, Morey, and Wade#1	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#40|The Guardian’s 100 Greatest Novels of All Time (2003)#24|The Guardian’s Best 100 Novels in English (2015)#18	684
+	684
+	684
+Modern Library’s 100 Best Novels#61	684
+Prairie Trilogy#3|The Guardian’s 100 Best Novels of All Time (2026)#78	684
+Prairie Trilogy#1	684
+*Pulitzer Prize for Fiction Winners#5	684
+	684
+Prairie Trilogy#2	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Guardian’s 100 Best Novels of All Time (2026)#26|The Guardian’s 100 Greatest Novels of All Time (2003)#1	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Gateway to the Great Books#	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Father Brown#3	684
+*Father Brown#1|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#75	684
+Haycraft-Queen Cornerstones#	684
+	684
+*Father Brown#4	684
+*Father Brown#2	684
+	684
+Haycraft-Queen Cornerstones#|The Crime Writers’ Association Top 100 Crime Novels of All Time#92|The Guardian’s 100 Greatest Novels of All Time (2003)#37	684
+	684
+	684
+	684
+*Tommy and Tuppence#2	684
+*Poirot#3	684
+*Poirot#5	684
+*Colonel Race#1	684
+*Miss Marple#1	684
+*Poirot#4|Haycraft-Queen Cornerstones#|Le Monde’s 100 Books of the Century#49|Mystery Writers of America Top 100 Mysteries of All Time#8|The Crime Writers’ Association Top 100 Crime Novels of All Time#5	684
+*Poirot#2	684
+*Poirot#1|Haycraft-Queen Cornerstones#	684
+*Poirot#6	684
+*Tommy and Tuppence#1	684
+*Superintendent Battle#1	684
+*Superintendent Battle#2	684
+	684
+	684
+	684
+	684
+*F. T. Carrington#1	684
+	684
+	684
+	684
+*Superintendent Wilson#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#34|The Crime Writers’ Association Top 100 Crime Novels of All Time#8|The Guardian’s Best 100 Novels in English (2015)#19	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#25|The BBC’s 100 Greatest British Novels (2015)#90|The Crime Writers’ Association Top 100 Crime Novels of All Time#28|The Guardian’s 100 Greatest Novels of All Time (2003)#23|The Telegraph’s Greatest Villains in Literature#33	684
+	684
+	684
+	684
+	684
+	684
+*Sir Clinton Driffield#1	684
+*Sir Clinton Driffield#3	684
+*Sir Clinton Driffield#5	684
+	684
+*Sir Clinton Driffield#4	684
+*Sir Clinton Driffield#2	684
+	684
+*Lingard Trilogy#1	684
+*Lingard Trilogy#2	684
+	684
+Le Monde’s 100 Books of the Century#75|Modern Library’s 100 Best Novels#85	684
+Bokklubben World Library#|Modern Library’s 100 Best Novels#47|The BBC’s 100 Greatest British Novels (2015)#69|The Guardian’s 100 Greatest Novels of All Time (2003)#39	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#|Encyclopædia Britannica’s Great Books of the Western World#|Modern Library’s 100 Best Novels#67|The BBC’s 100 Greatest British Novels (2015)#21|The Guardian’s 100 Best Novels of All Time (2026)#41|The Guardian’s Best 100 Novels in English (2015)#32|The Telegraph’s Greatest Villains in Literature#9	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Lingard Trilogy#3	684
+	684
+Haycraft-Queen Cornerstones#|Modern Library’s 100 Best Novels#46|Mystery Writers of America Top 100 Mysteries of All Time#92	684
+	684
+	684
+	684
+	684
+	684
+*Leatherstocking Tales#2	684
+	684
+	684
+	684
+	684
+The Guardian’s Best 100 Novels in English (2015)#30	684
+	684
+*Inspector French#1|Haycraft-Queen Cornerstones#	684
+*Inspector French#5	684
+Haycraft-Queen Cornerstones#	684
+*Inspector French#2	684
+	684
+	684
+*Inspector French#4	684
+*Inspector French#3	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#30	684
+Encyclopædia Britannica’s Gateway to the Great Books#|The BBC’s 100 Greatest British Novels (2015)#27|The Guardian’s 100 Greatest Novels of All Time (2003)#3|The Guardian’s Best 100 Novels in English (2015)#2	684
+	684
+	684
+*Hawthornden Prize Winners#12	684
+Encyclopædia Britannica’s Great Books of the Western World#|Encyclopædia Britannica’s Great Books of the Western World#	684
+Modern Library’s 100 Best Nonfiction#33	684
+	684
+	684
+	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#|The BBC’s 100 Greatest British Novels (2015)#6|The Guardian’s 100 Best Novels of All Time (2026)#12	684
+Harvard Classics Shelf of Fiction#|The BBC’s 100 Greatest British Novels (2015)#8|The Guardian’s 100 Best Novels of All Time (2026)#33|The Guardian’s 100 Greatest Novels of All Time (2003)#16|The Guardian’s Best 100 Novels in English (2015)#15	684
+The BBC’s 100 Greatest British Novels (2015)#41	684
+Bokklubben World Library#|The BBC’s 100 Greatest British Novels (2015)#4|The Guardian’s 100 Best Novels of All Time (2026)#35	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#30	684
+The Guardian’s 100 Best Novels of All Time (2026)#73	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#47	684
+The Telegraph’s Greatest Villains in Literature#28	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#15|The Guardian’s Best 100 Novels in English (2015)#11|Young England Trilogy#2	684
+*The Hardy Boys#5	684
+*The Hardy Boys#9	684
+*The Hardy Boys#2	684
+*The Hardy Boys#4	684
+*The Hardy Boys#8	684
+*The Hardy Boys#7	684
+*The Hardy Boys#3	684
+*The Hardy Boys#6	684
+*The Hardy Boys#1	684
+	684
+Bokklubben World Library#|Harvard Classics Shelf of Fiction#|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#14|The Guardian’s 100 Best Novels of All Time (2026)#69	684
+Bokklubben World Library#	684
+	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Guardian’s 100 Best Novels of All Time (2026)#28|The Guardian’s 100 Greatest Novels of All Time (2003)#29	684
+	684
+	684
+Bokklubben World Library#	684
+	684
+	684
+	684
+*Sherlock Holmes#1|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3	684
+	684
+*Sherlock Holmes#8|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3|The Crime Writers’ Association Top 100 Crime Novels of All Time#21	684
+*Sir Nigel Loring#1	684
+*Sherlock Holmes#3|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3|The Crime Writers’ Association Top 100 Crime Novels of All Time#21	684
+*Sherlock Holmes#9|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3|The Crime Writers’ Association Top 100 Crime Novels of All Time#21	684
+*Sherlock Holmes#5|Haycraft-Queen Cornerstones#|Le Monde’s 100 Books of the Century#44|Mystery Writers of America Top 100 Mysteries of All Time#3|The Crime Writers’ Association Top 100 Crime Novels of All Time#32	684
+*Professor Challenger#1	684
+	684
+*Sherlock Holmes#4|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3|The Crime Writers’ Association Top 100 Crime Novels of All Time#21|The Telegraph’s Greatest Villains in Literature#46	684
+*Sherlock Holmes#6|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3|The Crime Writers’ Association Top 100 Crime Novels of All Time#21	684
+*Sherlock Holmes#2|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3|The Guardian’s Best 100 Novels in English (2015)#26	684
+*Sherlock Holmes#7|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#3	684
+*Sir Nigel Loring#2	684
+Haycraft-Queen Cornerstones#|Modern Library’s 100 Best Novels#16	684
+Modern Library’s 100 Best Novels#33|The Guardian’s Best 100 Novels in English (2015)#33	684
+Trilogy of Desire#1	684
+Trilogy of Desire#2	684
+	684
+	684
+	684
+Modern Library’s 100 Best Nonfiction#31	684
+	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#14	684
+*D’Artagnan Romances#1	684
+*D’Artagnan Romances#3	684
+	684
+*D’Artagnan Romances#2	684
+	684
+	684
+	684
+	684
+*The Chronicles of Shadow Valley#2	684
+	684
+	684
+	684
+	684
+	684
+*Sarah Keate#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#70|The Guardian’s 100 Greatest Novels of All Time (2003)#28	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The BBC’s 100 Greatest British Novels (2015)#1|The Guardian’s 100 Best Novels of All Time (2026)#1|The Guardian’s Best 100 Novels in English (2015)#21	684
+	684
+	684
+Harvard Classics Shelf of Fiction#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Gateway to the Great Books#|Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+	684
+Modern Library’s 100 Best Novels#35|The Guardian’s 100 Greatest Novels of All Time (2003)#52|The Guardian’s Best 100 Novels in English (2015)#55	684
+	684
+Bokklubben World Library#|Le Monde’s 100 Books of the Century#34|Modern Library’s 100 Best Novels#6|The Guardian’s 100 Best Novels of All Time (2026)#57	684
+	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#7	684
+Encyclopædia Britannica’s Great Books of the Western World#|Harvard Classics Shelf of Fiction#|The BBC’s 100 Greatest British Novels (2015)#22|The Guardian’s 100 Greatest Novels of All Time (2003)#5|The Guardian’s Best 100 Novels in English (2015)#5	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#|Le Monde’s 100 Books of the Century#46|Modern Library’s 100 Best Novels#2|The Guardian’s 100 Best Novels of All Time (2026)#11|The Guardian’s 100 Greatest Novels of All Time (2003)#48|The Guardian’s Best 100 Novels in English (2015)#51	684
+	684
+	684
+Bokklubben World Library#|The Guardian’s 100 Best Novels of All Time (2026)#10|The Guardian’s 100 Greatest Novels of All Time (2003)#22	684
+	684
+Bokklubben World Library#|The Guardian’s 100 Best Novels of All Time (2026)#94	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+	684
+Modern Library’s 100 Best Novels#57|Parade’s End#3|The BBC’s 100 Greatest British Novels (2015)#57	684
+Modern Library’s 100 Best Novels#57|Parade’s End#2|The BBC’s 100 Greatest British Novels (2015)#57	684
+*The Fifth Queen#2	684
+Modern Library’s 100 Best Novels#57|Parade’s End#1|The BBC’s 100 Greatest British Novels (2015)#57	684
+*The Fifth Queen#1	684
+*The Fifth Queen#3	684
+Modern Library’s 100 Best Novels#30|The BBC’s 100 Greatest British Novels (2015)#13|The Guardian’s 100 Best Novels of All Time (2026)#64|The Guardian’s 100 Greatest Novels of All Time (2003)#43|The Guardian’s Best 100 Novels in English (2015)#41	684
+Modern Library’s 100 Best Novels#57|Parade’s End#4|The BBC’s 100 Greatest British Novels (2015)#57	684
+	684
+	684
+Haycraft-Queen Cornerstones#	684
+*James Tait Black Memorial Fiction Prize Winners#6|*Prix Femina—Vie Heureuse Winners#6|Modern Library’s 100 Best Novels#25|The BBC’s 100 Greatest British Novels (2015)#50|The Guardian’s 100 Greatest Novels of All Time (2003)#47|The Guardian’s Best 100 Novels in English (2015)#48	684
+Modern Library’s 100 Best Novels#79|The BBC’s 100 Greatest British Novels (2015)#32	684
+Modern Library’s 100 Best Nonfiction#14	684
+Modern Library’s 100 Best Novels#38|The BBC’s 100 Greatest British Novels (2015)#17|The Guardian’s 100 Best Novels of All Time (2026)#60	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Doctor Thorndyke#9	684
+*Doctor Thorndyke#2|Haycraft-Queen Cornerstones#	684
+*Doctor Thorndyke#3	684
+*Doctor Thorndyke#1|Haycraft-Queen Cornerstones#	684
+*Pulitzer Prize for Poetry Winners#3	684
+	684
+	684
+	684
+*Monsieur Lecoq#3|Haycraft-Queen Cornerstones#	684
+*Monsieur Lecoq#5|Haycraft-Queen Cornerstones#	684
+*Monsieur Lecoq#1|Haycraft-Queen Cornerstones#	684
+*Monsieur Lecoq#2|Haycraft-Queen Cornerstones#	684
+*Monsieur Lecoq#4	684
+*National Episodes of Spain#6	684
+*National Episodes of Spain#1	684
+The BBC’s 100 Greatest British Novels (2015)#91	684
+	684
+*Hawthornden Prize Winners#5|*James Tait Black Memorial Fiction Prize Winners#4	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+	684
+Le Monde’s 100 Books of the Century#30	684
+Utopian Trilogy#2	684
+Utopian Trilogy#1	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#52|The Guardian’s Best 100 Novels in English (2015)#28	684
+	684
+	684
+*Ragnarok#1	684
+Harvard Classics Shelf of Fiction#	684
+Bokklubben World Library#	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#33|The Guardian’s 100 Greatest Novels of All Time (2003)#40|The Guardian’s Best 100 Novels in English (2015)#38	684
+	684
+	684
+	684
+*Mr. Gryce#2	684
+*Mr. Gryce#4	684
+*Amelia Butterworth#2|*Mr. Gryce#8	684
+*Amelia Butterworth#1|*Mr. Gryce#7	684
+*Mr. Gryce#1|Haycraft-Queen Cornerstones#	684
+*Mr. Gryce#3	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Allan Quatermain#2	684
+*Allan Quatermain#	684
+	684
+*Allan Quatermain#1	684
+*Allan Quatermain#3	684
+*Ayesha#1	684
+	684
+*James Tait Black Memorial Fiction Prize Winners#8|*Prix Femina—Vie Heureuse Winners#8	684
+	684
+	684
+*Prix Femina—Vie Heureuse Winners#1	684
+	684
+*Continental Op#	684
+*Continental Op#|Mystery Writers of America Top 100 Mysteries of All Time#66|The Crime Writers’ Association Top 100 Crime Novels of All Time#94	684
+Continental Op#	684
+Haycraft-Queen Cornerstones#|Modern Library’s 100 Best Novels#56|Mystery Writers of America Top 100 Mysteries of All Time#4|The Crime Writers’ Association Top 100 Crime Novels of All Time#10|The Guardian’s Best 100 Novels in English (2015)#54	684
+	684
+Bokklubben World Library#	684
+	684
+*Wessex#	684
+*Wessex#	684
+*Wessex#|The BBC’s 100 Greatest British Novels (2015)#23|The Guardian’s 100 Best Novels of All Time (2026)#70|The Guardian’s 100 Greatest Novels of All Time (2003)#36|The Guardian’s Best 100 Novels in English (2015)#29	684
+*Wessex#	684
+*Wessex#|The BBC’s 100 Greatest British Novels (2015)#51|The Telegraph’s Greatest Villains in Literature#27	684
+*Wessex#|The BBC’s 100 Greatest British Novels (2015)#74	684
+*Wessex#|The Guardian’s 100 Best Novels of All Time (2026)#97	684
+*Wessex#	684
+	684
+	684
+	684
+	684
+*Stainless Steel Rat#4	684
+Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+Harvard Classics Shelf of Fiction#|The Guardian’s 100 Greatest Novels of All Time (2003)#20|The Guardian’s Best 100 Novels in English (2015)#16	684
+	684
+Modern Library’s 100 Best Novels#74|The Guardian’s 100 Best Novels of All Time (2026)#85	684
+Encyclopædia Britannica’s Gateway to the Great Books#|The Guardian’s 100 Greatest Novels of All Time (2003)#50	684
+Modern Library’s 100 Best Novels#45|The Guardian’s Best 100 Novels in English (2015)#53	684
+	684
+Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+*Beauvallet Dynasty#2	684
+*Beauvallet Dynasty#1	684
+	684
+	684
+	684
+	684
+Alastair-Audley#1	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#94|The Telegraph’s Greatest Villains in Literature#38	684
+*Prix Femina—Vie Heureuse Winners#2	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#	684
+*Ruritania Trilogy#1	684
+	684
+	684
+*A. J. Raffles#3	684
+*A. J. Raffles#1|Haycraft-Queen Cornerstones#	684
+*A. J. Raffles#2	684
+*Conan the Barbarian#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Prix Femina—Vie Heureuse Winners#12|Modern Library’s 100 Best Novels#71	684
+	684
+Haycraft-Queen Cornerstones#	684
+Harvard Classics Shelf of Fiction#	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+Haycraft-Queen Cornerstones#	684
+	684
+	684
+Modern Library’s 100 Best Novels#44	684
+	684
+	684
+*Durtal#1	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Harvard Classics Shelf of Fiction#|Harvard Classics Shelf of Fiction#	684
+	684
+	684
+	684
+	684
+	684
+Modern Library’s 100 Best Novels#27	684
+Modern Library’s 100 Best Novels#32|The Guardian’s 100 Best Novels of All Time (2026)#52|The Guardian’s Best 100 Novels in English (2015)#36	684
+Harvard Classics Shelf of Fiction#|The Guardian’s 100 Best Novels of All Time (2026)#21|The Guardian’s 100 Greatest Novels of All Time (2003)#30	684
+The Guardian’s 100 Best Novels of All Time (2026)#88	684
+Modern Library’s 100 Best Novels#26	684
+	684
+	684
+*Newbery Medal Winners#6	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Modern Library’s 100 Best Nonfiction#2	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#33|The Guardian’s Best 100 Novels in English (2015)#25	684
+	684
+	684
+	684
+	684
+	684
+	684
+*The Lawrenceville Stories#5	684
+	684
+*Prince Apafi#1	684
+*Prince Apafi#2	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#|Modern Library’s 100 Best Novels#3	684
+	684
+	684
+	684
+Bokklubben World Library#|Le Monde’s 100 Books of the Century#28|Modern Library’s 100 Best Novels#1|The Guardian’s 100 Best Novels of All Time (2026)#3|The Guardian’s 100 Greatest Novels of All Time (2003)#45|The Guardian’s Best 100 Novels in English (2015)#46	684
+	684
+	684
+Bokklubben World Library#	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+*Nancy Drew Mystery Stories#3	684
+*Nancy Drew Mystery Stories#2	684
+*Nancy Drew Mystery Stories#4	684
+*Nancy Drew Mystery Stories#1	684
+	684
+	684
+	684
+	684
+*Lieutenant Valcour#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+Modern Library’s 100 Best Novels#78|The Guardian’s Best 100 Novels in English (2015)#34	684
+Encyclopædia Britannica’s Gateway to the Great Books#|The Telegraph’s Greatest Villains in Literature#48	684
+	684
+*Miles Bredon#2	684
+*Miles Bredon#1	684
+Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#12	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#8|The Telegraph’s Greatest Villains in Literature#29	684
+	684
+	684
+	684
+	684
+	684
+Le Monde’s 100 Books of the Century#68	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Le Monde’s 100 Books of the Century#39	684
+Bokklubben World Library#|Modern Library’s 100 Best Novels#9|The BBC’s 100 Greatest British Novels (2015)#60	684
+*James Tait Black Memorial Fiction Prize Winners#2	684
+Modern Library’s 100 Best Novels#48|The Brangwen Family Saga#1|The Guardian’s 100 Best Novels of All Time (2026)#79|The Guardian’s 100 Greatest Novels of All Time (2003)#42|The Guardian’s Best 100 Novels in English (2015)#43	684
+Modern Library’s 100 Best Novels#49|The BBC’s 100 Greatest British Novels (2015)#75|The Brangwen Family Saga#2	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Arsène Lupin#4|Haycraft-Queen Cornerstones#	684
+*Arsène Lupin#2	684
+*Arsène Lupin#12	684
+*Arsène Lupin#6	684
+*Arsène Lupin#5	684
+*Arsène Lupin#11|Haycraft-Queen Cornerstones#	684
+*Arsène Lupin#1|Haycraft-Queen Cornerstones#	684
+*Arsène Lupin#9	684
+*Arsène Lupin#3	684
+*Arsène Lupin#10	684
+	684
+*Arsène Lupin#7	684
+	684
+	684
+*Rouletabille#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#7	684
+*Pulitzer Prize for Fiction Winners#8	684
+The Guardian’s Best 100 Novels in English (2015)#47	684
+	684
+	684
+Modern Library’s 100 Best Novels#68	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#37	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+*Doctor Dolittle#1	684
+*Doctor Dolittle#2|*Newbery Medal Winners#2	684
+	684
+	684
+	684
+Le Monde’s 100 Books of the Century#61	684
+Modern Library’s 100 Best Novels#88|The Guardian’s 100 Greatest Novels of All Time (2003)#38|The Guardian’s Best 100 Novels in English (2015)#35	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+The Guardian’s Best 100 Novels in English (2015)#49	684
+	684
+The Telegraph’s Greatest Villains in Literature#26	684
+	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+*Prix Femina—Vie Heureuse Winners#3	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Curdie#2	684
+*Curdie#1	684
+	684
+	684
+*Anthony Gethryn#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+	684
+	684
+Bokklubben World Library#|The Guardian’s 100 Best Novels of All Time (2026)#83	684
+Encyclopædia Britannica’s Gateway to the Great Books#|Encyclopædia Britannica’s Great Books of the Western World#	684
+Bokklubben World Library#|Le Monde’s 100 Books of the Century#40|The Guardian’s 100 Best Novels of All Time (2026)#42	684
+*James Tait Black Memorial Fiction Prize Winners#3	684
+	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#12	684
+	684
+	684
+	684
+*Inspector Hanaud#1|Haycraft-Queen Cornerstones#	684
+	684
+*Inspector Hanaud#2|Haycraft-Queen Cornerstones#	684
+*Inspector Hanaud#3	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#79	684
+	684
+Modern Library’s 100 Best Novels#66|The BBC’s 100 Greatest British Novels (2015)#77|The Guardian’s Best 100 Novels in English (2015)#44	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#|Harvard Classics Shelf of Fiction#|Harvard Classics Shelf of Fiction#	684
+	684
+The Telegraph’s Greatest Villains in Literature#15	684
+*Zorro#1	684
+	684
+	684
+*Ashton-Kirk#1	684
+	684
+	684
+*Bulldog Drummond#1|Haycraft-Queen Cornerstones#	684
+*Bulldog Drummond#2	684
+*Bulldog Drummond#4	684
+*Bulldog Drummond#3	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Guardian’s 100 Best Novels of All Time (2026)#15|The Guardian’s 100 Greatest Novels of All Time (2003)#21|The Guardian’s Best 100 Novels in English (2015)#17|The Telegraph’s Greatest Villains in Literature#39	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+*Winnie-the-Pooh#4	684
+Haycraft-Queen Cornerstones#	684
+*Winnie-the-Pooh#1	684
+*Winnie-the-Pooh#2	684
+Encyclopædia Britannica’s Great Books of the Western World#|The Telegraph’s Greatest Villains in Literature#1	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+*Anne of Green Gables#2	684
+*Anne of Green Gables#1	684
+*Anne of Green Gables#3	684
+*Emily#1	684
+	684
+	684
+Modern Library’s 100 Best Nonfiction#32	684
+	684
+	684
+	684
+Wolfings#1	684
+Wolfings#2	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Psammead Trilogy#1	684
+*House of Arden#2	684
+	684
+*House of Arden#1	684
+	684
+Psammead Trilogy#2	684
+Psammead Trilogy#3	684
+*Bastable Children#1	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+The Epic of the Wheat#1	684
+*The Epic of the Wheat#|The Epic of the Wheat#2	684
+	684
+*Time Traders#4	684
+*Solar Queen#2	684
+	684
+	684
+*Astra#2	684
+	684
+*Forerunner#1	684
+*Time Traders#3	684
+*Time Traders#1	684
+*Solar Queen#3	684
+	684
+	684
+*James Tait Black Memorial Fiction Prize Winners#7|Haycraft-Queen Cornerstones#	684
+	684
+	684
+*Chronicles of Carlingford#4	684
+*Chronicles of Carlingford#5	684
+*Chronicles of Carlingford#2	684
+	684
+*Chronicles of Carlingford#3	684
+*Chronicles of Carlingford#1	684
+	684
+Haycraft-Queen Cornerstones#	684
+*Scarlet Pimpernel#4	684
+*Scarlet Pimpernel#8	684
+*Scarlet Pimpernel#10	684
+*Scarlet Pimpernel#17	684
+*Scarlet Pimpernel#11	684
+*Scarlet Pimpernel#9	684
+*Scarlet Pimpernel#2	684
+*Scarlet Pimpernel#1	684
+*Scarlet Pimpernel#6	684
+Haycraft-Queen Cornerstones#	684
+*Scarlet Pimpernel#3|Haycraft-Queen Cornerstones#	684
+*Scarlet Pimpernel#14	684
+Bokklubben World Library#	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+*Harper Novel Prize Winners#2	684
+Le Monde’s 100 Books of the Century#78	684
+	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#11|The Guardian’s Best 100 Novels in English (2015)#9	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#11	684
+	684
+	684
+	684
+	684
+*Federation#2	684
+*Fuzzy#1	684
+	684
+	684
+*Federation#4	684
+*Federation#3	684
+*Federation#1	684
+Encyclopædia Britannica’s Great Books of the Western World#|Le Monde’s 100 Books of the Century#53	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Gateway to the Great Books#|Encyclopædia Britannica’s Gateway to the Great Books#|Harvard Classics Shelf of Fiction#|Harvard Classics Shelf of Fiction#|Harvard Classics Shelf of Fiction#|Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#32|The Crime Writers’ Association Top 100 Crime Novels of All Time#23	684
+The Guardian’s Best 100 Novels in English (2015)#10	684
+	684
+	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#1	684
+*Glad Books#1	684
+*Glad Books#2	684
+	684
+*Powys’s Wessex#1	684
+	684
+*James Tait Black Memorial Fiction Prize Winners#11	684
+	684
+	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|Le Monde’s 100 Books of the Century#2|The Guardian’s 100 Best Novels of All Time (2026)#5|The Guardian’s 100 Greatest Novels of All Time (2003)#41	684
+	684
+	684
+*Ellery Queen#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+	684
+	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#32	684
+	684
+*Swallows and Amazons#1	684
+	684
+	684
+*Craig Kennedy#|Haycraft-Queen Cornerstones#	684
+	684
+	684
+Western Front#1	684
+	684
+	684
+*Dr. Lancelot Priestley#4|Haycraft-Queen Cornerstones#	684
+Pilgrimage#2	684
+Pilgrimage#6	684
+Pilgrimage#3	684
+Pilgrimage#5	684
+Pilgrimage#9	684
+Pilgrimage#1	684
+Pilgrimage#7	684
+Pilgrimage#8	684
+Pilgrimage#4	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#14|The Guardian’s 100 Greatest Novels of All Time (2003)#6|The Guardian’s Best 100 Novels in English (2015)#4|The Telegraph’s Greatest Villains in Literature#6	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#67	684
+	684
+	684
+	684
+*Tom Corbett, Space Cadet#1	684
+	684
+	684
+	684
+*Fu-Manchu#1|Haycraft-Queen Cornerstones#	684
+The Guardian’s Best 100 Novels in English (2015)#37	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Harvard Classics Shelf of Fiction#|Pastoral Tetralogy#1	684
+*Hawthornden Prize Winners#10|*James Tait Black Memorial Fiction Prize Winners#10|Memoirs of George Sherston#1	684
+Memoirs of George Sherston#2	684
+*Lord Peter Wimsey#2|Mystery Writers of America Top 100 Mysteries of All Time#30	684
+*Lord Peter Wimsey#5	684
+*Lord Peter Wimsey#6|Mystery Writers of America Top 100 Mysteries of All Time#39|The Crime Writers’ Association Top 100 Crime Novels of All Time#67	684
+Haycraft-Queen Cornerstones#	684
+*Lord Peter Wimsey#4	684
+*Lord Peter Wimsey#3	684
+*Lord Peter Wimsey#1|Haycraft-Queen Cornerstones#	684
+	684
+	684
+*Waverley#10	684
+*Waverley#1	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Telegraph’s Greatest Villains in Literature#8	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s Second Tetralogy#2|The Henriad#2	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s Second Tetralogy#3|The Henriad#3	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s Second Tetralogy#4|The Henriad#4	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s First Tetralogy#1|The Henriad#5	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s First Tetralogy#2|The Henriad#6	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s First Tetralogy#3|The Henriad#7	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Telegraph’s Greatest Villains in Literature#19	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Telegraph’s Greatest Villains in Literature#4	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s Second Tetralogy#1|The Henriad#1	684
+Encyclopædia Britannica’s Great Books of the Western World#|Shakespeare’s First Tetralogy#4|The Henriad#8	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#9|The Guardian’s 100 Best Novels of All Time (2026)#30|The Guardian’s 100 Greatest Novels of All Time (2003)#10|The Guardian’s Best 100 Novels in English (2015)#8	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+*The Trilogy#3	684
+	684
+*The Trilogy#2	684
+*The Trilogy#1	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+*Lensman#2	684
+*Skylark#1	684
+*Lensman#1	684
+	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#|The Theban Plays#3	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#|The Theban Plays#2	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Theban Plays#1	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+*Fantômas#1	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#13	684
+	684
+	684
+	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The BBC’s 100 Greatest British Novels (2015)#47|The Guardian’s 100 Best Novels of All Time (2026)#19|The Guardian’s 100 Greatest Novels of All Time (2003)#7|The Guardian’s Best 100 Novels in English (2015)#6	684
+	684
+The Guardian’s Best 100 Novels in English (2015)#24	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#|Haycraft-Queen Cornerstones#|The Guardian’s 100 Greatest Novels of All Time (2003)#32|The Telegraph’s Greatest Villains in Literature#20	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+The Telegraph’s Greatest Villains in Literature#47	684
+Haycraft-Queen Cornerstones#|Mystery Writers of America Top 100 Mysteries of All Time#28|The Guardian’s 100 Best Novels of All Time (2026)#77|The Guardian’s Best 100 Novels in English (2015)#31|The Telegraph’s Greatest Villains in Literature#13	684
+	684
+Modern Library’s 100 Best Nonfiction#53	684
+*James Tait Black Memorial Biography Prize Winners#3	684
+*Limberlost#1	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+Bokklubben World Library#	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The BBC’s 100 Greatest British Novels (2015)#55|The Guardian’s 100 Greatest Novels of All Time (2003)#4|The Guardian’s Best 100 Novels in English (2015)#3	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#4	684
+Growth Trilogy#3	684
+*Pulitzer Prize for Fiction Winners#2|Growth Trilogy#2|Modern Library’s 100 Best Novels#100	684
+Growth Trilogy#1	684
+Modern Library’s 100 Best Nonfiction#66	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+*Inspector Grant#1	684
+	684
+	684
+Harvard Classics Shelf of Fiction#|The BBC’s 100 Greatest British Novels (2015)#10|The Guardian’s 100 Best Novels of All Time (2026)#47|The Guardian’s 100 Greatest Novels of All Time (2003)#19|The Guardian’s Best 100 Novels in English (2015)#14	684
+	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#|Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+*Doctor Syn#1	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+Bokklubben World Library#|Harvard Classics Shelf of Fiction#|The Guardian’s 100 Best Novels of All Time (2026)#6|The Guardian’s 100 Greatest Novels of All Time (2003)#27	684
+	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Gateway to the Great Books#|Encyclopædia Britannica’s Gateway to the Great Books#|Encyclopædia Britannica’s Gateway to the Great Books#|Harvard Classics Shelf of Fiction#	684
+	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Guardian’s 100 Best Novels of All Time (2026)#7	684
+	684
+*Prix Femina—Vie Heureuse Winners#10	684
+	684
+	684
+Chronicles of Barsetshire#2|The BBC’s 100 Greatest British Novels (2015)#83	684
+*Palliser#1	684
+	684
+Chronicles of Barsetshire#3	684
+	684
+Chronicles of Barsetshire#4	684
+	684
+	684
+	684
+*Palliser#2	684
+*Palliser#4	684
+	684
+	684
+	684
+	684
+*Palliser#6	684
+*Palliser#3	684
+Chronicles of Barsetshire#6	684
+*Palliser#5	684
+Chronicles of Barsetshire#5	684
+	684
+Chronicles of Barsetshire#1	684
+The BBC’s 100 Greatest British Novels (2015)#64|The Guardian’s 100 Greatest Novels of All Time (2003)#26|The Guardian’s Best 100 Novels in English (2015)#22|The Telegraph’s Greatest Villains in Literature#21	684
+Harvard Classics Shelf of Fiction#	684
+Harvard Classics Shelf of Fiction#	684
+	684
+	684
+	684
+Haycraft-Queen Cornerstones#	684
+	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|The Guardian’s 100 Greatest Novels of All Time (2003)#31|The Guardian’s Best 100 Novels in English (2015)#23	684
+	684
+Modern Library’s 100 Best Nonfiction#43	684
+	684
+	684
+	684
+	684
+	684
+*Kristin Lavransdatter#1	684
+*Philo Vance#1|Haycraft-Queen Cornerstones#	684
+*Philo Vance#2|Haycraft-Queen Cornerstones#	684
+*Philo Vance#3	684
+*The Lone Wolf#1|Haycraft-Queen Cornerstones#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+*Voyages Extraordinaires#45	684
+*Voyages Extraordinaires#11	684
+*Voyages Extraordinaires#17	684
+*Voyages Extraordinaires#43	684
+*Voyages Extraordinaires#1	684
+*Voyages Extraordinaires#4	684
+*Voyages Extraordinaires#5	684
+*Voyages Extraordinaires#3	684
+*Voyages Extraordinaires#14	684
+*Robur the Conqueror#1|*Voyages Extraordinaires#30	684
+*Voyages Extraordinaires#7	684
+*Voyages Extraordinaires#2	684
+*Voyages Extraordinaires#16	684
+*Voyages Extraordinaires#10	684
+*Voyages Extraordinaires#21	684
+*Voyages Extraordinaires#12	684
+*Voyages Extraordinaires#39	684
+*Voyages Extraordinaires#13	684
+*Voyages Extraordinaires#29	684
+*Voyages Extraordinaires#35	684
+Haycraft-Queen Cornerstones#	684
+Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+Encyclopædia Britannica’s Great Books of the Western World#	684
+	684
+	684
+*Inspector Poole#1	684
+	684
+	684
+*J. G. Reeder#1	684
+*J. G. Reeder#3	684
+	684
+	684
+	684
+*The Four Just Men#2	684
+	684
+	684
+*The Four Just Men#1|The Crime Writers’ Association Top 100 Crime Novels of All Time#100	684
+*The Four Just Men#3	684
+*The Four Just Men#4	684
+	684
+	684
+*J. G. Reeder#2|Haycraft-Queen Cornerstones#	684
+	684
+	684
+*The Four Just Men#5	684
+	684
+	684
+	684
+*James Tait Black Memorial Fiction Prize Winners#1	684
+	684
+The Guardian’s Best 100 Novels in English (2015)#52	684
+Modern Library’s 100 Best Nonfiction#3	684
+The BBC’s 100 Greatest British Novels (2015)#37	684
+	684
+	684
+The Telegraph’s Greatest Villains in Literature#16	684
+	684
+	684
+	684
+*Fleming Stone#1|Haycraft-Queen Cornerstones#	684
+*Fleming Stone#2	684
+	684
+	684
+	684
+	684
+	684
+	684
+The Guardian’s Best 100 Novels in English (2015)#39	684
+	684
+	684
+	684
+Le Monde’s 100 Books of the Century#56	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Pulitzer Prize for Fiction Winners#3|Modern Library’s 100 Best Novels#58|The Guardian’s 100 Best Novels of All Time (2026)#38|The Guardian’s Best 100 Novels in English (2015)#45	684
+Modern Library’s 100 Best Novels#69	684
+	684
+	684
+	684
+	684
+	684
+Bokklubben World Library#	684
+	684
+	684
+	684
+Encyclopædia Britannica’s Gateway to the Great Books#	684
+	684
+	684
+	684
+	684
+The Guardian’s 100 Greatest Novels of All Time (2003)#34|The Guardian’s Best 100 Novels in English (2015)#27	684
+*Pulitzer Prize for Fiction Winners#10|Modern Library’s 100 Best Novels#37	684
+	684
+	684
+*Harper Novel Prize Winners#1|*Pulitzer Prize for Fiction Winners#6	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Psmith#1	684
+	684
+	684
+*Psmith#2	684
+*Psmith#3	684
+	684
+	684
+	684
+	684
+	684
+	684
+School Stories#	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+	684
+*Psmith#4	684
+	684
+	684
+	684
+	684
+	684
+The Guardian’s 100 Best Novels of All Time (2026)#92	684
+Bokklubben World Library#|The BBC’s 100 Greatest British Novels (2015)#3|The Guardian’s 100 Best Novels of All Time (2026)#14|The Guardian’s 100 Greatest Novels of All Time (2003)#46|The Guardian’s Best 100 Novels in English (2015)#50	684
+	684
+The BBC’s 100 Greatest British Novels (2015)#65|The Guardian’s 100 Best Novels of All Time (2026)#54	684
+	684
+*Prix Femina—Vie Heureuse Winners#9|Bokklubben World Library#|Encyclopædia Britannica’s Great Books of the Western World#|Modern Library’s 100 Best Novels#15|The BBC’s 100 Greatest British Novels (2015)#2|The Guardian’s 100 Best Novels of All Time (2026)#4	684
+	684
+	684
+	684
+	684
+	684
+*Richard Chandos#1	684
+*Richard Chandos#2	684
+	684
+	684
+*James Tait Black Memorial Fiction Prize Winners#12	684
+	684
+Haycraft-Queen Cornerstones#	684
+	684
+	684
+*Rougon-Macquart#13	684
+*Rougon-Macquart#14	684
