@@ -117,6 +117,7 @@ export class Titles {
     };
     this.away = 0; // 0 on the shelf … 1 gone, while you read
     this.awayV = { v: 0 };
+    this.mute = null; // this one isn't shown
     this.fresh = 1; // a new set comes in
     this.p = -1;
   }
@@ -142,11 +143,28 @@ export class Titles {
   }
 
   /** How large they can be and where they stand: between the bar and the books, wherever those are on this screen. */
+  /** The line they stand on (px down the screen). */
+  get line() {
+    return this.shared.line.value;
+  }
+
+  /** Which of them is at this point of the screen? −1: none. */
+  nameAt(x, y) {
+    if (Math.abs(y - (this.line - 0.28 * this.em)) > 0.66 * this.em) return -1;
+    const at = x - this.app.width / 2;
+    return this.list.findIndex((t) => t.mesh?.visible && Math.abs(at - t.mid) < t.long / 2 + 0.14 * this.em);
+  }
+  /** Its middle there. */
+  middleOf(i) {
+    return [this.app.width / 2 + (this.list[i]?.mid || 0), this.line - 0.28 * this.em];
+  }
+
   layout() {
-    const { width: W, height: H, shelf } = this.app;
+    const { width: W, height: H, shelf, bookcase } = this.app;
     if (!shelf) return;
     const top = shelf.headroom();
-    const bar = 16 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--t')) || 0);
+    const safe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--t')) || 0;
+    const bar = 16 + safe;
     const room = titleRoom(this.app);
     // Default shelf titles sit smaller than the original 10vw heading so long Chinese names stay proportional.
     const scale = Number(typeof window !== 'undefined' && window.folioTitleScale) || 1;
@@ -159,8 +177,14 @@ export class Titles {
       const fit = Math.min(room, Math.max(220, room * 0.78));
       if (raw * em > fit) em = Math.max(minEm, Math.floor(fit / Math.max(raw, 0.01)));
     }
+    let line = Math.round(top - 18 - em * 0.24 - Math.max(0, top - 190) * 0.12);
+    // (before a bookcase, which reaches up behind them, they stand close under the bar, in one line or two)
+    if (bookcase && !bookcase.near) {
+      if (H < 520) em = Math.round(34 * scale);
+      if (H < 520 || W < H) line = Math.round(safe + (W < 640 ? 96 : 56) + em * 0.8);
+    }
     this.shared.view.value.set(W / 2, H / 2);
-    this.shared.line.value = Math.round(top - 18 - em * 0.24 - Math.max(0, top - 190) * 0.12);
+    this.shared.line.value = line;
     const z = SHELF_Z - 4;
     this.shared.room.value.set(this.app.cameraBase.x, this.app.cameraBase.y, z, this.app.worldPerPx(z));
     const most = titleRoom(this.app);
@@ -304,7 +328,8 @@ export class Titles {
     const n = list.length;
     const at = clamp(p, 0, n - 1);
     let made = 0;
-    if (at === this.p && was === this.away && !busy && !this.waiting) return false;
+    if (at === this.p && was === this.away && !busy && !this.waiting && this.muted === this.mute) return false;
+    this.muted = this.mute;
     this.p = at;
     this.waiting = false;
     const i0 = Math.min(n - 1, Math.floor(at));
@@ -335,6 +360,7 @@ export class Titles {
     for (const i of order) {
       const t = list[i];
       const c = spots.get(i) + titleShift(app);
+      t.mid = c;
       const seen = Math.abs(c) - t.long / 2 < edge + 40;
       if (!seen) {
         if (t.mesh) t.mesh.visible = false;
@@ -375,6 +401,7 @@ export class Titles {
       const panel = document.getElementById('panel');
       const fade = panel && !panel.hidden && t.f > 0.5 ? 0.72 : 1;
       q.show.value = lerp(pale, 1, t.f) * (1 - this.fresh) * (1 - smoothstep(0.1, t.f > 0.5 ? 0.95 : 0.7, g)) * fade;
+      if (this.mute === t.id) q.show.value = 0; // (it is just being written)
       q.chosen.value = t.f;
       t.mesh.visible = q.show.value > 0.004;
     }

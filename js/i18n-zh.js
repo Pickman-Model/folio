@@ -507,6 +507,97 @@ const ZH = {
   'Restore backup file': '从备份文件恢复',
   'Connect Google Drive to keep one Folio backup in the cloud. Custom OAuth credentials stay in Advanced settings.':
     '连接 Google Drive，在云端保存一份 Folio 备份。自定义 OAuth 凭据放在高级设置中。',
+  'Keep it like this, as your own shelves': '就按这样保存为我的书架',
+  'Where you are': '当前位置',
+  Series: '丛书',
+  'BY SERIES': '按丛书',
+  'BY SUBJECT': '按主题',
+  'BY PERIOD': '按时期',
+  New: '新书',
+  Others: '其他',
+  'No series': '无丛书',
+  'Do it again': '重做',
+  'All of it': '全部收入',
+  'all of it': '全部',
+  works: '部作品',
+  Stop: '停止',
+  'On its way': '正在获取',
+  'Wrapped, on the shelf': '已包好，在书架上',
+  'Wrapped': '已包好',
+  'All of it is here already': '这些都已在书架上',
+  'No room left': '存储空间不足',
+  'The library is busy': '书库正忙',
+  'Cannot be read': '无法读取',
+  'Not to be had': '无法获取',
+  'sorts itself': '自动归位',
+  'A shelf of its own': '单独一个书架',
+  'New folder': '新文件夹',
+  'to the end': '末尾',
+  'their places': '各自的位置',
+  'Name of a new folder': '新文件夹的名称',
+  'Name of the folder': '文件夹名称',
+  'Name of the shelf': '书架名称',
+  Replace: '替换',
+  Authors: '作者',
+  'By status': '按状态',
+  'This replaces your own shelves and folders': '这将替换你现有的书架和文件夹',
+  'Its number in the series': '丛书编号',
+  'No.': '编号',
+  'Hold a book, a folder’s card or a box, and carry it to its place': '长按书籍、文件夹卡片或书匣，拖到目标位置',
+  "Hold a book, a folder's card or a box, and carry it to its place": '长按书籍、文件夹卡片或书匣，拖到目标位置',
+  'Hold a card, or the bare wood, and let go to write on it': '长按卡片或空白搁板，松手即可书写名称',
+  'In the bookcase, tap with two fingers to undo': '在书柜中双指点按即可撤销',
+  'Undo, on the shelves too; with ⇧, redo': '撤销（书架操作也可撤销）；配合 ⇧ 为重做',
+  Collections: '文集',
+  Other: '其他',
+  'Other fields': '其他门类',
+  Fiction: '小说',
+  Novels: '长篇小说',
+  'Short stories': '短篇小说',
+  Crime: '犯罪小说',
+  'Science fiction & fantasy': '科幻与奇幻',
+  Adventure: '冒险',
+  Romance: '言情',
+  'Historical novels': '历史小说',
+  Humour: '幽默',
+  'For children': '儿童读物',
+  Poetry: '诗歌',
+  Drama: '戏剧',
+  'Myths & folklore': '神话与民间故事',
+  Philosophy: '哲学',
+  Religion: '宗教',
+  History: '历史',
+  Biography: '传记',
+  Travel: '旅行',
+  'Essays, letters & speeches': '随笔、书信与演讲',
+  'Politics & society': '政治与社会',
+  Science: '科学',
+  'Medicine & psychology': '医学与心理',
+  Nature: '自然',
+  'Art & architecture': '艺术与建筑',
+  Music: '音乐',
+  'Language & reference': '语言与工具书',
+  'Crafts & technology': '工艺与技术',
+  Magazines: '杂志',
+  Antiquity: '古代',
+  'Middle Ages': '中世纪',
+  '15th–16th century': '15–16世纪',
+  '17th century': '17世纪',
+  '18th century': '18世纪',
+  '19th century': '19世纪',
+  '20th century': '20世纪',
+  Latin: '拉丁语',
+  Medicine: '医学',
+  Theology: '神学',
+  Geography: '地理',
+  Mythology: '神话',
+  'Oratory and rhetoric': '演说与修辞',
+  'Grammar and scholia': '语法与注疏',
+  'read by a machine': '机器识别文本',
+  ', no connection': '，无法连接',
+  ', no room left': '，存储空间不足',
+  'no connection': '无法连接',
+  'no room left': '存储空间不足',
 };
 
 const PATTERNS = [
@@ -560,6 +651,26 @@ const PATTERNS = [
   [/^Bring back (.+)$/, (_, t) => `恢复 ${t}`],
   [/^Remove (.+)$/, (_, t) => `移除 ${t}`],
   [/^(\d+) gsm · ([\d.]+) mm · (\d+) % opaque$/, (_, g, mm, o) => `${g} 克 · ${mm} 毫米 · 不透明度 ${o}%`],
+  [/^([\d,]+) works?$/, (_, n) => `${n} 部作品`],
+  [/^about (.+)$/, (_, s) => `约 ${s}`],
+  [/^Fetch (.+): (.+), about (.+)$/, (_, name, works, size) => `获取${translate(name)}：${translate(works)}，约 ${size}`],
+  [/^Yes, fetch (.+), about (.+)$/, (_, works, size) => `确认获取 ${translate(works)}，约 ${size}`],
+  [/^No room for about (.+)$/, (_, size) => `空间不足，大约需要 ${size}`],
+  [/^(.+) on the way$/, (_, works) => `${translate(works)}正在获取`],
+  [/^([\d,]+) here already$/, (_, n) => `${n} 本已在书架上`],
+  [/^([\d,]+) of (.+)$/, (_, n, rest) => `${translate(rest)}中的 ${n}`],
+  [/^([\d,]+) on the way$/, (_, n) => `${n} 本正在获取`],
+  [/^Not to be had: (.+)$/, (_, t) => `无法获取：${t}`],
+  [/^(.+) did not come$/, (_, t) => `${t} 未能获取`],
+  [/^Bound anew: (.+)$/, (_, n) => `已重新装帧：${n}`],
+  [/^Removed: (.+)$/, (_, s) => `已移除：${s}`],
+  [/^Shelf removed: (.+)$/, (_, s) => `已删除书架：${s}`],
+  [/^No folder any more: (.+)$/, (_, s) => `文件夹已取消：${s}`],
+  [/^(\d+) books to (.+)$/, (_, n, to) => `${n} 本书 → ${translate(to)}`],
+  [/^over (.+)$/, (_, s) => `${s} 之上`],
+  [/^Up to (.+)$/, (_, s) => `返回 ${translate(s)}`],
+  [/^Put it away: (.+)$/, (_, s) => `放入 ${s}`],
+  [/^no\. (.+)$/, (_, n) => `第 ${n} 号`],
 ];
 
 function translateSitting(s) {
@@ -593,10 +704,9 @@ export function translate(input) {
 window.folioT = (s) => translate(s);
 
 const SKIP_TEXT = [
-  '#bar-name',
   '.this-book h1',
   '.this-book p',
-  '.rows.books .w',
+  '.rows.books:not(.folders):not(.all) .w',
   '.rows.checks .w',
   '.finds .w',
   '#find-what span',
@@ -612,7 +722,7 @@ const SKIP_TEXT = [
   '#note-edit textarea',
   '#note-in',
   '#ap-shelves [data-shelf] span:not(.n)',
-  '.found .w',
+  '.found .rows.books:not(.folders):not(.all) .w',
 ].join(', ');
 
 const UI_PANEL_TITLES = new Set(['Settings', '设置', 'Type', '排版', 'About this book', '本书详情', 'Catalogue', '书目', 'Dictionaries', '词典', 'Bin', '回收站']);
@@ -628,6 +738,7 @@ function isUiPanelTitle(text) {
 function skipUserContent(el) {
   if (!el) return true;
   if (el.closest('script, style, textarea, canvas')) return true;
+  if (el.closest('#bar-name') && document.body?.dataset?.mode === 'reading') return el.id !== 'bar-name';
   if (el.closest(SKIP_TEXT)) return true;
   if (el.id === 'panel-name' || el.closest('#panel-name')) {
     const panel = document.getElementById('panel');
@@ -647,6 +758,7 @@ function skipUserContent(el) {
 function skipText(node) {
   const el = node.nodeType === 1 ? node : node.parentElement;
   if (!el) return true;
+  if (el.closest('#bar-name') && document.body?.dataset?.mode === 'reading') return true;
   if (skipUserContent(el)) return true;
   if (el.matches && el.matches('input, textarea')) return true;
   return false;
